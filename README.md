@@ -13,7 +13,7 @@ No build step, no framework, no backend — pure static HTML/CSS/JS. Open `index
   - 🔴 **Visa Required** — full embassy/consulate visa, or a complex e-visa requiring extensive documentation
 - **"I also hold a visa from…" simulator** — pick a reference visa (🇺🇸 US, 🇬🇧 UK, 🇪🇺 Schengen, 🇮🇪 Ireland, 🇦🇺 Australia, 🇳🇿 New Zealand, 🇯🇵 Japan) and the map + stats + country list instantly recompute which destinations upgrade (e.g. Mexico, Panama, Georgia, the Balkans and others waive their normal visa requirement for travelers already holding one of these "reference" visas).
 - Country search, clickable country detail panel, category filter tabs, live summary stats, light/dark theme, pan & zoom.
-- Fully self-contained: D3, topojson-client, and the world map topology are vendored locally (`js/vendor/`, `data/world-50m.json`) — no CDN dependency at runtime.
+- D3, topojson-client, and the world map topology (`world-atlas`) load from jsDelivr at runtime. `data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id) is generated locally and committed, since it only needs regenerating if the upstream topology's ids ever change.
 
 ## Data
 
@@ -23,7 +23,7 @@ Compiled from public sources — Wikipedia's "Visa requirements for Indonesian c
 
 ### Regenerating the map topology index
 
-`data/world-50m.json` (Natural Earth 1:50m, via the `world-atlas` npm package) and `data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id mapping) are build artifacts. To regenerate:
+`data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id mapping, matched against Natural Earth 1:50m via the `world-atlas` npm package) is a build artifact. To regenerate:
 
 ```bash
 npm install

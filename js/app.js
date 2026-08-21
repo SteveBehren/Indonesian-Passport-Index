@@ -66,7 +66,7 @@
     const [visaData, topoIndex, world] = await Promise.all([
       loadJSON("data/visa-data.json"),
       loadJSON("data/topo-index.json"),
-      loadJSON("data/world-50m.json"),
+      loadJSON("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"),
     ]);
     state.data = visaData;
     state.topoIndex = topoIndex;
