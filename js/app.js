@@ -157,7 +157,7 @@
     });
 
     if (!selected.length) {
-      toggleText.innerHTML = `<span>None — baseline Indonesian passport only</span>`;
+      toggleText.innerHTML = `<span>None selected — baseline passport only</span>`;
       hint.textContent = "";
       footnoteBonus.textContent = "(baseline only)";
     } else {
