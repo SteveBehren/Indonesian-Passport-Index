@@ -149,7 +149,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Subclass 600 online application, biometrics, financial proof, 10-29 day processing.",
-      "bonus": {}
+      "bonus": {
+        "AU": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to Australia itself.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "AT",
@@ -157,7 +163,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen short-stay visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "AZ",
@@ -213,7 +225,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "BZ",
@@ -301,7 +319,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Own national visa required (not yet full Schengen for land borders).",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state (Bulgaria joined fully by land Jan 2025).",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "BF",
@@ -349,7 +373,13 @@
       "baseline": "visa_required",
       "maxStay": 180,
       "note": "Visitor visa (TRV) required by default; eTA only qualifies if a Canadian TRV was held in the past 10 years or a valid US visa is held (rule effective 26 May 2026).",
-      "bonus": {}
+      "bonus": {
+        "US": {
+          "status": "eta",
+          "conditions": "Must currently hold a valid US nonimmigrant visa (or have held a Canadian TRV within the past 10 years). Air travel only. CAD 7, typically approved within minutes.",
+          "source": "IRCC Canada eTA-X program for Indonesia (effective 26 May 2026)"
+        }
+      }
     },
     {
       "iso2": "CF",
@@ -435,7 +465,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "CU",
@@ -465,7 +501,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "CD",
@@ -481,7 +523,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "DJ",
@@ -616,7 +664,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "SZ",
@@ -648,7 +702,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "FR",
@@ -656,7 +716,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "GA",
@@ -724,7 +790,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "GH",
@@ -740,7 +812,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "GD",
@@ -834,7 +912,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "IS",
@@ -842,7 +926,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "IN",
@@ -874,7 +964,18 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Own national short-stay visa (non-Schengen).",
-      "bonus": {}
+      "bonus": {
+        "IE": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to Ireland itself.",
+          "source": "Tautological"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Ireland's Short Stay Visa Waiver Programme covers Indonesian nationals: you must already have entered the UK on the qualifying visa (travel via the UK, or from a third country within the UK visa's validity after having used it to enter the UK).",
+          "source": "Irish Short Stay Visa Waiver Programme"
+        }
+      }
     },
     {
       "iso2": "IL",
@@ -890,7 +991,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "CI",
@@ -912,9 +1019,15 @@
       "iso2": "JP",
       "name": "Japan",
       "baseline": "visa_required",
-      "maxStay": 15,
-      "note": "E-passport holders can register in person at the embassy once for a 15-day exemption; otherwise a standard visa (or agency e-visa for tour groups) is required.",
-      "bonus": {}
+      "maxStay": null,
+      "note": "Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver — 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.",
+      "bonus": {
+        "JP": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to Japan itself.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "JO",
@@ -992,7 +1105,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "LB",
@@ -1032,7 +1151,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "LT",
@@ -1040,7 +1165,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "LU",
@@ -1048,7 +1179,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "MO",
@@ -1104,7 +1241,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "MH",
@@ -1133,9 +1276,9 @@
     {
       "iso2": "MX",
       "name": "Mexico",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_required",
       "maxStay": 180,
-      "note": "Free online Electronic Authorization (SAE), no embassy visit needed.",
+      "note": "Not eligible for Mexico's Electronic Authorization (SAE) directly — that program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan (see below).",
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1310,7 +1453,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "NZ",
@@ -1318,7 +1467,13 @@
       "baseline": "visa_required",
       "maxStay": 180,
       "note": "Visitor visa, own paper/online application with supporting documents; no e-visa track.",
-      "bonus": {}
+      "bonus": {
+        "NZ": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to New Zealand itself.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "NI",
@@ -1398,7 +1553,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "OM",
@@ -1509,7 +1670,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "PT",
@@ -1517,7 +1684,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "QA",
@@ -1541,7 +1714,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Own/Schengen-aligned visa required (joined air/sea Schengen March 2024).",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state (Romania joined fully by land Jan 2025).",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "RU",
@@ -1698,7 +1877,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "SI",
@@ -1706,7 +1891,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "SB",
@@ -1754,7 +1945,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "LK",
@@ -1786,7 +1983,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "CH",
@@ -1794,7 +1997,13 @@
       "baseline": "visa_required",
       "maxStay": 90,
       "note": "Schengen visa required.",
-      "bonus": {}
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "SY",
@@ -1809,8 +2018,39 @@
       "name": "Taiwan",
       "baseline": "visa_required",
       "maxStay": 90,
-      "note": "No individual visa-free or e-visa track for Indonesia; group-tour e-visa via a licensed agency only.",
-      "bonus": {}
+      "note": "No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid — or expired within the last 10 years — visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead (see below).",
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years US visa, previously used to enter the US (e-visas/ESTA do not qualify); fast online Travel Authorization Certificate (TAC), 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years UK visa, previously used to enter the UK; TAC online, 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years Schengen visa, previously used to enter the Schengen area; TAC online, 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        },
+        "JP": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years Japanese visa, previously used to enter Japan; TAC online, 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        },
+        "AU": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years Australian visa, previously used to enter Australia; TAC online, 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        },
+        "NZ": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Valid or expired-within-10-years New Zealand visa, previously used to enter New Zealand; TAC online, 30 days/visit, 90-day multi-entry validity.",
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+        }
+      }
     },
     {
       "iso2": "TJ",
@@ -1961,7 +2201,13 @@
       "baseline": "visa_required",
       "maxStay": 180,
       "note": "Standard UK visit visa; not eligible for the UK's ETA scheme.",
-      "bonus": {}
+      "bonus": {
+        "UK": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to the United Kingdom itself.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "US",
@@ -1969,7 +2215,13 @@
       "baseline": "visa_required",
       "maxStay": 180,
       "note": "Full embassy B1/B2 visa with interview; Indonesia is not in the US Visa Waiver Program.",
-      "bonus": {}
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "You already hold this visa — it grants entry to the United States itself.",
+          "source": "Tautological"
+        }
+      }
     },
     {
       "iso2": "UY",

@@ -87,7 +87,7 @@ Ireland|IE|visa_required|90|Own national short-stay visa (non-Schengen).
 Israel|IL|visa_required|90|Embassy visa required.
 Italy|IT|visa_required|90|Schengen visa required.
 Jamaica|JM|visa_required|30|Embassy visa required.
-Japan|JP|visa_required|15|E-passport holders can register in person at the embassy once for a 15-day exemption; otherwise a standard visa (or agency e-visa for tour groups) is required.
+Japan|JP|visa_required|-|Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver — 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.
 Jordan|JO|voa_or_easy_evisa|30|Visa on arrival.
 Kazakhstan|KZ|visa_free|30|Visa-free.
 Kenya|KE|eta|90|Mandatory eTA since January 2024, about 3-day processing, paid.
@@ -114,7 +114,7 @@ Malta|MT|visa_required|90|Schengen visa required.
 Marshall Islands|MH|voa_or_easy_evisa|30|Visa on arrival.
 Mauritania|MR|voa_or_easy_evisa|30|Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)
 Mauritius|MU|voa_or_easy_evisa|60|Visa on arrival, valid up to about 2 months.
-Mexico|MX|voa_or_easy_evisa|180|Free online Electronic Authorization (SAE), no embassy visit needed.
+Mexico|MX|visa_required|180|Not eligible for Mexico's Electronic Authorization (SAE) directly — that program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan (see below).
 Micronesia|FM|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
 Moldova|MD|visa_required|90|Embassy visa required; waived for holders of a valid US/UK/Schengen C- or D-type visa or residence permit.
 Monaco|MC|visa_required|90|No own border control; entered via a Schengen (France) visa.
@@ -175,7 +175,7 @@ Suriname|SR|voa_or_easy_evisa|90|e-Tourist card / e-visa system. (Unconfirmed by
 Sweden|SE|visa_required|90|Schengen visa required.
 Switzerland|CH|visa_required|90|Schengen visa required.
 Syria|SY|visa_required|30|Embassy visa, extremely difficult amid ongoing transition. (Unconfirmed by a primary source — please verify before booking.)
-Taiwan|TW|visa_required|90|No individual visa-free or e-visa track for Indonesia; group-tour e-visa via a licensed agency only.
+Taiwan|TW|visa_required|90|No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid — or expired within the last 10 years — visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead (see below).
 Tajikistan|TJ|voa_or_easy_evisa|45|e-Visa online, simple process.
 Tanzania|TZ|voa_or_easy_evisa|90|Visa on arrival.
 Thailand|TH|visa_free|60|ASEAN exemption, confirmed 60-day stay as of 2026.

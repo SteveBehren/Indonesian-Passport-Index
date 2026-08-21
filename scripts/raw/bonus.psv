@@ -84,3 +84,55 @@ JP|Uzbekistan|UZ|visa_free|Explicitly named, though already visa-free directly.|
 JP|Costa Rica|CR|visa_free|Multiple-entry visa or legal residence from Japan, up to 30 days.|Costa Rica tourism-board / immigration coverage
 JP|Egypt|EG|voa_or_easy_evisa|Part of the extended eligibility list; visa must be valid and previously used.|Egypt e-visa/VOA coverage
 JP|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual Japanese residence permit, not just a visa stamp.|UAE Ministry of Foreign Affairs
+# --- Taiwan Travel Authorization Certificate (TAC) ---
+# Eligible for holders of a valid, or expired within the last 10 years, visa/residence permit
+# from: US, Canada, UK, any Schengen state, Japan, South Korea, Australia, New Zealand (Canada
+# and South Korea are outside our 7 reference visas, so omitted here). The qualifying visa must
+# have been previously used to enter the issuing country; e-visas/ETAs do not qualify.
+US|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years US visa, previously used to enter the US (e-visas/ESTA do not qualify); fast online Travel Authorization Certificate (TAC), 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+UK|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years UK visa, previously used to enter the UK; TAC online, 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+SCHENGEN|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years Schengen visa, previously used to enter the Schengen area; TAC online, 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+JP|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years Japanese visa, previously used to enter Japan; TAC online, 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+AU|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years Australian visa, previously used to enter Australia; TAC online, 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+NZ|Taiwan|TW|voa_or_easy_evisa|Valid or expired-within-10-years New Zealand visa, previously used to enter New Zealand; TAC online, 30 days/visit, 90-day multi-entry validity.|ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility
+# --- Canada eTA-X (effective 26 May 2026) ---
+US|Canada|CA|eta|Must currently hold a valid US nonimmigrant visa (or have held a Canadian TRV within the past 10 years). Air travel only. CAD 7, typically approved within minutes.|IRCC Canada eTA-X program for Indonesia (effective 26 May 2026)
+# --- Reference-visa "home" countries: holding the visa trivially grants entry to its own issuing area/country ---
+US|United States|US|visa_free|You already hold this visa — it grants entry to the United States itself.|Tautological
+UK|United Kingdom|GB|visa_free|You already hold this visa — it grants entry to the United Kingdom itself.|Tautological
+IE|Ireland|IE|visa_free|You already hold this visa — it grants entry to Ireland itself.|Tautological
+AU|Australia|AU|visa_free|You already hold this visa — it grants entry to Australia itself.|Tautological
+NZ|New Zealand|NZ|visa_free|You already hold this visa — it grants entry to New Zealand itself.|Tautological
+JP|Japan|JP|visa_free|You already hold this visa — it grants entry to Japan itself.|Tautological
+# --- UK visa -> Ireland (Irish Short Stay Visa Waiver Programme; Indonesia is an eligible nationality) ---
+UK|Ireland|IE|visa_free|Ireland's Short Stay Visa Waiver Programme covers Indonesian nationals: you must already have entered the UK on the qualifying visa (travel via the UK, or from a third country within the UK visa's validity after having used it to enter the UK).|Irish Short Stay Visa Waiver Programme
+# --- Schengen visa -> every Schengen area member state (tautological; Cyprus and Ireland are NOT Schengen) ---
+SCHENGEN|Austria|AT|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Belgium|BE|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Bulgaria|BG|visa_free|You already hold this visa — it grants entry to every Schengen area member state (Bulgaria joined fully by land Jan 2025).|Tautological
+SCHENGEN|Croatia|HR|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Czechia|CZ|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Denmark|DK|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Estonia|EE|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Finland|FI|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|France|FR|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Germany|DE|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Greece|GR|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Hungary|HU|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Iceland|IS|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Italy|IT|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Latvia|LV|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Liechtenstein|LI|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Lithuania|LT|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Luxembourg|LU|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Malta|MT|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Netherlands|NL|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Norway|NO|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Poland|PL|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Portugal|PT|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Romania|RO|visa_free|You already hold this visa — it grants entry to every Schengen area member state (Romania joined fully by land Jan 2025).|Tautological
+SCHENGEN|Slovakia|SK|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Slovenia|SI|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Spain|ES|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Sweden|SE|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
+SCHENGEN|Switzerland|CH|visa_free|You already hold this visa — it grants entry to every Schengen area member state.|Tautological
