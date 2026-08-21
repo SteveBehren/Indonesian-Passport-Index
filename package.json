@@ -1,0 +1,19 @@
+{
+  "name": "indonesian-passport-index",
+  "version": "1.0.0",
+  "description": "Interactive visa-requirements dashboard for Indonesian passport holders, with a second-visa access simulator.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8765",
+    "build:topo-index": "node scripts/build-topo-index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SteveBehren/Indonesian-Passport-Index.git"
+  },
+  "devDependencies": {
+    "d3": "^7.9.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

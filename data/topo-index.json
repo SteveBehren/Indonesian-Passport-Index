@@ -1,0 +1,926 @@
+{
+  "AF": {
+    "id": "004",
+    "name": "Afghanistan"
+  },
+  "AX": {
+    "id": "248",
+    "name": "Åland"
+  },
+  "AL": {
+    "id": "008",
+    "name": "Albania"
+  },
+  "DZ": {
+    "id": "012",
+    "name": "Algeria"
+  },
+  "AS": {
+    "id": "016",
+    "name": "American Samoa"
+  },
+  "AD": {
+    "id": "020",
+    "name": "Andorra"
+  },
+  "AO": {
+    "id": "024",
+    "name": "Angola"
+  },
+  "AI": {
+    "id": "660",
+    "name": "Anguilla"
+  },
+  "AG": {
+    "id": "028",
+    "name": "Antigua and Barb."
+  },
+  "AR": {
+    "id": "032",
+    "name": "Argentina"
+  },
+  "AM": {
+    "id": "051",
+    "name": "Armenia"
+  },
+  "AW": {
+    "id": "533",
+    "name": "Aruba"
+  },
+  "AU": {
+    "id": "036",
+    "name": "Australia"
+  },
+  "AT": {
+    "id": "040",
+    "name": "Austria"
+  },
+  "AZ": {
+    "id": "031",
+    "name": "Azerbaijan"
+  },
+  "BS": {
+    "id": "044",
+    "name": "Bahamas"
+  },
+  "BH": {
+    "id": "048",
+    "name": "Bahrain"
+  },
+  "BD": {
+    "id": "050",
+    "name": "Bangladesh"
+  },
+  "BB": {
+    "id": "052",
+    "name": "Barbados"
+  },
+  "BY": {
+    "id": "112",
+    "name": "Belarus"
+  },
+  "BE": {
+    "id": "056",
+    "name": "Belgium"
+  },
+  "BZ": {
+    "id": "084",
+    "name": "Belize"
+  },
+  "BJ": {
+    "id": "204",
+    "name": "Benin"
+  },
+  "BM": {
+    "id": "060",
+    "name": "Bermuda"
+  },
+  "BT": {
+    "id": "064",
+    "name": "Bhutan"
+  },
+  "BO": {
+    "id": "068",
+    "name": "Bolivia"
+  },
+  "BA": {
+    "id": "070",
+    "name": "Bosnia and Herz."
+  },
+  "BW": {
+    "id": "072",
+    "name": "Botswana"
+  },
+  "IO": {
+    "id": "086",
+    "name": "Br. Indian Ocean Ter."
+  },
+  "BR": {
+    "id": "076",
+    "name": "Brazil"
+  },
+  "VG": {
+    "id": "092",
+    "name": "British Virgin Is."
+  },
+  "BN": {
+    "id": "096",
+    "name": "Brunei"
+  },
+  "BG": {
+    "id": "100",
+    "name": "Bulgaria"
+  },
+  "BF": {
+    "id": "854",
+    "name": "Burkina Faso"
+  },
+  "BI": {
+    "id": "108",
+    "name": "Burundi"
+  },
+  "CV": {
+    "id": "132",
+    "name": "Cabo Verde"
+  },
+  "KH": {
+    "id": "116",
+    "name": "Cambodia"
+  },
+  "CM": {
+    "id": "120",
+    "name": "Cameroon"
+  },
+  "CA": {
+    "id": "124",
+    "name": "Canada"
+  },
+  "KY": {
+    "id": "136",
+    "name": "Cayman Is."
+  },
+  "CF": {
+    "id": "140",
+    "name": "Central African Rep."
+  },
+  "TD": {
+    "id": "148",
+    "name": "Chad"
+  },
+  "CL": {
+    "id": "152",
+    "name": "Chile"
+  },
+  "CN": {
+    "id": "156",
+    "name": "China"
+  },
+  "CO": {
+    "id": "170",
+    "name": "Colombia"
+  },
+  "KM": {
+    "id": "174",
+    "name": "Comoros"
+  },
+  "CG": {
+    "id": "178",
+    "name": "Congo"
+  },
+  "CK": {
+    "id": "184",
+    "name": "Cook Is."
+  },
+  "CR": {
+    "id": "188",
+    "name": "Costa Rica"
+  },
+  "CI": {
+    "id": "384",
+    "name": "Côte d'Ivoire"
+  },
+  "HR": {
+    "id": "191",
+    "name": "Croatia"
+  },
+  "CU": {
+    "id": "192",
+    "name": "Cuba"
+  },
+  "CW": {
+    "id": "531",
+    "name": "Curaçao"
+  },
+  "CY": {
+    "id": "196",
+    "name": "Cyprus"
+  },
+  "CZ": {
+    "id": "203",
+    "name": "Czechia"
+  },
+  "CD": {
+    "id": "180",
+    "name": "Dem. Rep. Congo"
+  },
+  "DK": {
+    "id": "208",
+    "name": "Denmark"
+  },
+  "DJ": {
+    "id": "262",
+    "name": "Djibouti"
+  },
+  "DM": {
+    "id": "212",
+    "name": "Dominica"
+  },
+  "DO": {
+    "id": "214",
+    "name": "Dominican Rep."
+  },
+  "EC": {
+    "id": "218",
+    "name": "Ecuador"
+  },
+  "EG": {
+    "id": "818",
+    "name": "Egypt"
+  },
+  "SV": {
+    "id": "222",
+    "name": "El Salvador"
+  },
+  "GQ": {
+    "id": "226",
+    "name": "Eq. Guinea"
+  },
+  "ER": {
+    "id": "232",
+    "name": "Eritrea"
+  },
+  "EE": {
+    "id": "233",
+    "name": "Estonia"
+  },
+  "SZ": {
+    "id": "748",
+    "name": "eSwatini"
+  },
+  "ET": {
+    "id": "231",
+    "name": "Ethiopia"
+  },
+  "FO": {
+    "id": "234",
+    "name": "Faeroe Is."
+  },
+  "FK": {
+    "id": "238",
+    "name": "Falkland Is."
+  },
+  "FJ": {
+    "id": "242",
+    "name": "Fiji"
+  },
+  "FI": {
+    "id": "246",
+    "name": "Finland"
+  },
+  "PF": {
+    "id": "258",
+    "name": "Fr. Polynesia"
+  },
+  "FR": {
+    "id": "250",
+    "name": "France"
+  },
+  "GA": {
+    "id": "266",
+    "name": "Gabon"
+  },
+  "GM": {
+    "id": "270",
+    "name": "Gambia"
+  },
+  "GE": {
+    "id": "268",
+    "name": "Georgia"
+  },
+  "DE": {
+    "id": "276",
+    "name": "Germany"
+  },
+  "GH": {
+    "id": "288",
+    "name": "Ghana"
+  },
+  "GR": {
+    "id": "300",
+    "name": "Greece"
+  },
+  "GL": {
+    "id": "304",
+    "name": "Greenland"
+  },
+  "GD": {
+    "id": "308",
+    "name": "Grenada"
+  },
+  "GU": {
+    "id": "316",
+    "name": "Guam"
+  },
+  "GT": {
+    "id": "320",
+    "name": "Guatemala"
+  },
+  "GG": {
+    "id": "831",
+    "name": "Guernsey"
+  },
+  "GN": {
+    "id": "324",
+    "name": "Guinea"
+  },
+  "GW": {
+    "id": "624",
+    "name": "Guinea-Bissau"
+  },
+  "GY": {
+    "id": "328",
+    "name": "Guyana"
+  },
+  "HT": {
+    "id": "332",
+    "name": "Haiti"
+  },
+  "HN": {
+    "id": "340",
+    "name": "Honduras"
+  },
+  "HK": {
+    "id": "344",
+    "name": "Hong Kong"
+  },
+  "HU": {
+    "id": "348",
+    "name": "Hungary"
+  },
+  "IS": {
+    "id": "352",
+    "name": "Iceland"
+  },
+  "IN": {
+    "id": "356",
+    "name": "India"
+  },
+  "ID": {
+    "id": "360",
+    "name": "Indonesia"
+  },
+  "IR": {
+    "id": "364",
+    "name": "Iran"
+  },
+  "IQ": {
+    "id": "368",
+    "name": "Iraq"
+  },
+  "IE": {
+    "id": "372",
+    "name": "Ireland"
+  },
+  "IM": {
+    "id": "833",
+    "name": "Isle of Man"
+  },
+  "IL": {
+    "id": "376",
+    "name": "Israel"
+  },
+  "IT": {
+    "id": "380",
+    "name": "Italy"
+  },
+  "JM": {
+    "id": "388",
+    "name": "Jamaica"
+  },
+  "JP": {
+    "id": "392",
+    "name": "Japan"
+  },
+  "JE": {
+    "id": "832",
+    "name": "Jersey"
+  },
+  "JO": {
+    "id": "400",
+    "name": "Jordan"
+  },
+  "KZ": {
+    "id": "398",
+    "name": "Kazakhstan"
+  },
+  "KE": {
+    "id": "404",
+    "name": "Kenya"
+  },
+  "KI": {
+    "id": "296",
+    "name": "Kiribati"
+  },
+  "KW": {
+    "id": "414",
+    "name": "Kuwait"
+  },
+  "KG": {
+    "id": "417",
+    "name": "Kyrgyzstan"
+  },
+  "LA": {
+    "id": "418",
+    "name": "Laos"
+  },
+  "LV": {
+    "id": "428",
+    "name": "Latvia"
+  },
+  "LB": {
+    "id": "422",
+    "name": "Lebanon"
+  },
+  "LS": {
+    "id": "426",
+    "name": "Lesotho"
+  },
+  "LR": {
+    "id": "430",
+    "name": "Liberia"
+  },
+  "LY": {
+    "id": "434",
+    "name": "Libya"
+  },
+  "LI": {
+    "id": "438",
+    "name": "Liechtenstein"
+  },
+  "LT": {
+    "id": "440",
+    "name": "Lithuania"
+  },
+  "LU": {
+    "id": "442",
+    "name": "Luxembourg"
+  },
+  "MO": {
+    "id": "446",
+    "name": "Macao"
+  },
+  "MK": {
+    "id": "807",
+    "name": "Macedonia"
+  },
+  "MG": {
+    "id": "450",
+    "name": "Madagascar"
+  },
+  "MW": {
+    "id": "454",
+    "name": "Malawi"
+  },
+  "MY": {
+    "id": "458",
+    "name": "Malaysia"
+  },
+  "MV": {
+    "id": "462",
+    "name": "Maldives"
+  },
+  "ML": {
+    "id": "466",
+    "name": "Mali"
+  },
+  "MT": {
+    "id": "470",
+    "name": "Malta"
+  },
+  "MH": {
+    "id": "584",
+    "name": "Marshall Is."
+  },
+  "MR": {
+    "id": "478",
+    "name": "Mauritania"
+  },
+  "MU": {
+    "id": "480",
+    "name": "Mauritius"
+  },
+  "MX": {
+    "id": "484",
+    "name": "Mexico"
+  },
+  "FM": {
+    "id": "583",
+    "name": "Micronesia"
+  },
+  "MD": {
+    "id": "498",
+    "name": "Moldova"
+  },
+  "MC": {
+    "id": "492",
+    "name": "Monaco"
+  },
+  "MN": {
+    "id": "496",
+    "name": "Mongolia"
+  },
+  "ME": {
+    "id": "499",
+    "name": "Montenegro"
+  },
+  "MS": {
+    "id": "500",
+    "name": "Montserrat"
+  },
+  "MA": {
+    "id": "504",
+    "name": "Morocco"
+  },
+  "MZ": {
+    "id": "508",
+    "name": "Mozambique"
+  },
+  "MM": {
+    "id": "104",
+    "name": "Myanmar"
+  },
+  "MP": {
+    "id": "580",
+    "name": "N. Mariana Is."
+  },
+  "NA": {
+    "id": "516",
+    "name": "Namibia"
+  },
+  "NR": {
+    "id": "520",
+    "name": "Nauru"
+  },
+  "NP": {
+    "id": "524",
+    "name": "Nepal"
+  },
+  "NL": {
+    "id": "528",
+    "name": "Netherlands"
+  },
+  "NC": {
+    "id": "540",
+    "name": "New Caledonia"
+  },
+  "NZ": {
+    "id": "554",
+    "name": "New Zealand"
+  },
+  "NI": {
+    "id": "558",
+    "name": "Nicaragua"
+  },
+  "NE": {
+    "id": "562",
+    "name": "Niger"
+  },
+  "NG": {
+    "id": "566",
+    "name": "Nigeria"
+  },
+  "NU": {
+    "id": "570",
+    "name": "Niue"
+  },
+  "NF": {
+    "id": "574",
+    "name": "Norfolk Island"
+  },
+  "KP": {
+    "id": "408",
+    "name": "North Korea"
+  },
+  "NO": {
+    "id": "578",
+    "name": "Norway"
+  },
+  "OM": {
+    "id": "512",
+    "name": "Oman"
+  },
+  "PK": {
+    "id": "586",
+    "name": "Pakistan"
+  },
+  "PW": {
+    "id": "585",
+    "name": "Palau"
+  },
+  "PS": {
+    "id": "275",
+    "name": "Palestine"
+  },
+  "PA": {
+    "id": "591",
+    "name": "Panama"
+  },
+  "PG": {
+    "id": "598",
+    "name": "Papua New Guinea"
+  },
+  "PY": {
+    "id": "600",
+    "name": "Paraguay"
+  },
+  "PE": {
+    "id": "604",
+    "name": "Peru"
+  },
+  "PH": {
+    "id": "608",
+    "name": "Philippines"
+  },
+  "PN": {
+    "id": "612",
+    "name": "Pitcairn Is."
+  },
+  "PL": {
+    "id": "616",
+    "name": "Poland"
+  },
+  "PT": {
+    "id": "620",
+    "name": "Portugal"
+  },
+  "PR": {
+    "id": "630",
+    "name": "Puerto Rico"
+  },
+  "QA": {
+    "id": "634",
+    "name": "Qatar"
+  },
+  "RO": {
+    "id": "642",
+    "name": "Romania"
+  },
+  "RU": {
+    "id": "643",
+    "name": "Russia"
+  },
+  "RW": {
+    "id": "646",
+    "name": "Rwanda"
+  },
+  "SS": {
+    "id": "728",
+    "name": "S. Sudan"
+  },
+  "SH": {
+    "id": "654",
+    "name": "Saint Helena"
+  },
+  "LC": {
+    "id": "662",
+    "name": "Saint Lucia"
+  },
+  "WS": {
+    "id": "882",
+    "name": "Samoa"
+  },
+  "SM": {
+    "id": "674",
+    "name": "San Marino"
+  },
+  "ST": {
+    "id": "678",
+    "name": "São Tomé and Principe"
+  },
+  "SA": {
+    "id": "682",
+    "name": "Saudi Arabia"
+  },
+  "SN": {
+    "id": "686",
+    "name": "Senegal"
+  },
+  "RS": {
+    "id": "688",
+    "name": "Serbia"
+  },
+  "SC": {
+    "id": "690",
+    "name": "Seychelles"
+  },
+  "SL": {
+    "id": "694",
+    "name": "Sierra Leone"
+  },
+  "SG": {
+    "id": "702",
+    "name": "Singapore"
+  },
+  "SX": {
+    "id": "534",
+    "name": "Sint Maarten"
+  },
+  "SK": {
+    "id": "703",
+    "name": "Slovakia"
+  },
+  "SI": {
+    "id": "705",
+    "name": "Slovenia"
+  },
+  "SB": {
+    "id": "090",
+    "name": "Solomon Is."
+  },
+  "SO": {
+    "id": "706",
+    "name": "Somalia"
+  },
+  "ZA": {
+    "id": "710",
+    "name": "South Africa"
+  },
+  "KR": {
+    "id": "410",
+    "name": "South Korea"
+  },
+  "ES": {
+    "id": "724",
+    "name": "Spain"
+  },
+  "LK": {
+    "id": "144",
+    "name": "Sri Lanka"
+  },
+  "BL": {
+    "id": "652",
+    "name": "St-Barthélemy"
+  },
+  "MF": {
+    "id": "663",
+    "name": "St-Martin"
+  },
+  "KN": {
+    "id": "659",
+    "name": "St. Kitts and Nevis"
+  },
+  "PM": {
+    "id": "666",
+    "name": "St. Pierre and Miquelon"
+  },
+  "VC": {
+    "id": "670",
+    "name": "St. Vin. and Gren."
+  },
+  "SD": {
+    "id": "729",
+    "name": "Sudan"
+  },
+  "SR": {
+    "id": "740",
+    "name": "Suriname"
+  },
+  "SE": {
+    "id": "752",
+    "name": "Sweden"
+  },
+  "CH": {
+    "id": "756",
+    "name": "Switzerland"
+  },
+  "SY": {
+    "id": "760",
+    "name": "Syria"
+  },
+  "TW": {
+    "id": "158",
+    "name": "Taiwan"
+  },
+  "TJ": {
+    "id": "762",
+    "name": "Tajikistan"
+  },
+  "TZ": {
+    "id": "834",
+    "name": "Tanzania"
+  },
+  "TH": {
+    "id": "764",
+    "name": "Thailand"
+  },
+  "TL": {
+    "id": "626",
+    "name": "Timor-Leste"
+  },
+  "TG": {
+    "id": "768",
+    "name": "Togo"
+  },
+  "TO": {
+    "id": "776",
+    "name": "Tonga"
+  },
+  "TT": {
+    "id": "780",
+    "name": "Trinidad and Tobago"
+  },
+  "TN": {
+    "id": "788",
+    "name": "Tunisia"
+  },
+  "TR": {
+    "id": "792",
+    "name": "Turkey"
+  },
+  "TM": {
+    "id": "795",
+    "name": "Turkmenistan"
+  },
+  "TC": {
+    "id": "796",
+    "name": "Turks and Caicos Is."
+  },
+  "VI": {
+    "id": "850",
+    "name": "U.S. Virgin Is."
+  },
+  "UG": {
+    "id": "800",
+    "name": "Uganda"
+  },
+  "UA": {
+    "id": "804",
+    "name": "Ukraine"
+  },
+  "AE": {
+    "id": "784",
+    "name": "United Arab Emirates"
+  },
+  "GB": {
+    "id": "826",
+    "name": "United Kingdom"
+  },
+  "US": {
+    "id": "840",
+    "name": "United States of America"
+  },
+  "UY": {
+    "id": "858",
+    "name": "Uruguay"
+  },
+  "UZ": {
+    "id": "860",
+    "name": "Uzbekistan"
+  },
+  "VU": {
+    "id": "548",
+    "name": "Vanuatu"
+  },
+  "VA": {
+    "id": "336",
+    "name": "Vatican"
+  },
+  "VE": {
+    "id": "862",
+    "name": "Venezuela"
+  },
+  "VN": {
+    "id": "704",
+    "name": "Vietnam"
+  },
+  "WF": {
+    "id": "876",
+    "name": "Wallis and Futuna Is."
+  },
+  "YE": {
+    "id": "887",
+    "name": "Yemen"
+  },
+  "ZM": {
+    "id": "894",
+    "name": "Zambia"
+  },
+  "ZW": {
+    "id": "716",
+    "name": "Zimbabwe"
+  },
+  "XK": {
+    "id": "XK-NOID",
+    "name": "Kosovo"
+  }
+}

@@ -1,0 +1,86 @@
+# ReferenceVisa|DestinationCountry|ISO2|ResultingStatus|Conditions|SourceNote
+# Compiled from web research (secondary/tertiary sources: embassy pages, immigration-law
+# summaries, government FAQs). Cross-check before relying on for actual travel.
+US|Mexico|MX|visa_free|Valid unexpired US visa (any category) required at entry and exit; a US permanent-resident (green) card also qualifies.|Mexican consulate (SRE) guidance
+US|Panama|PA|visa_free|Must be a multiple-entry US visa valid 1 year, previously used at least once inside the US.|Embassy of Panama visa page
+US|Georgia|GE|visa_free|Valid multiple-entry US visa or US residence permit; up to 90 days within 180.|Georgia visa-policy summaries
+US|Albania|AL|visa_free|Multiple-entry US visa or residence permit that has been previously used; up to 90 days.|Albania MFA visa-regime page
+US|Serbia|RS|visa_free|Visa or residence permit must remain valid for the whole trip; up to 90 days within 180.|Serbia MFA FAQ
+US|Montenegro|ME|visa_free|Stay capped at 30 days or the visa's remaining validity, whichever is shorter.|Montenegro Law on Foreigners
+US|North Macedonia|MK|voa_or_easy_evisa|Temporary measure (in force through 31 Dec 2026); must be a multiple-entry US visa.|North Macedonia visa-policy coverage
+US|Bosnia and Herzegovina|BA|visa_free|Must be multiple-entry (single-entry does not qualify) or a US green card; up to 90 days within 180, single stay max 30.|BiH visa-policy summaries
+US|Dominican Republic|DO|visa_free|Valid US visa or US residence card.|Dominican Republic visa-policy overview
+US|El Salvador|SV|visa_free|Any valid US visa qualifies; part of the CA-4 free-movement zone (also covers Honduras, Guatemala, Nicaragua once admitted).|Visa policy of El Salvador
+US|Honduras|HN|visa_free|Any valid US visa qualifies; CA-4 free-movement zone.|Visa policy of Honduras
+US|Guatemala|GT|visa_free|CA-4 free-movement zone: once legally admitted to any CA-4 country via a valid US visa, no separate visa is needed to continue to Guatemala.|CA-4 regional free-movement agreement
+US|Nicaragua|NI|visa_free|CA-4 free-movement zone: once legally admitted to any CA-4 country via a valid US visa, no separate visa is needed to continue to Nicaragua.|CA-4 regional free-movement agreement
+US|Costa Rica|CR|visa_free|Up to 30 days; must be a multiple-entry US visa (or legal US residence).|Costa Rica tourism-board / immigration coverage
+US|Saudi Arabia|SA|voa_or_easy_evisa|Visa must have been used at least once already; visa-on-arrival route also requires flying Saudia, flynas, or flyadeal.|Immigration-law alert coverage
+US|Egypt|EG|voa_or_easy_evisa|Visa must be valid and have been previously used at least once.|Egypt e-visa/VOA coverage
+US|Uzbekistan|UZ|visa_free|Explicitly recognized, though Indonesian passports are already visa-free here directly.|Uzbekistan visa-policy coverage
+US|Moldova|MD|visa_free|Needs a C- or D-type US visa, or a US residence permit.|Moldova MFA
+US|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual valid US RESIDENCE PERMIT (green card), not just a visa stamp; grants a 14-day (extendable once) or a non-extendable 60-day VOA.|UAE Ministry of Foreign Affairs
+UK|Mexico|MX|visa_free|Same terms as the US entry above.|Mexican consulate (SRE) guidance
+UK|Panama|PA|visa_free|Same multiple-entry / previously-used / 1-year-validity rule as the US entry.|Embassy of Panama visa page
+UK|Georgia|GE|visa_free|Same as the US entry.|Georgia visa-policy summaries
+UK|Albania|AL|visa_free|Same as the US entry, previously used.|Albania MFA
+UK|Serbia|RS|visa_free|Same as the US entry.|Serbia MFA FAQ
+UK|Montenegro|ME|visa_free|Same as the US entry.|Montenegro Law on Foreigners
+UK|North Macedonia|MK|voa_or_easy_evisa|Same temporary measure as the US entry (through 2026).|North Macedonia visa-policy coverage
+UK|Dominican Republic|DO|visa_free|Explicitly named alongside Schengen/US/Ireland.|Dominican Republic visa-policy overview
+UK|Moldova|MD|visa_free|Explicitly named.|Moldova MFA
+UK|Saudi Arabia|SA|voa_or_easy_evisa|Same conditions as the US entry.|Immigration-law alert coverage
+UK|Egypt|EG|voa_or_easy_evisa|Same conditions as the US entry.|Egypt e-visa/VOA coverage
+UK|Uzbekistan|UZ|visa_free|Explicitly recognized, though already visa-free directly.|Uzbekistan visa-policy coverage
+UK|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual valid UK residence permit, not just a visa stamp.|UAE Ministry of Foreign Affairs
+SCHENGEN|Mexico|MX|visa_free|Up to 180 days; must remain valid at both entry and exit.|Mexican consulate (SRE) guidance
+SCHENGEN|Colombia|CO|visa_free|Around 90 days; Schengen visa must remain valid 180+ days from the arrival date.|General visa-policy aggregator synthesis
+SCHENGEN|Cyprus|CY|visa_free|Up to 90 days within 180; needs a double- or multiple-entry Schengen visa.|Cyprus immigration-policy coverage
+SCHENGEN|Costa Rica|CR|visa_free|Up to 30 days under the general "strong visa" waiver group.|Costa Rica tourism-board / immigration coverage
+SCHENGEN|Georgia|GE|visa_free|Same as the US entry, via the "EU member state" visa/permit clause.|Georgia visa-policy summaries
+SCHENGEN|Panama|PA|visa_free|Same multiple-entry / previously-used / 1-year-validity rule, via the "EU member states" clause.|Embassy of Panama visa page
+SCHENGEN|Montenegro|ME|visa_free|Up to 30 days.|Montenegro Law on Foreigners
+SCHENGEN|Serbia|RS|visa_free|Up to 90 days within 180.|Serbia MFA FAQ
+SCHENGEN|Kosovo|XK|visa_free|Up to 15 days; needs a multiple-entry Schengen visa or a biometric Schengen residence permit specifically.|Kosovo MFA
+SCHENGEN|North Macedonia|MK|voa_or_easy_evisa|Temporary measure (through 2026); underlying rule also covers EU/Schengen residence permits.|North Macedonia visa-policy coverage
+SCHENGEN|Bosnia and Herzegovina|BA|visa_free|Multiple-entry Schengen visa, an EU-member-state visa, or an EU/Schengen residence permit; up to 90 days within 180, single stay max 30.|BiH visa-policy summaries
+SCHENGEN|Albania|AL|visa_free|Multiple-entry, previously used inside a Schengen state.|Albania MFA
+SCHENGEN|Dominican Republic|DO|visa_free|Any Schengen member-state visa or residence card.|Dominican Republic visa-policy overview
+SCHENGEN|Moldova|MD|visa_free|C- or D-type Schengen visa, or a Schengen residence permit.|Moldova MFA
+SCHENGEN|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual residence permit from an EU member state, not just a visa stamp.|UAE Ministry of Foreign Affairs
+SCHENGEN|Saudi Arabia|SA|voa_or_easy_evisa|Visa must have been used at least once already.|Immigration-law alert coverage
+SCHENGEN|Egypt|EG|voa_or_easy_evisa|Visa must be valid and have been previously used at least once.|Egypt e-visa/VOA coverage
+SCHENGEN|El Salvador|SV|visa_free|Any Schengen member-state visa qualifies; CA-4 free-movement zone.|Visa policy of El Salvador
+SCHENGEN|Honduras|HN|visa_free|Any Schengen member-state visa qualifies; CA-4 free-movement zone.|Visa policy of Honduras
+SCHENGEN|Guatemala|GT|visa_free|CA-4 free-movement zone: once legally admitted via a valid Schengen visa, no separate visa needed to continue to Guatemala.|CA-4 regional free-movement agreement
+SCHENGEN|Nicaragua|NI|visa_free|CA-4 free-movement zone: once legally admitted via a valid Schengen visa, no separate visa needed to continue to Nicaragua.|CA-4 regional free-movement agreement
+SCHENGEN|Uzbekistan|UZ|visa_free|Explicitly recognized, though already visa-free directly.|Uzbekistan visa-policy coverage
+IE|Albania|AL|visa_free|Multiple-entry Irish visa or residence permit, previously used.|Albania MFA
+IE|Serbia|RS|visa_free|Explicitly named alongside Schengen/UK/US; up to 90 days within 180.|Serbia visa-policy coverage
+IE|Montenegro|ME|visa_free|Explicitly named; up to 30 days.|Montenegro Law on Foreigners
+IE|Dominican Republic|DO|visa_free|Explicitly named separately from Schengen/UK/US.|Dominican Republic visa-policy overview
+IE|Uzbekistan|UZ|visa_free|Explicitly named, though already visa-free directly.|Uzbekistan visa-policy coverage
+IE|Georgia|GE|visa_free|Ireland is an EU member state, covered by Georgia's "EU member state" clause (inferred, not separately confirmed).|Georgia visa-policy summaries [inferred via EU membership]
+IE|Moldova|MD|visa_free|Same EU-membership inference as Georgia.|Moldova MFA [inferred via EU membership]
+IE|Panama|PA|visa_free|Same EU-membership inference as Georgia.|Embassy of Panama visa page [inferred via EU membership]
+IE|Bosnia and Herzegovina|BA|visa_free|BiH's rule covers "a visa issued by an EU Member State" — Ireland qualifies by inference.|BiH visa-policy summaries [inferred via EU membership]
+IE|North Macedonia|MK|voa_or_easy_evisa|Via the EU/Schengen residence-permit clause (inferred).|North Macedonia visa-policy coverage [inferred]
+AU|Panama|PA|visa_free|Explicitly named; multiple-entry, previously used, 1-year validity.|Embassy of Panama visa page
+AU|Montenegro|ME|visa_free|Explicitly named; up to 30 days.|Montenegro Law on Foreigners
+AU|Georgia|GE|visa_free|Explicitly named.|Georgia visa-policy summaries
+AU|Uzbekistan|UZ|visa_free|Explicitly named, though already visa-free directly.|Uzbekistan visa-policy coverage
+AU|Egypt|EG|voa_or_easy_evisa|Part of the extended eligibility list; visa must be valid and previously used.|Egypt e-visa/VOA coverage
+AU|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual Australian residence permit, not just a visa stamp.|UAE Ministry of Foreign Affairs
+NZ|Montenegro|ME|visa_free|Explicitly named; up to 30 days.|Montenegro Law on Foreigners
+NZ|Georgia|GE|visa_free|Explicitly named.|Georgia visa-policy summaries
+NZ|Uzbekistan|UZ|visa_free|Explicitly named, though already visa-free directly.|Uzbekistan visa-policy coverage
+NZ|Egypt|EG|voa_or_easy_evisa|Part of the extended eligibility list; visa must be valid and previously used.|Egypt e-visa/VOA coverage
+NZ|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual New Zealand residence permit, not just a visa stamp.|UAE Ministry of Foreign Affairs
+JP|Mexico|MX|visa_free|Explicitly named; up to 180 days.|Mexican consulate (SRE) guidance
+JP|Panama|PA|visa_free|Explicitly named; multiple-entry, previously used, 1-year validity (unconfirmed for Japan specifically alongside the US/UK/AU/Schengen list — verify).|Embassy of Panama visa page
+JP|Georgia|GE|visa_free|Explicitly named.|Georgia visa-policy summaries
+JP|Montenegro|ME|visa_free|Explicitly named; up to 30 days.|Montenegro Law on Foreigners
+JP|Uzbekistan|UZ|visa_free|Explicitly named, though already visa-free directly.|Uzbekistan visa-policy coverage
+JP|Costa Rica|CR|visa_free|Multiple-entry visa or legal residence from Japan, up to 30 days.|Costa Rica tourism-board / immigration coverage
+JP|Egypt|EG|voa_or_easy_evisa|Part of the extended eligibility list; visa must be valid and previously used.|Egypt e-visa/VOA coverage
+JP|United Arab Emirates|AE|voa_or_easy_evisa|Requires an actual Japanese residence permit, not just a visa stamp.|UAE Ministry of Foreign Affairs

@@ -1,0 +1,2083 @@
+{
+  "generated": "2026-08-21",
+  "passport": "Indonesia",
+  "homeIso2": "ID",
+  "categories": {
+    "visa_free": {
+      "label": "Visa-Free",
+      "color": "#1fa363"
+    },
+    "voa_or_easy_evisa": {
+      "label": "Visa on Arrival / Easy e-Visa",
+      "color": "#2f9be0"
+    },
+    "eta": {
+      "label": "ETA Required",
+      "color": "#e0ab13"
+    },
+    "visa_required": {
+      "label": "Visa Required",
+      "color": "#d94141"
+    }
+  },
+  "referenceVisas": [
+    {
+      "code": "US",
+      "label": "United States Visa",
+      "flag": "🇺🇸"
+    },
+    {
+      "code": "UK",
+      "label": "United Kingdom Visa",
+      "flag": "🇬🇧"
+    },
+    {
+      "code": "SCHENGEN",
+      "label": "Schengen Visa",
+      "flag": "🇪🇺"
+    },
+    {
+      "code": "IE",
+      "label": "Ireland Visa",
+      "flag": "🇮🇪"
+    },
+    {
+      "code": "AU",
+      "label": "Australia Visa",
+      "flag": "🇦🇺"
+    },
+    {
+      "code": "NZ",
+      "label": "New Zealand Visa",
+      "flag": "🇳🇿"
+    },
+    {
+      "code": "JP",
+      "label": "Japan Visa",
+      "flag": "🇯🇵"
+    }
+  ],
+  "countries": [
+    {
+      "iso2": "AF",
+      "name": "Afghanistan",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa, extensive documentation. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "AL",
+      "name": "Albania",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Seasonal (Apr-Oct) unilateral waiver since 2024. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Multiple-entry US visa or residence permit that has been previously used; up to 90 days.",
+          "source": "Albania MFA visa-regime page"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same as the US entry, previously used.",
+          "source": "Albania MFA"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Multiple-entry, previously used inside a Schengen state.",
+          "source": "Albania MFA"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Multiple-entry Irish visa or residence permit, previously used.",
+          "source": "Albania MFA"
+        }
+      }
+    },
+    {
+      "iso2": "DZ",
+      "name": "Algeria",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "AD",
+      "name": "Andorra",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "No own border control; entered via a Schengen (France/Spain) visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AO",
+      "name": "Angola",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free 30 days per trip, max 90 days per calendar year.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AG",
+      "name": "Antigua and Barbuda",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Bilateral exemption. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "AR",
+      "name": "Argentina",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Standard tourist visa via embassy/consulate.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AM",
+      "name": "Armenia",
+      "baseline": "visa_free",
+      "maxStay": 180,
+      "note": "Unilateral exemption since 2013; VOA also available as an alternative.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AU",
+      "name": "Australia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Subclass 600 online application, biometrics, financial proof, 10-29 day processing.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AT",
+      "name": "Austria",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen short-stay visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "AZ",
+      "name": "Azerbaijan",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "ASAN e-visa online, about 3 business days processing.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BS",
+      "name": "Bahamas",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "eVisa required, online application.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BH",
+      "name": "Bahrain",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 14,
+      "note": "eVisa / visa on arrival, simple online process.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BD",
+      "name": "Bangladesh",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BB",
+      "name": "Barbados",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BY",
+      "name": "Belarus",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Bilateral visa-free agreement reached July 2026. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BE",
+      "name": "Belgium",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BZ",
+      "name": "Belize",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BJ",
+      "name": "Benin",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa online system. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BT",
+      "name": "Bhutan",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Must be arranged through a licensed tour agency plus a Sustainable Development Fee.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BO",
+      "name": "Bolivia",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BA",
+      "name": "Bosnia and Herzegovina",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Must be multiple-entry (single-entry does not qualify) or a US green card; up to 90 days within 180, single stay max 30.",
+          "source": "BiH visa-policy summaries"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Multiple-entry Schengen visa, an EU-member-state visa, or an EU/Schengen residence permit; up to 90 days within 180, single stay max 30.",
+          "source": "BiH visa-policy summaries"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "BiH's rule covers \"a visa issued by an EU Member State\" — Ireland qualifies by inference.",
+          "source": "BiH visa-policy summaries [inferred via EU membership]"
+        }
+      }
+    },
+    {
+      "iso2": "BW",
+      "name": "Botswana",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BR",
+      "name": "Brazil",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "New reciprocal exemption effective 3 July 2025.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BN",
+      "name": "Brunei",
+      "baseline": "visa_free",
+      "maxStay": 14,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Own national visa required (not yet full Schengen for land borders).",
+      "bonus": {}
+    },
+    {
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa system. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "BI",
+      "name": "Burundi",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CV",
+      "name": "Cabo Verde",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa required since 2025 (visa-on-arrival program discontinued).",
+      "bonus": {}
+    },
+    {
+      "iso2": "KH",
+      "name": "Cambodia",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CM",
+      "name": "Cameroon",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "CA",
+      "name": "Canada",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "Visitor visa (TRV) required by default; eTA only qualifies if a Canadian TRV was held in the past 10 years or a valid US visa is held (rule effective 26 May 2026).",
+      "bonus": {}
+    },
+    {
+      "iso2": "CF",
+      "name": "Central African Republic",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "TD",
+      "name": "Chad",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa system. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "CL",
+      "name": "Chile",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CN",
+      "name": "China",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Standard tourist (L) visa via embassy/visa center; 240-hour transit visa-free and Hainan 30-day group-tour rule are carve-outs.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CO",
+      "name": "Colombia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Around 90 days; Schengen visa must remain valid 180+ days from the arrival date.",
+          "source": "General visa-policy aggregator synthesis"
+        }
+      }
+    },
+    {
+      "iso2": "KM",
+      "name": "Comoros",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 45,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CR",
+      "name": "Costa Rica",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Standard tourist visa/entry card required; waived for holders of a valid US, Canada, UK, Australia or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Up to 30 days; must be a multiple-entry US visa (or legal US residence).",
+          "source": "Costa Rica tourism-board / immigration coverage"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 30 days under the general \"strong visa\" waiver group.",
+          "source": "Costa Rica tourism-board / immigration coverage"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Multiple-entry visa or legal residence from Japan, up to 30 days.",
+          "source": "Costa Rica tourism-board / immigration coverage"
+        }
+      }
+    },
+    {
+      "iso2": "HR",
+      "name": "Croatia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CU",
+      "name": "Cuba",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Tourist-card / e-visa style authorization. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "CY",
+      "name": "Cyprus",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Own national visa (pro-visa scheme waived for holders of a valid Schengen/UK/US visa).",
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 90 days within 180; needs a double- or multiple-entry Schengen visa.",
+          "source": "Cyprus immigration-policy coverage"
+        }
+      }
+    },
+    {
+      "iso2": "CZ",
+      "name": "Czechia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CD",
+      "name": "Democratic Republic of the Congo",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "DK",
+      "name": "Denmark",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "DJ",
+      "name": "Djibouti",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 31,
+      "note": "Visa on arrival / e-visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "DM",
+      "name": "Dominica",
+      "baseline": "visa_free",
+      "maxStay": 21,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "DO",
+      "name": "Dominican Republic",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa required; waived for holders of a valid US, UK, Schengen or Irish visa or residence card.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Valid US visa or US residence card.",
+          "source": "Dominican Republic visa-policy overview"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Explicitly named alongside Schengen/US/Ireland.",
+          "source": "Dominican Republic visa-policy overview"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Any Schengen member-state visa or residence card.",
+          "source": "Dominican Republic visa-policy overview"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Explicitly named separately from Schengen/UK/US.",
+          "source": "Dominican Republic visa-policy overview"
+        }
+      }
+    },
+    {
+      "iso2": "EC",
+      "name": "Ecuador",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "EG",
+      "name": "Egypt",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa required by default; visa on arrival / e-visa available only for holders of a valid, previously-used US, UK or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa must be valid and have been previously used at least once.",
+          "source": "Egypt e-visa/VOA coverage"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Same conditions as the US entry.",
+          "source": "Egypt e-visa/VOA coverage"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa must be valid and have been previously used at least once.",
+          "source": "Egypt e-visa/VOA coverage"
+        },
+        "AU": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Part of the extended eligibility list; visa must be valid and previously used.",
+          "source": "Egypt e-visa/VOA coverage"
+        },
+        "NZ": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Part of the extended eligibility list; visa must be valid and previously used.",
+          "source": "Egypt e-visa/VOA coverage"
+        },
+        "JP": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Part of the extended eligibility list; visa must be valid and previously used.",
+          "source": "Egypt e-visa/VOA coverage"
+        }
+      }
+    },
+    {
+      "iso2": "SV",
+      "name": "El Salvador",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "Online e-visa (CA-4 single-visa zone with Honduras, Guatemala, Nicaragua); waived for holders of a valid US or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Any valid US visa qualifies; part of the CA-4 free-movement zone (also covers Honduras, Guatemala, Nicaragua once admitted).",
+          "source": "Visa policy of El Salvador"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Any Schengen member-state visa qualifies; CA-4 free-movement zone.",
+          "source": "Visa policy of El Salvador"
+        }
+      }
+    },
+    {
+      "iso2": "GQ",
+      "name": "Equatorial Guinea",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ER",
+      "name": "Eritrea",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "EE",
+      "name": "Estonia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa / visa on arrival, online.",
+      "bonus": {}
+    },
+    {
+      "iso2": "FJ",
+      "name": "Fiji",
+      "baseline": "visa_free",
+      "maxStay": 120,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "FI",
+      "name": "Finland",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "FR",
+      "name": "France",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "GA",
+      "name": "Gabon",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa online. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "GM",
+      "name": "Gambia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "GE",
+      "name": "Georgia",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa online (120-day validity), no embassy visit needed; also visa-free for holders of a valid US/UK/Schengen/Japan visa or residence permit.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Valid multiple-entry US visa or US residence permit; up to 90 days within 180.",
+          "source": "Georgia visa-policy summaries"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same as the US entry.",
+          "source": "Georgia visa-policy summaries"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Same as the US entry, via the \"EU member state\" visa/permit clause.",
+          "source": "Georgia visa-policy summaries"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Ireland is an EU member state, covered by Georgia's \"EU member state\" clause (inferred, not separately confirmed).",
+          "source": "Georgia visa-policy summaries [inferred via EU membership]"
+        },
+        "AU": {
+          "status": "visa_free",
+          "conditions": "Explicitly named.",
+          "source": "Georgia visa-policy summaries"
+        },
+        "NZ": {
+          "status": "visa_free",
+          "conditions": "Explicitly named.",
+          "source": "Georgia visa-policy summaries"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Explicitly named.",
+          "source": "Georgia visa-policy summaries"
+        }
+      }
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "GH",
+      "name": "Ghana",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "e-Visa online; express processing (~3 business days) available for a higher fee.",
+      "bonus": {}
+    },
+    {
+      "iso2": "GR",
+      "name": "Greece",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "GD",
+      "name": "Grenada",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "GT",
+      "name": "Guatemala",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa (via CA-4 with El Salvador/Honduras).",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "CA-4 free-movement zone: once legally admitted to any CA-4 country via a valid US visa, no separate visa is needed to continue to Guatemala.",
+          "source": "CA-4 regional free-movement agreement"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "CA-4 free-movement zone: once legally admitted via a valid Schengen visa, no separate visa needed to continue to Guatemala.",
+          "source": "CA-4 regional free-movement agreement"
+        }
+      }
+    },
+    {
+      "iso2": "GN",
+      "name": "Guinea",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "GY",
+      "name": "Guyana",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "HT",
+      "name": "Haiti",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "HN",
+      "name": "Honduras",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Any valid US visa qualifies; CA-4 free-movement zone.",
+          "source": "Visa policy of Honduras"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Any Schengen member-state visa qualifies; CA-4 free-movement zone.",
+          "source": "Visa policy of Honduras"
+        }
+      }
+    },
+    {
+      "iso2": "HK",
+      "name": "Hong Kong",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "HU",
+      "name": "Hungary",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "IS",
+      "name": "Iceland",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "IN",
+      "name": "India",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa online, roughly 2-5 business day processing.",
+      "bonus": {}
+    },
+    {
+      "iso2": "IR",
+      "name": "Iran",
+      "baseline": "visa_free",
+      "maxStay": 15,
+      "note": "Visa-free entry up to twice per year (once per 6 months), 15 days per visit, non-extendable.",
+      "bonus": {}
+    },
+    {
+      "iso2": "IQ",
+      "name": "Iraq",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "IE",
+      "name": "Ireland",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Own national short-stay visa (non-Schengen).",
+      "bonus": {}
+    },
+    {
+      "iso2": "IL",
+      "name": "Israel",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "IT",
+      "name": "Italy",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CI",
+      "name": "Ivory Coast",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "JM",
+      "name": "Jamaica",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "JP",
+      "name": "Japan",
+      "baseline": "visa_required",
+      "maxStay": 15,
+      "note": "E-passport holders can register in person at the embassy once for a 15-day exemption; otherwise a standard visa (or agency e-visa for tour groups) is required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "JO",
+      "name": "Jordan",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KZ",
+      "name": "Kazakhstan",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KE",
+      "name": "Kenya",
+      "baseline": "eta",
+      "maxStay": 90,
+      "note": "Mandatory eTA since January 2024, about 3-day processing, paid.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KI",
+      "name": "Kiribati",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "XK",
+      "name": "Kosovo",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy visa required by default; waived for holders of a valid, multiple-entry Schengen visa or biometric Schengen residence permit (15 days).",
+      "bonus": {
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 15 days; needs a multiple-entry Schengen visa or a biometric Schengen residence permit specifically.",
+          "source": "Kosovo MFA"
+        }
+      }
+    },
+    {
+      "iso2": "KW",
+      "name": "Kuwait",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Historically limited eVisa eligibility list; Indonesia is likely excluded. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "KG",
+      "name": "Kyrgyzstan",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Visa on arrival / e-visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LA",
+      "name": "Laos",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LV",
+      "name": "Latvia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LB",
+      "name": "Lebanon",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed; on-arrival access is typically limited to specific Arab-nationality lists. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "LS",
+      "name": "Lesotho",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "LR",
+      "name": "Liberia",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "LY",
+      "name": "Libya",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa, very restrictive given ongoing instability. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "LI",
+      "name": "Liechtenstein",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LT",
+      "name": "Lithuania",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MO",
+      "name": "Macao",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MG",
+      "name": "Madagascar",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MW",
+      "name": "Malawi",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MY",
+      "name": "Malaysia",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MV",
+      "name": "Maldives",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Free visa on arrival for essentially all nationalities.",
+      "bonus": {}
+    },
+    {
+      "iso2": "ML",
+      "name": "Mali",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed, security situation may restrict travel. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "MT",
+      "name": "Malta",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MH",
+      "name": "Marshall Islands",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MR",
+      "name": "Mauritania",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "MU",
+      "name": "Mauritius",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Visa on arrival, valid up to about 2 months.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MX",
+      "name": "Mexico",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 180,
+      "note": "Free online Electronic Authorization (SAE), no embassy visit needed.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Valid unexpired US visa (any category) required at entry and exit; a US permanent-resident (green) card also qualifies.",
+          "source": "Mexican consulate (SRE) guidance"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same terms as the US entry above.",
+          "source": "Mexican consulate (SRE) guidance"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 180 days; must remain valid at both entry and exit.",
+          "source": "Mexican consulate (SRE) guidance"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; up to 180 days.",
+          "source": "Mexican consulate (SRE) guidance"
+        }
+      }
+    },
+    {
+      "iso2": "FM",
+      "name": "Micronesia",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "MD",
+      "name": "Moldova",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy visa required; waived for holders of a valid US/UK/Schengen C- or D-type visa or residence permit.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Needs a C- or D-type US visa, or a US residence permit.",
+          "source": "Moldova MFA"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Explicitly named.",
+          "source": "Moldova MFA"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "C- or D-type Schengen visa, or a Schengen residence permit.",
+          "source": "Moldova MFA"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Same EU-membership inference as Georgia.",
+          "source": "Moldova MFA [inferred via EU membership]"
+        }
+      }
+    },
+    {
+      "iso2": "MC",
+      "name": "Monaco",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "No own border control; entered via a Schengen (France) visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MN",
+      "name": "Mongolia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ME",
+      "name": "Montenegro",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Stay capped at 30 days or the visa's remaining validity, whichever is shorter.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same as the US entry.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 30 days.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; up to 30 days.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "AU": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; up to 30 days.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "NZ": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; up to 30 days.",
+          "source": "Montenegro Law on Foreigners"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; up to 30 days.",
+          "source": "Montenegro Law on Foreigners"
+        }
+      }
+    },
+    {
+      "iso2": "MA",
+      "name": "Morocco",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival, available to most nationalities.",
+      "bonus": {}
+    },
+    {
+      "iso2": "MM",
+      "name": "Myanmar",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption, confirmed active in 2026.",
+      "bonus": {}
+    },
+    {
+      "iso2": "NA",
+      "name": "Namibia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "NR",
+      "name": "Nauru",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Advance visa application required. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "NP",
+      "name": "Nepal",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival, inexpensive and simple.",
+      "bonus": {}
+    },
+    {
+      "iso2": "NL",
+      "name": "Netherlands",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "NZ",
+      "name": "New Zealand",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "Visitor visa, own paper/online application with supporting documents; no e-visa track.",
+      "bonus": {}
+    },
+    {
+      "iso2": "NI",
+      "name": "Nicaragua",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "CA-4 free-movement zone: once legally admitted to any CA-4 country via a valid US visa, no separate visa is needed to continue to Nicaragua.",
+          "source": "CA-4 regional free-movement agreement"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "CA-4 free-movement zone: once legally admitted via a valid Schengen visa, no separate visa needed to continue to Nicaragua.",
+          "source": "CA-4 regional free-movement agreement"
+        }
+      }
+    },
+    {
+      "iso2": "NE",
+      "name": "Niger",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "NG",
+      "name": "Nigeria",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "e-Visa exists but requires extensive documentation.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KP",
+      "name": "North Korea",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Guided tours/agency arrangement only; intermittent closures to foreign tourists. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy visa required by default; waived (15-day e-visa, through 2026) for holders of a valid US/UK/Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Temporary measure (in force through 31 Dec 2026); must be a multiple-entry US visa.",
+          "source": "North Macedonia visa-policy coverage"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Same temporary measure as the US entry (through 2026).",
+          "source": "North Macedonia visa-policy coverage"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Temporary measure (through 2026); underlying rule also covers EU/Schengen residence permits.",
+          "source": "North Macedonia visa-policy coverage"
+        },
+        "IE": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Via the EU/Schengen residence-permit clause (inferred).",
+          "source": "North Macedonia visa-policy coverage [inferred]"
+        }
+      }
+    },
+    {
+      "iso2": "NO",
+      "name": "Norway",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "OM",
+      "name": "Oman",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival / e-visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PK",
+      "name": "Pakistan",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival / e-visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PW",
+      "name": "Palau",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PS",
+      "name": "Palestine",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "No visa required; practical entry access is constrained by Israeli border control. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "PA",
+      "name": "Panama",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Tourist visa/sticker required; waived for holders of a 1-year, multiple-entry US, UK, Australia, Canada or Schengen visa.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Must be a multiple-entry US visa valid 1 year, previously used at least once inside the US.",
+          "source": "Embassy of Panama visa page"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same multiple-entry / previously-used / 1-year-validity rule as the US entry.",
+          "source": "Embassy of Panama visa page"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Same multiple-entry / previously-used / 1-year-validity rule, via the \"EU member states\" clause.",
+          "source": "Embassy of Panama visa page"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Same EU-membership inference as Georgia.",
+          "source": "Embassy of Panama visa page [inferred via EU membership]"
+        },
+        "AU": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; multiple-entry, previously used, 1-year validity.",
+          "source": "Embassy of Panama visa page"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Explicitly named; multiple-entry, previously used, 1-year validity (unconfirmed for Japan specifically alongside the US/UK/AU/Schengen list — verify).",
+          "source": "Embassy of Panama visa page"
+        }
+      }
+    },
+    {
+      "iso2": "PG",
+      "name": "Papua New Guinea",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "PY",
+      "name": "Paraguay",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PE",
+      "name": "Peru",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PH",
+      "name": "Philippines",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "QA",
+      "name": "Qatar",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Unilateral visa waiver for nearly all nationalities since 2017.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CG",
+      "name": "Republic of the Congo",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "RO",
+      "name": "Romania",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Own/Schengen-aligned visa required (joined air/sea Schengen March 2024).",
+      "bonus": {}
+    },
+    {
+      "iso2": "RU",
+      "name": "Russia",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 16,
+      "note": "Unified e-visa, about 4-day processing.",
+      "bonus": {}
+    },
+    {
+      "iso2": "RW",
+      "name": "Rwanda",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival for all nationalities.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KN",
+      "name": "Saint Kitts and Nevis",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "LC",
+      "name": "Saint Lucia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "WS",
+      "name": "Samoa",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SM",
+      "name": "San Marino",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "No own border control; entered via an Italy Schengen visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "ST",
+      "name": "Sao Tome and Principe",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival for all nationalities.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SA",
+      "name": "Saudi Arabia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy/visa-center application only; visit-visa suspension for some categories lifted 30 June 2025.",
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa must have been used at least once already; visa-on-arrival route also requires flying Saudia, flynas, or flyadeal.",
+          "source": "Immigration-law alert coverage"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Same conditions as the US entry.",
+          "source": "Immigration-law alert coverage"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa must have been used at least once already.",
+          "source": "Immigration-law alert coverage"
+        }
+      }
+    },
+    {
+      "iso2": "SN",
+      "name": "Senegal",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "RS",
+      "name": "Serbia",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Visa or residence permit must remain valid for the whole trip; up to 90 days within 180.",
+          "source": "Serbia MFA FAQ"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Same as the US entry.",
+          "source": "Serbia MFA FAQ"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Up to 90 days within 180.",
+          "source": "Serbia MFA FAQ"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Explicitly named alongside Schengen/UK/US; up to 90 days within 180.",
+          "source": "Serbia visa-policy coverage"
+        }
+      }
+    },
+    {
+      "iso2": "SC",
+      "name": "Seychelles",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Free visitor's permit for all nationalities; no visa concept.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SL",
+      "name": "Sierra Leone",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SG",
+      "name": "Singapore",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SK",
+      "name": "Slovakia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "SO",
+      "name": "Somalia",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival at Mogadishu airport; severe security travel-advisory country. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ZA",
+      "name": "South Africa",
+      "baseline": "eta",
+      "maxStay": 90,
+      "note": "ETA / e-visa online since 12 February 2026.",
+      "bonus": {}
+    },
+    {
+      "iso2": "KR",
+      "name": "South Korea",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Individual tourist visa required; temporary visa-free entry only for registered group tours.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SS",
+      "name": "South Sudan",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed; active conflict zone. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ES",
+      "name": "Spain",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "LK",
+      "name": "Sri Lanka",
+      "baseline": "eta",
+      "maxStay": 30,
+      "note": "Free ETA for Indonesian citizens since 25 May 2026 (previously paid).",
+      "bonus": {}
+    },
+    {
+      "iso2": "SD",
+      "name": "Sudan",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed; active conflict zone. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "SR",
+      "name": "Suriname",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "e-Tourist card / e-visa system. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "SE",
+      "name": "Sweden",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "CH",
+      "name": "Switzerland",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Schengen visa required.",
+      "bonus": {}
+    },
+    {
+      "iso2": "SY",
+      "name": "Syria",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa, extremely difficult amid ongoing transition. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "TW",
+      "name": "Taiwan",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "No individual visa-free or e-visa track for Indonesia; group-tour e-visa via a licensed agency only.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 45,
+      "note": "e-Visa online, simple process.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TZ",
+      "name": "Tanzania",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TH",
+      "name": "Thailand",
+      "baseline": "visa_free",
+      "maxStay": 60,
+      "note": "ASEAN exemption, confirmed 60-day stay as of 2026.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TL",
+      "name": "Timor-Leste",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival, about US$30.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TG",
+      "name": "Togo",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 15,
+      "note": "Visa on arrival for all nationalities.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TO",
+      "name": "Tonga",
+      "baseline": "visa_free",
+      "maxStay": 31,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "TT",
+      "name": "Trinidad and Tobago",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "TN",
+      "name": "Tunisia",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TR",
+      "name": "Turkey",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free since 24 December 2021.",
+      "bonus": {}
+    },
+    {
+      "iso2": "TM",
+      "name": "Turkmenistan",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Letter of invitation required, very restrictive process. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "TV",
+      "name": "Tuvalu",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "UG",
+      "name": "Uganda",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 30,
+      "note": "e-Visa online, simple process.",
+      "bonus": {}
+    },
+    {
+      "iso2": "UA",
+      "name": "Ukraine",
+      "baseline": "visa_free",
+      "maxStay": 14,
+      "note": "Bilateral exemption since 2018. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "AE",
+      "name": "United Arab Emirates",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 60,
+      "note": "Airline/hotel-sponsored e-visa, or conditional visa-on-arrival with qualifying third-country residency since 25 July 2026.",
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual valid US RESIDENCE PERMIT (green card), not just a visa stamp; grants a 14-day (extendable once) or a non-extendable 60-day VOA.",
+          "source": "UAE Ministry of Foreign Affairs"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual valid UK residence permit, not just a visa stamp.",
+          "source": "UAE Ministry of Foreign Affairs"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual residence permit from an EU member state, not just a visa stamp.",
+          "source": "UAE Ministry of Foreign Affairs"
+        },
+        "AU": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual Australian residence permit, not just a visa stamp.",
+          "source": "UAE Ministry of Foreign Affairs"
+        },
+        "NZ": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual New Zealand residence permit, not just a visa stamp.",
+          "source": "UAE Ministry of Foreign Affairs"
+        },
+        "JP": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Requires an actual Japanese residence permit, not just a visa stamp.",
+          "source": "UAE Ministry of Foreign Affairs"
+        }
+      }
+    },
+    {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "Standard UK visit visa; not eligible for the UK's ETA scheme.",
+      "bonus": {}
+    },
+    {
+      "iso2": "US",
+      "name": "United States",
+      "baseline": "visa_required",
+      "maxStay": 180,
+      "note": "Full embassy B1/B2 visa with interview; Indonesia is not in the US Visa Waiver Program.",
+      "bonus": {}
+    },
+    {
+      "iso2": "UY",
+      "name": "Uruguay",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "UZ",
+      "name": "Uzbekistan",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free.",
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Explicitly recognized, though Indonesian passports are already visa-free here directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "UK": {
+          "status": "visa_free",
+          "conditions": "Explicitly recognized, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Explicitly recognized, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "IE": {
+          "status": "visa_free",
+          "conditions": "Explicitly named, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "AU": {
+          "status": "visa_free",
+          "conditions": "Explicitly named, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "NZ": {
+          "status": "visa_free",
+          "conditions": "Explicitly named, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        },
+        "JP": {
+          "status": "visa_free",
+          "conditions": "Explicitly named, though already visa-free directly.",
+          "source": "Uzbekistan visa-policy coverage"
+        }
+      }
+    },
+    {
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "VA",
+      "name": "Vatican City",
+      "baseline": "visa_required",
+      "maxStay": 90,
+      "note": "No independent border control; entered via an Italy Schengen visa.",
+      "bonus": {}
+    },
+    {
+      "iso2": "VE",
+      "name": "Venezuela",
+      "baseline": "visa_free",
+      "maxStay": 90,
+      "note": "Visa-free.",
+      "bonus": {}
+    },
+    {
+      "iso2": "VN",
+      "name": "Vietnam",
+      "baseline": "visa_free",
+      "maxStay": 30,
+      "note": "ASEAN exemption.",
+      "bonus": {}
+    },
+    {
+      "iso2": "YE",
+      "name": "Yemen",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Embassy visa, extremely difficult amid conflict; near-closed in practice. (Unconfirmed by a primary source — please verify before booking.)",
+      "bonus": {}
+    },
+    {
+      "iso2": "ZM",
+      "name": "Zambia",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival.",
+      "bonus": {}
+    },
+    {
+      "iso2": "ZW",
+      "name": "Zimbabwe",
+      "baseline": "voa_or_easy_evisa",
+      "maxStay": 90,
+      "note": "Visa on arrival (KAZA UniVisa also available).",
+      "bonus": {}
+    }
+  ]
+}
