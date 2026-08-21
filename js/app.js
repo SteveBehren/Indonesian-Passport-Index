@@ -16,7 +16,7 @@
     svg: null,
     gCountries: null,
     zoom: null,
-    bonusVisa: "",        // currently selected reference visa code, "" = none
+    bonusVisas: new Set(),  // currently selected reference visa codes, empty = none
     selectedIso2: null,
     activeTab: "all",
   };
@@ -33,16 +33,21 @@
     let bestCat = country.baseline;
     let bestRank = baseRank;
     let via = null;
-    if (state.bonusVisa && country.bonus && country.bonus[state.bonusVisa]) {
-      const b = country.bonus[state.bonusVisa];
-      const r = CATEGORY_RANK[b.status];
-      if (r < bestRank) {
-        bestRank = r;
-        bestCat = b.status;
-        via = b;
-      }
+    let viaCode = null;
+    if (country.bonus) {
+      state.bonusVisas.forEach((code) => {
+        const b = country.bonus[code];
+        if (!b) return;
+        const r = CATEGORY_RANK[b.status];
+        if (r < bestRank) {
+          bestRank = r;
+          bestCat = b.status;
+          via = b;
+          viaCode = code;
+        }
+      });
     }
-    return { category: bestCat, upgraded: bestCat !== country.baseline, via };
+    return { category: bestCat, upgraded: bestCat !== country.baseline, via, viaCode };
   }
 
   function catColor(cat) {
@@ -95,22 +100,72 @@
   }
 
   function populateBonusSelect() {
-    const sel = document.getElementById("bonusVisaSelect");
-    state.data.referenceVisas.forEach((rv) => {
-      const opt = document.createElement("option");
-      opt.value = rv.code;
-      opt.textContent = `${rv.flag || ""} ${rv.label}`.trim();
-      sel.appendChild(opt);
+    const toggle = document.getElementById("bonusVisaToggle");
+    const panel = document.getElementById("bonusVisaPanel");
+
+    panel.innerHTML = state.data.referenceVisas.map((rv) => `
+      <button type="button" class="ms-option" data-code="${rv.code}" role="option" aria-selected="false">
+        <span class="ms-check">✓</span>
+        <span class="ms-flag">${rv.flag || ""}</span>
+        <span class="ms-label">${rv.label}</span>
+      </button>
+    `).join("") + `
+      <div class="ms-footer"><button type="button" class="ms-clear" id="msClearAll">Clear all</button></div>
+    `;
+
+    panel.querySelectorAll(".ms-option").forEach((btn) => {
+      btn.addEventListener("click", () => toggleBonusVisa(btn.getAttribute("data-code")));
     });
-    sel.addEventListener("change", () => {
-      state.bonusVisa = sel.value;
-      const rv = state.data.referenceVisas.find((r) => r.code === sel.value);
-      document.getElementById("bonusVisaHint").textContent = rv
-        ? `Simulating access with your ${rv.label} held valid — countries that upgrade are marked "↑ upgraded".`
-        : "";
-      document.getElementById("footnoteBonus").textContent = rv ? `+ ${rv.label} holder bonus` : "(baseline only)";
+    document.getElementById("msClearAll").addEventListener("click", () => {
+      state.bonusVisas.clear();
+      refreshBonusUI();
       renderAll();
     });
+
+    toggle.addEventListener("click", () => {
+      const open = panel.classList.toggle("hidden") === false;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".visa-select-group")) {
+        panel.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    refreshBonusUI();
+  }
+
+  function toggleBonusVisa(code) {
+    if (state.bonusVisas.has(code)) state.bonusVisas.delete(code);
+    else state.bonusVisas.add(code);
+    refreshBonusUI();
+    renderAll();
+  }
+
+  function refreshBonusUI() {
+    const panel = document.getElementById("bonusVisaPanel");
+    const toggleText = document.getElementById("bonusVisaToggleText");
+    const hint = document.getElementById("bonusVisaHint");
+    const footnoteBonus = document.getElementById("footnoteBonus");
+    const selected = state.data.referenceVisas.filter((rv) => state.bonusVisas.has(rv.code));
+
+    panel.querySelectorAll(".ms-option").forEach((btn) => {
+      const checked = state.bonusVisas.has(btn.getAttribute("data-code"));
+      btn.classList.toggle("checked", checked);
+      btn.setAttribute("aria-selected", String(checked));
+    });
+
+    if (!selected.length) {
+      toggleText.innerHTML = `<span>None — baseline Indonesian passport only</span>`;
+      hint.textContent = "";
+      footnoteBonus.textContent = "(baseline only)";
+    } else {
+      toggleText.innerHTML = selected.map((rv) => `<span class="toggle-chip">${rv.flag || ""} ${rv.code}</span>`).join("");
+      const names = selected.map((rv) => rv.label).join(" + ");
+      hint.textContent = `Simulating access with your ${names} held valid — countries that upgrade are marked "↑ upgraded".`;
+      footnoteBonus.textContent = `+ ${selected.map((rv) => rv.label).join(" + ")} holder bonus`;
+    }
   }
 
   function buildLegend() {
@@ -246,9 +301,20 @@
 
     let upgradeHtml = "";
     if (eff.upgraded && eff.via) {
-      const rv = state.data.referenceVisas.find((r) => r.code === state.bonusVisa);
-      upgradeHtml = `<div class="cd-upgrade">↑ Upgraded from <strong>${catLabel(country.baseline)}</strong> to <strong>${catLabel(eff.category)}</strong> because you hold a valid ${rv ? rv.label : state.bonusVisa}.
-        ${country.bonus[state.bonusVisa].conditions ? `<br/><span style="font-weight:400">Conditions: ${country.bonus[state.bonusVisa].conditions}</span>` : ""}</div>`;
+      const rv = state.data.referenceVisas.find((r) => r.code === eff.viaCode);
+      upgradeHtml = `<div class="cd-upgrade">↑ Upgraded from <strong>${catLabel(country.baseline)}</strong> to <strong>${catLabel(eff.category)}</strong> because you hold a valid ${rv ? rv.label : eff.viaCode}.
+        ${eff.via.conditions ? `<br/><span style="font-weight:400">Conditions: ${eff.via.conditions}</span>` : ""}</div>`;
+
+      // Other selected visas that also grant a benefit here (not necessarily the best one)
+      const others = state.data.referenceVisas.filter((rv2) =>
+        rv2.code !== eff.viaCode && state.bonusVisas.has(rv2.code) && country.bonus && country.bonus[rv2.code]
+      );
+      if (others.length) {
+        upgradeHtml += `<div class="cd-note" style="margin-top:8px">Also applicable: ${others.map((rv2) => {
+          const b = country.bonus[rv2.code];
+          return `<strong>${rv2.label}</strong> → ${catLabel(b.status)}`;
+        }).join("; ")}.</div>`;
+      }
     }
 
     el.innerHTML = `

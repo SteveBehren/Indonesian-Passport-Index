@@ -36,13 +36,15 @@
   <!-- ================= CONTROL BAR ================= -->
   <section class="controlbar">
     <div class="control-group visa-select-group">
-      <label for="bonusVisaSelect">
+      <label for="bonusVisaToggle">
         <span class="control-icon">🛂</span>
-        I also hold a valid visa / residence permit from&hellip;
+        I also hold a valid visa / residence permit from&hellip; <span class="label-hint">(pick as many as apply)</span>
       </label>
-      <select id="bonusVisaSelect">
-        <option value="">None — baseline Indonesian passport only</option>
-      </select>
+      <button type="button" id="bonusVisaToggle" class="multiselect-toggle" aria-haspopup="listbox" aria-expanded="false">
+        <span id="bonusVisaToggleText">None — baseline Indonesian passport only</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="bonusVisaPanel" class="multiselect-panel hidden" role="listbox" aria-multiselectable="true"></div>
       <span id="bonusVisaHint" class="hint"></span>
     </div>
 
