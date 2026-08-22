@@ -6,9 +6,8 @@
 <title>Indonesian Passport Index — Visa-Free Access Dashboard</title>
 <meta name="description" content="Interactive dashboard of visa requirements for Indonesian passport holders, with a world map and a second-visa 'unlock more countries' simulator." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛂</text></svg>" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -67,6 +66,9 @@
       <div class="map-toolbar">
         <div class="legend" id="legend"><!-- populated by JS --></div>
         <div class="zoom-controls">
+          <button id="shareSummary" class="icon-btn small" aria-label="Copy summary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
+          </button>
           <button id="zoomIn" class="icon-btn small" aria-label="Zoom in">+</button>
           <button id="zoomOut" class="icon-btn small" aria-label="Zoom out">&minus;</button>
           <button id="zoomReset" class="icon-btn small" aria-label="Reset zoom">⤢</button>
@@ -90,8 +92,12 @@
       </div>
 
       <div class="country-list-wrap">
-        <div class="country-list-tabs" id="listTabs"><!-- populated by JS --></div>
-        <ul class="country-list" id="countryList"><!-- populated by JS --></ul>
+        <div class="segmented" id="listTabs" role="tablist"><!-- populated by JS --></div>
+        <div class="country-list-body">
+          <ul class="country-list" id="countryList"><!-- populated by JS --></ul>
+          <div class="az-rail" id="azRail"><!-- populated by JS --></div>
+          <div class="az-rail-bubble" id="azBubble"></div>
+        </div>
       </div>
     </aside>
 
@@ -103,6 +109,9 @@
   </footer>
 
 </div>
+
+<div id="sheetBackdrop" class="sheet-backdrop"></div>
+<div id="toast" class="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
