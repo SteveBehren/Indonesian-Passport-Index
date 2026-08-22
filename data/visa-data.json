@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21",
+  "generated": "2026-08-22",
   "passport": "Indonesia",
   "homeIso2": "ID",
   "categories": {
@@ -8,7 +8,7 @@
       "color": "#1fa363"
     },
     "voa_or_easy_evisa": {
-      "label": "Visa on Arrival / Easy e-Visa",
+      "label": "VoA / eVisa",
       "color": "#2f9be0"
     },
     "eta": {
@@ -148,7 +148,7 @@
       "name": "Australia",
       "baseline": "visa_required",
       "maxStay": 90,
-      "note": "Subclass 600 online application, biometrics, financial proof, 10-29 day processing.",
+      "note": "Subclass 600 online application, biometrics, financial proof, 10-29 day processing. Digitally issued (Australia has no visa sticker/stamp), but it is a full visa application, not a simplified e-visa.",
       "bonus": {
         "AU": {
           "status": "visa_free",
@@ -953,9 +953,9 @@
     {
       "iso2": "IQ",
       "name": "Iraq",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_required",
       "maxStay": 60,
-      "note": "Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)",
+      "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, not a simplified/fast approval) rather than a quick e-visa. (Unconfirmed by a primary source — please verify before booking.)",
       "bonus": {}
     },
     {
@@ -1350,9 +1350,9 @@
     {
       "iso2": "MN",
       "name": "Mongolia",
-      "baseline": "visa_free",
-      "maxStay": 90,
-      "note": "Visa-free. (Unconfirmed by a primary source — please verify before booking.)",
+      "baseline": "visa_required",
+      "maxStay": 30,
+      "note": "Visa required; an e-visa option exists but is a full digital embassy visa (documentation, processing time) rather than a simplified/fast approval.",
       "bonus": {}
     },
     {
@@ -1466,7 +1466,7 @@
       "name": "New Zealand",
       "baseline": "visa_required",
       "maxStay": 180,
-      "note": "Visitor visa, own paper/online application with supporting documents; no e-visa track.",
+      "note": "Visitor visa via INZ's online portal, digitally issued (no physical sticker), but a full visa application with supporting documents — not a simplified e-visa.",
       "bonus": {
         "NZ": {
           "status": "visa_free",
@@ -1572,9 +1572,9 @@
     {
       "iso2": "PK",
       "name": "Pakistan",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_required",
       "maxStay": 30,
-      "note": "Visa on arrival / e-visa.",
+      "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, invitation/sponsorship requirements) rather than a quick e-visa.",
       "bonus": {}
     },
     {
@@ -1928,7 +1928,7 @@
       "name": "South Korea",
       "baseline": "visa_required",
       "maxStay": 90,
-      "note": "Individual tourist visa required; temporary visa-free entry only for registered group tours.",
+      "note": "Individual tourist (C-3) visa required, submitted via an online e-application but still a full embassy visa with documentation review — not a simplified e-visa; temporary visa-free entry only for registered group tours.",
       "bonus": {}
     },
     {
@@ -2200,7 +2200,7 @@
       "name": "United Kingdom",
       "baseline": "visa_required",
       "maxStay": 180,
-      "note": "Standard UK visit visa; not eligible for the UK's ETA scheme.",
+      "note": "Standard UK visit visa; now issued as a digital eVisa (UK has phased out physical vignette stickers) but still a full embassy visa application, not a simplified e-visa. Not eligible for the UK's ETA scheme.",
       "bonus": {
         "UK": {
           "status": "visa_free",

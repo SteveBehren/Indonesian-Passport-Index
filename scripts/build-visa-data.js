@@ -66,7 +66,7 @@ function main() {
     homeIso2: "ID",
     categories: {
       visa_free: { label: "Visa-Free", color: "#1fa363" },
-      voa_or_easy_evisa: { label: "Visa on Arrival / Easy e-Visa", color: "#2f9be0" },
+      voa_or_easy_evisa: { label: "VoA / eVisa", color: "#2f9be0" },
       eta: { label: "ETA Required", color: "#e0ab13" },
       visa_required: { label: "Visa Required", color: "#d94141" },
     },

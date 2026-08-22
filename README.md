@@ -8,7 +8,7 @@ No build step, no framework, no backend — pure static HTML/CSS/JS. Open `index
 
 - **Interactive choropleth world map** (D3 + TopoJSON) color-coded by access level:
   - 🟢 **Visa-Free** — no visa needed
-  - 🔵 **Visa on Arrival / Easy e-Visa** — obtainable on arrival or online, approved instantly to within ~3 days
+  - 🔵 **VoA / eVisa** — obtainable on arrival or online, approved instantly to within ~3 days
   - 🟡 **ETA Required** — a formal Electronic Travel Authorization scheme (ESTA/UK-ETA style)
   - 🔴 **Visa Required** — full embassy/consulate visa, or a complex e-visa requiring extensive documentation
 - **"I also hold a visa from…" simulator** — pick a reference visa (🇺🇸 US, 🇬🇧 UK, 🇪🇺 Schengen, 🇮🇪 Ireland, 🇦🇺 Australia, 🇳🇿 New Zealand, 🇯🇵 Japan) and the map + stats + country list instantly recompute which destinations upgrade (e.g. Mexico, Panama, Georgia, the Balkans and others waive their normal visa requirement for travelers already holding one of these "reference" visas).
