@@ -1,3 +1,7 @@
 node_modules/
 *.log
 .DS_Store
+
+# Intermediate artifact of the daily data refresh; provenance is recorded
+# in data/visa-data.json (source + lastVerified) and data/changelog.json.
+data/upstream-snapshot.json

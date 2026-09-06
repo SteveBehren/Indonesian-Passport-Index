@@ -1,85 +1,169 @@
-/* ============================================================
-   Indonesian Passport Index — dashboard logic
-   ============================================================ */
+/* Indonesian Passport Index
+ * ---------------------------------------------------------------------------
+ * Static dashboard. Data is produced by the pipeline in scripts/ and refreshed
+ * daily in CI; this file only renders it.
+ *
+ * Deliberately one control per job:
+ *   - the summary counts ARE the category filter (no separate tab strip)
+ *   - search filters the list in place (no second dropdown of the same hits)
+ *   - the second-visa chips are always visible (no dropdown to open first)
+ */
 (function () {
   "use strict";
 
-  const CATEGORY_RANK = { visa_free: 0, voa_or_easy_evisa: 1, eta: 2, visa_required: 3 };
-  const CATEGORY_ORDER = ["visa_free", "voa_or_easy_evisa", "eta", "visa_required"];
-  const LS_KEY_VISAS = "ipi-bonus-visas";
-  const LS_KEY_THEME = "ipi-theme";
-  const MOBILE_BREAKPOINT = 640;
+  const LS_VISAS = "ipi-bonus-visas";
+  const LS_THEME = "ipi-theme";
+  const MOBILE_BP = 640;
+
+  // Lower rank = better access. Used to pick the best status across the
+  // baseline and every selected second visa.
+  const RANK = { visa_free: 0, voa_or_easy_evisa: 1, eta: 2, visa_required: 3 };
 
   const state = {
-    data: null,          // visa-data.json
-    topoIndex: null,     // iso2 -> {id, name}
-    world: null,         // topojson
-    projection: null,
-    path: null,
-    svg: null,
-    gCountries: null,
-    zoom: null,
-    bonusVisas: new Set(),  // currently selected reference visa codes, empty = none
+    data: null,
+    changelog: null,
+    topoIndex: null,
+    world: null,
+    bonusVisas: new Set(),
+    filter: "all",
+    search: "",
     selectedIso2: null,
-    activeTab: "all",
-    lastCounts: null,     // for animated stat counters
+    projection: null,
+    pathGen: null,
+    zoom: null,
+    svg: null,
+    g: null,
   };
 
-  function flagEmoji(iso2) {
-    if (!iso2 || iso2.length !== 2) return "🏳️";
-    const A = 0x1f1e6;
-    const chars = iso2.toUpperCase().split("").map((c) => String.fromCodePoint(A + (c.charCodeAt(0) - 65)));
-    return chars.join("");
-  }
+  /* ================= helpers ================= */
 
-  function prefersReducedMotion() {
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
+  const $ = (id) => document.getElementById(id);
 
-  function isMobileViewport() {
-    return window.innerWidth <= MOBILE_BREAKPOINT;
+  function reducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
-
-  function effectiveStatus(country) {
-    const baseRank = CATEGORY_RANK[country.baseline];
-    let bestCat = country.baseline;
-    let bestRank = baseRank;
-    let via = null;
-    let viaCode = null;
-    if (country.bonus) {
-      state.bonusVisas.forEach((code) => {
-        const b = country.bonus[code];
-        if (!b) return;
-        const r = CATEGORY_RANK[b.status];
-        if (r < bestRank) {
-          bestRank = r;
-          bestCat = b.status;
-          via = b;
-          viaCode = code;
-        }
-      });
-    }
-    return { category: bestCat, upgraded: bestCat !== country.baseline, via, viaCode };
+  function isMobile() {
+    return window.innerWidth <= MOBILE_BP;
   }
-
-  function catColor(cat) {
-    const c = state.data.categories[cat];
-    return c ? c.color : "var(--c-nodata)";
-  }
-  function catLabel(cat) {
-    const c = state.data.categories[cat];
-    return c ? c.label : "No data";
-  }
-
-  /* ---------------- Data loading ---------------- */
   async function loadJSON(url) {
     const res = await fetch(url);
-    if (!res.ok) throw new Error("Failed to load " + url);
+    if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
     return res.json();
   }
 
+  function flagEmoji(iso2) {
+    if (!iso2 || iso2.length !== 2) return "🏳️";
+    return String.fromCodePoint(
+      ...iso2.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)
+    );
+  }
+
+  const catLabel = (key) => state.data.categories[key]?.label || key;
+
+  function catColor(key) {
+    const map = {
+      visa_free: "--c-free",
+      voa_or_easy_evisa: "--c-voa",
+      eta: "--c-eta",
+      visa_required: "--c-req",
+    };
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(map[key] || "--c-req")
+      .trim();
+  }
+  const homeColor = () =>
+    getComputedStyle(document.documentElement).getPropertyValue("--c-home").trim();
+  const landColor = () =>
+    getComputedStyle(document.documentElement).getPropertyValue("--map-land").trim();
+
+  /**
+   * Best status for a country given the currently selected second visas.
+   * Returns the baseline unless a held visa unlocks something better.
+   */
+  function effectiveStatus(country) {
+    let best = { category: country.baseline, upgraded: false, via: null, rule: null };
+    for (const code of state.bonusVisas) {
+      const rule = country.bonus && country.bonus[code];
+      if (!rule) continue;
+      if (RANK[rule.status] < RANK[best.category]) {
+        best = { category: rule.status, upgraded: true, via: code, rule };
+      }
+    }
+    return best;
+  }
+
+  /** Countries that issue a held visa are themselves reachable with it. */
+  function issuerIso2s() {
+    const out = new Set();
+    for (const code of state.bonusVisas) {
+      if (code === "US") out.add("US");
+      else if (code === "UK") out.add("GB");
+      else if (code === "IE") out.add("IE");
+      else if (code === "AU") out.add("AU");
+      else if (code === "NZ") out.add("NZ");
+      else if (code === "JP") out.add("JP");
+      else if (code === "SCHENGEN") {
+        [
+          "AT","BE","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IT","LV","LI","LT","LU",
+          "MT","NL","NO","PL","PT","SK","SI","ES","SE","CH","HR","BG","RO",
+        ].forEach((c) => out.add(c));
+      }
+    }
+    return out;
+  }
+
+  /* ================= persistence ================= */
+
+  function restoreBonusVisas() {
+    try {
+      const raw = localStorage.getItem(LS_VISAS);
+      if (!raw) return;
+      const codes = JSON.parse(raw);
+      if (!Array.isArray(codes)) return;
+      const valid = new Set(state.data.referenceVisas.map((v) => v.code));
+      codes.filter((c) => valid.has(c)).forEach((c) => state.bonusVisas.add(c));
+    } catch {
+      /* corrupt or unavailable storage is not worth surfacing */
+    }
+  }
+  function persistBonusVisas() {
+    try {
+      localStorage.setItem(LS_VISAS, JSON.stringify([...state.bonusVisas]));
+    } catch {
+      /* private mode */
+    }
+  }
+
+  function initTheme() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(LS_THEME);
+    } catch {
+      /* ignore */
+    }
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+
+    $("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const isDark = cur
+        ? cur === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem(LS_THEME, next);
+      } catch {
+        /* ignore */
+      }
+      paintMap(); // colours are read from CSS variables
+    });
+  }
+
+  /* ================= init ================= */
+
   async function init() {
     initTheme();
+
     const [visaData, topoIndex, world] = await Promise.all([
       loadJSON("data/visa-data.json"),
       loadJSON("data/topo-index.json"),
@@ -88,633 +172,691 @@
     state.data = visaData;
     state.topoIndex = topoIndex;
     state.world = world;
+    state.changelog = await loadJSON("data/changelog.json").catch(() => ({ entries: [] }));
 
     restoreBonusVisas();
-    populateBonusSelect();
+    buildVisaChips();
     buildLegend();
     buildMap();
     renderAll();
-    bindGlobalEvents();
-    initStickyHeader();
-    initKeyboardShortcuts();
-
-    const meta = document.getElementById("dataMeta");
-    if (meta) meta.textContent = `Dataset last compiled: ${visaData.generated || "n/a"} · ${visaData.countries.length} destinations tracked.`;
+    renderChanges();
+    renderProvenance();
+    bindEvents();
   }
 
-  function initTheme() {
-    const saved = localStorage.getItem(LS_KEY_THEME);
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const isDark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const next = isDark ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem(LS_KEY_THEME, next);
+  function renderAll() {
+    paintMap();
+    renderFilters();
+    renderList();
+    renderDetail();
+  }
+
+  /* ================= filter row (counts + filter in one) ================= */
+
+  function categoryCounts() {
+    const counts = { all: state.data.countries.length };
+    Object.keys(state.data.categories).forEach((k) => (counts[k] = 0));
+    state.data.countries.forEach((c) => {
+      counts[effectiveStatus(c).category]++;
     });
+    return counts;
   }
 
-  function initStickyHeader() {
-    const topbar = document.querySelector(".topbar");
-    if (!topbar) return;
-    const onScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 4);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
+  function renderFilters() {
+    const row = $("filterRow");
+    const counts = categoryCounts();
+    const defs = [
+      { key: "all", label: "All destinations" },
+      ...Object.keys(state.data.categories).map((k) => ({ key: k, label: catLabel(k) })),
+    ];
 
-  function restoreBonusVisas() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(LS_KEY_VISAS) || "[]");
-      const valid = new Set(state.data.referenceVisas.map((rv) => rv.code));
-      saved.forEach((code) => { if (valid.has(code)) state.bonusVisas.add(code); });
-    } catch (e) { /* ignore malformed storage */ }
-  }
-  function persistBonusVisas() {
-    try { localStorage.setItem(LS_KEY_VISAS, JSON.stringify(Array.from(state.bonusVisas))); } catch (e) { /* storage unavailable */ }
-  }
-
-  function populateBonusSelect() {
-    const toggle = document.getElementById("bonusVisaToggle");
-    const panel = document.getElementById("bonusVisaPanel");
-
-    panel.innerHTML = state.data.referenceVisas.map((rv) => `
-      <button type="button" class="ms-option" data-code="${rv.code}" role="option" aria-selected="false">
-        <span class="ms-check">✓</span>
-        <span class="ms-flag">${rv.flag || ""}</span>
-        <span class="ms-label">${rv.label}</span>
-      </button>
-    `).join("") + `
-      <div class="ms-footer"><button type="button" class="ms-clear" id="msClearAll">Clear all</button></div>
-    `;
-
-    panel.querySelectorAll(".ms-option").forEach((btn) => {
-      btn.addEventListener("click", () => toggleBonusVisa(btn.getAttribute("data-code")));
-    });
-    document.getElementById("msClearAll").addEventListener("click", () => {
-      state.bonusVisas.clear();
-      persistBonusVisas();
-      refreshBonusUI();
-      renderAll();
-    });
-
-    toggle.addEventListener("click", () => {
-      const open = panel.classList.toggle("hidden") === false;
-      toggle.setAttribute("aria-expanded", String(open));
-      if (open) document.getElementById("searchResults").classList.add("hidden");
-    });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".visa-select-group")) {
-        panel.classList.add("hidden");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    refreshBonusUI();
-  }
-
-  function toggleBonusVisa(code) {
-    if (state.bonusVisas.has(code)) state.bonusVisas.delete(code);
-    else state.bonusVisas.add(code);
-    persistBonusVisas();
-    refreshBonusUI();
-    renderAll();
-  }
-
-  function refreshBonusUI() {
-    const panel = document.getElementById("bonusVisaPanel");
-    const toggleText = document.getElementById("bonusVisaToggleText");
-    const hint = document.getElementById("bonusVisaHint");
-    const footnoteBonus = document.getElementById("footnoteBonus");
-    const selected = state.data.referenceVisas.filter((rv) => state.bonusVisas.has(rv.code));
-
-    panel.querySelectorAll(".ms-option").forEach((btn) => {
-      const checked = state.bonusVisas.has(btn.getAttribute("data-code"));
-      btn.classList.toggle("checked", checked);
-      btn.setAttribute("aria-selected", String(checked));
-    });
-
-    if (!selected.length) {
-      toggleText.innerHTML = `<span>None selected — baseline passport only</span>`;
-      hint.textContent = "";
-      footnoteBonus.textContent = "(baseline only)";
+    // Build once, then only update counts/selection so the numbers can
+    // animate rather than the whole row flashing.
+    if (row.children.length !== defs.length) {
+      row.innerHTML = defs
+        .map(
+          (d) => `
+        <button type="button" role="tab" class="filter-btn f-${d.key}" data-filter="${d.key}"
+                aria-selected="${d.key === state.filter}">
+          <span class="filter-count" data-count>${counts[d.key]}</span>
+          <span class="filter-label">
+            ${d.key === "all" ? "" : '<span class="filter-swatch" style="background:currentColor"></span>'}
+            ${d.label}
+          </span>
+        </button>`
+        )
+        .join("");
+      row.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-filter");
+          state.filter = state.filter === key && key !== "all" ? "all" : key;
+          renderFilters();
+          renderList();
+        });
+      });
     } else {
-      toggleText.innerHTML = selected.map((rv) => `<span class="toggle-chip">${rv.flag || ""} ${rv.code}</span>`).join("");
-      const names = selected.map((rv) => rv.label).join(" + ");
-      hint.textContent = `Simulating access with your ${names} held valid — countries that upgrade are marked "↑".`;
-      footnoteBonus.textContent = `+ ${selected.map((rv) => rv.label).join(" + ")} holder bonus`;
+      defs.forEach((d, i) => {
+        const btn = row.children[i];
+        btn.setAttribute("aria-selected", String(d.key === state.filter));
+        const el = btn.querySelector("[data-count]");
+        animateCount(el, parseInt(el.textContent, 10) || 0, counts[d.key]);
+      });
     }
   }
 
-  function buildLegend() {
-    const legend = document.getElementById("legend");
-    legend.innerHTML = "";
-    CATEGORY_ORDER.forEach((cat) => {
-      const c = state.data.categories[cat];
-      const item = document.createElement("div");
-      item.className = "legend-item";
-      item.innerHTML = `<span class="legend-swatch" style="background:${c.color}"></span>${c.label}`;
-      legend.appendChild(item);
-    });
-    const home = document.createElement("div");
-    home.className = "legend-item";
-    home.innerHTML = `<span class="legend-swatch" style="background:var(--c-home)"></span>Indonesia (home)`;
-    legend.appendChild(home);
+  /** Counts change when a visa is toggled; animating shows what moved. */
+  function animateCount(el, from, to) {
+    if (from === to) return;
+    if (reducedMotion()) {
+      el.textContent = String(to);
+      return;
+    }
+    const start = performance.now();
+    const dur = 400;
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
-  /* ---------------- Map ---------------- */
+  /* ================= second-visa chips ================= */
+
+  function buildVisaChips() {
+    const wrap = $("visaChips");
+    wrap.innerHTML = state.data.referenceVisas
+      .map(
+        (v) => `
+      <button type="button" class="chip" data-visa="${v.code}"
+              aria-pressed="${state.bonusVisas.has(v.code)}">
+        <svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span class="chip-flag">${v.flag}</span>
+        <span>${v.label.replace(/ Visa$/, "")}</span>
+      </button>`
+      )
+      .join("");
+
+    wrap.querySelectorAll("[data-visa]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.getAttribute("data-visa");
+        if (state.bonusVisas.has(code)) state.bonusVisas.delete(code);
+        else state.bonusVisas.add(code);
+        btn.setAttribute("aria-pressed", String(state.bonusVisas.has(code)));
+        persistBonusVisas();
+        renderAll();
+      });
+    });
+  }
+
+  /* ================= legend ================= */
+
+  function buildLegend() {
+    const legend = $("legend");
+    const items = Object.entries(state.data.categories).map(
+      ([key, cat]) =>
+        `<span class="legend-item"><span class="legend-dot" style="background:var(${
+          { visa_free: "--c-free", voa_or_easy_evisa: "--c-voa", eta: "--c-eta", visa_required: "--c-req" }[key]
+        })"></span>${cat.label}</span>`
+    );
+    items.push(
+      '<span class="legend-item"><span class="legend-dot" style="background:var(--c-home)"></span>Indonesia</span>'
+    );
+    legend.innerHTML = items.join("");
+  }
+
+  /* ================= map ================= */
+
   function buildMap() {
     const svg = d3.select("#worldMap");
     state.svg = svg;
-    const width = 960, height = 500;
+    state.g = svg.append("g");
 
-    state.projection = d3.geoNaturalEarth1().scale(168).translate([width / 2, height / 2 + 10]);
-    state.path = d3.geoPath(state.projection);
+    const countries = topojson.feature(state.world, state.world.objects.countries);
+    state.projection = d3
+      .geoNaturalEarth1()
+      .fitExtent([[6, 6], [954, 494]], countries);
+    state.pathGen = d3.geoPath(state.projection);
 
-    const features = topojson.feature(state.world, state.world.objects.countries).features;
-
-    const g = svg.append("g").attr("class", "countries-g");
-    state.gCountries = g;
-
-    // Build iso2 lookup by topo id / name for fast reverse mapping
-    const idToIso2 = {};
-    const nameToIso2 = {};
-    Object.entries(state.topoIndex).forEach(([iso2, info]) => {
-      idToIso2[info.id] = iso2;
-      nameToIso2[info.name] = iso2;
+    // topo feature id -> our iso2. Entries are {id, name}; ids are
+    // zero-padded strings ("004"), so compare them as strings.
+    const idToIso = new Map();
+    Object.entries(state.topoIndex).forEach(([iso2, entry]) => {
+      const id = entry && typeof entry === "object" ? entry.id : entry;
+      if (id != null) idToIso.set(String(id), iso2);
     });
+    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
 
-    g.selectAll("path.country")
-      .data(features)
+    state.g
+      .selectAll("path")
+      .data(countries.features)
       .join("path")
-      .attr("class", "country")
-      .attr("d", state.path)
-      .attr("data-iso2", (d) => idToIso2[d.id] || nameToIso2[d.properties && d.properties.name] || "")
-      .on("mousemove", onCountryHover)
-      .on("mouseleave", onCountryLeave)
-      .on("click", onCountryClick);
+      .attr("d", state.pathGen)
+      .attr("stroke", "var(--map-stroke)")
+      .attr("stroke-width", 0.4)
+      .attr("data-iso2", (d) => idToIso.get(String(d.id)) || "")
+      .attr("class", (d) => (byIso.has(idToIso.get(String(d.id))) ? "clickable" : ""))
+      .on("click", (event, d) => {
+        const iso2 = idToIso.get(String(d.id));
+        if (iso2 && byIso.has(iso2)) selectCountry(iso2);
+      })
+      .on("pointerenter", (event, d) => {
+        const iso2 = idToIso.get(String(d.id));
+        const country = byIso.get(iso2);
+        if (!country) return;
+        showTooltip(event, country);
+      })
+      .on("pointermove", (event, d) => {
+        const iso2 = idToIso.get(String(d.id));
+        if (byIso.has(iso2)) positionTooltip(event);
+      })
+      .on("pointerleave", hideTooltip);
 
-    state.zoom = d3.zoom()
+    state.zoom = d3
+      .zoom()
       .scaleExtent([1, 8])
-      .on("zoom", (event) => {
-        g.attr("transform", event.transform);
-      });
+      .on("zoom", (event) => state.g.attr("transform", event.transform));
     svg.call(state.zoom);
 
-    document.getElementById("shareSummary").addEventListener("click", shareSummary);
-    document.getElementById("zoomIn").addEventListener("click", () => svg.transition().duration(200).call(state.zoom.scaleBy, 1.5));
-    document.getElementById("zoomOut").addEventListener("click", () => svg.transition().duration(200).call(state.zoom.scaleBy, 1 / 1.5));
-    document.getElementById("zoomReset").addEventListener("click", () => svg.transition().duration(300).call(state.zoom.transform, d3.zoomIdentity));
-  }
-
-  function countryByIso2(iso2) {
-    if (!iso2) return null;
-    if (iso2 === state.data.homeIso2) return { home: true, iso2, name: state.data.passport };
-    return state.data.countries.find((c) => c.iso2 === iso2) || null;
-  }
-
-  function fillForIso2(iso2) {
-    if (!iso2) return "var(--c-nodata)";
-    if (iso2 === state.data.homeIso2) return "var(--c-home)";
-    const country = countryByIso2(iso2);
-    if (!country) return "var(--c-nodata)";
-    return catColor(effectiveStatus(country).category);
+    $("zoomIn").addEventListener("click", () => svg.transition().duration(260).call(state.zoom.scaleBy, 1.6));
+    $("zoomOut").addEventListener("click", () => svg.transition().duration(260).call(state.zoom.scaleBy, 1 / 1.6));
+    $("zoomReset").addEventListener("click", () =>
+      svg.transition().duration(320).call(state.zoom.transform, d3.zoomIdentity)
+    );
   }
 
   function paintMap() {
-    state.gCountries.selectAll("path.country")
-      .classed("is-home", function () { return this.getAttribute("data-iso2") === state.data.homeIso2; })
-      .classed("is-selected", function () { return this.getAttribute("data-iso2") === state.selectedIso2; })
-      .attr("fill", function () { return fillForIso2(this.getAttribute("data-iso2")); });
+    if (!state.g) return;
+    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
+    const issuers = issuerIso2s();
+    const home = state.data.homeIso2;
+
+    state.g.selectAll("path").attr("fill", function () {
+      const iso2 = this.getAttribute("data-iso2");
+      if (!iso2) return landColor();
+      if (iso2 === home) return homeColor();
+      if (issuers.has(iso2)) return catColor("visa_free");
+      const country = byIso.get(iso2);
+      if (!country) return landColor();
+      return catColor(effectiveStatus(country).category);
+    });
+
+    state.g
+      .selectAll("path")
+      .classed("is-selected", function () {
+        return this.getAttribute("data-iso2") === state.selectedIso2;
+      });
   }
 
-  function onCountryHover(event, d) {
-    const iso2 = event.currentTarget.getAttribute("data-iso2");
-    const tt = document.getElementById("mapTooltip");
-    if (iso2 === state.data.homeIso2) {
-      tt.innerHTML = `${flagEmoji(iso2)} <strong>${state.data.passport}</strong> <span class="tt-status">home country</span>`;
-    } else {
-      const country = countryByIso2(iso2);
-      if (!country) {
-        tt.innerHTML = `<strong>${(d.properties && d.properties.name) || "Unknown"}</strong> <span class="tt-status">no data</span>`;
-      } else {
-        const eff = effectiveStatus(country);
-        tt.innerHTML = `${flagEmoji(iso2)} <strong>${country.name}</strong> <span class="tt-status">${catLabel(eff.category)}${eff.upgraded ? " ↑" : ""}</span>`;
-      }
+  function showTooltip(event, country) {
+    const tip = $("mapTooltip");
+    const eff = effectiveStatus(country);
+    tip.innerHTML =
+      `${flagEmoji(country.iso2)} <strong>${country.name}</strong> ` +
+      `<span class="tt-status">· ${catLabel(eff.category)}${
+        country.maxStay ? ` · ${country.maxStay}d` : ""
+      }</span>`;
+    tip.hidden = false;
+    positionTooltip(event);
+  }
+  function positionTooltip(event) {
+    const tip = $("mapTooltip");
+    const wrap = tip.parentElement.getBoundingClientRect();
+    const x = event.clientX - wrap.left;
+    const y = event.clientY - wrap.top;
+    tip.style.left = Math.min(Math.max(8, x + 14), wrap.width - tip.offsetWidth - 8) + "px";
+    tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + "px";
+  }
+  function hideTooltip() {
+    $("mapTooltip").hidden = true;
+  }
+
+  /* ================= country list ================= */
+
+  function visibleCountries() {
+    let list = state.data.countries.map((c) => ({ c, eff: effectiveStatus(c) }));
+    if (state.filter !== "all") list = list.filter((x) => x.eff.category === state.filter);
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      list = list.filter(
+        (x) => x.c.name.toLowerCase().includes(q) || x.c.iso2.toLowerCase() === q
+      );
     }
-    tt.classList.remove("hidden");
-    const wrap = document.querySelector(".map-wrap").getBoundingClientRect();
-    tt.style.left = (event.clientX - wrap.left) + "px";
-    tt.style.top = (event.clientY - wrap.top) + "px";
-  }
-  function onCountryLeave() {
-    document.getElementById("mapTooltip").classList.add("hidden");
-  }
-  function onCountryClick(event) {
-    const iso2 = event.currentTarget.getAttribute("data-iso2");
-    if (!iso2 || iso2 === state.data.homeIso2) return;
-    selectCountry(iso2);
+    return list.sort((a, b) => a.c.name.localeCompare(b.c.name));
   }
 
-  /* ---------------- Detail panel / bottom sheet ---------------- */
+  function renderList() {
+    const ul = $("countryList");
+    const list = visibleCountries();
+    const letters = new Set();
+    let last = "";
+
+    const rows = list
+      .map(({ c, eff }) => {
+        const letter = c.name[0].toUpperCase();
+        let head = "";
+        if (letter !== last && /[A-Z]/.test(letter)) {
+          last = letter;
+          letters.add(letter);
+          head = `<li class="cl-letter" data-letter="${letter}">${letter}</li>`;
+        }
+        return (
+          head +
+          `<li class="cl-item ${eff.upgraded ? "is-upgraded" : ""} ${
+            c.iso2 === state.selectedIso2 ? "is-active" : ""
+          }" data-iso2="${c.iso2}" role="button" tabindex="0">
+            <span class="cl-dot" style="background:${catColor(eff.category)}"></span>
+            <span class="cl-flag">${flagEmoji(c.iso2)}</span>
+            <span class="cl-name">${c.name}</span>
+            <span class="cl-days">${c.maxStay ? c.maxStay + "d" : ""}</span>
+          </li>`
+        );
+      })
+      .join("");
+
+    ul.innerHTML = rows || `<li class="cl-empty">No destinations match.</li>`;
+    ul.querySelectorAll(".cl-item").forEach((li) => {
+      const pick = () => selectCountry(li.getAttribute("data-iso2"));
+      li.addEventListener("click", pick);
+      li.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick();
+        }
+      });
+    });
+
+    buildAzRail(letters);
+  }
+
+  /* A-Z index, Contacts-style: tap or drag to jump. */
+  function buildAzRail(available) {
+    const rail = $("azRail");
+    const bubble = $("azBubble");
+    const list = $("countryList");
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    rail.innerHTML = letters
+      .map(
+        (l) =>
+          `<button type="button" tabindex="-1" data-letter="${l}" class="${
+            available.has(l) ? "has-matches" : ""
+          }" ${available.has(l) ? "" : "disabled"}>${l}</button>`
+      )
+      .join("");
+
+    function jumpTo(letter) {
+      const target = list.querySelector(`.cl-letter[data-letter="${letter}"]`);
+      if (!target) return;
+      // Rect deltas, not offsetTop: the offsetParent chain differs between
+      // the scroll container and its children.
+      const top =
+        list.scrollTop +
+        (target.getBoundingClientRect().top - list.getBoundingClientRect().top) -
+        2;
+      // The list is scroll-behavior:smooth for wheel use, but a rail tap must
+      // land immediately; "instant" overrides the CSS for this one scroll.
+      list.scrollTo({ top, behavior: "instant" });
+      bubble.textContent = letter;
+      bubble.classList.add("visible");
+    }
+
+    function letterAt(clientY, target) {
+      const direct = target && target.closest && target.closest("button[data-letter]");
+      if (direct) return direct.getAttribute("data-letter");
+      // Fall back to the vertically nearest button. Measuring real rects is
+      // robust to the rail being centred rather than stretched.
+      let best = null;
+      let bestDist = Infinity;
+      rail.querySelectorAll("button[data-letter]").forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const dist = Math.abs(clientY - (r.top + r.bottom) / 2);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = b;
+        }
+      });
+      return best && best.getAttribute("data-letter");
+    }
+
+    // Listeners live on the rail, which persists across re-renders, so they
+    // are attached once and read the current letter set through the closure.
+    if (rail.dataset.bound !== "1") {
+      rail.dataset.bound = "1";
+      let dragging = false;
+      const handle = (e) => {
+        const l = letterAt(e.clientY, e.target);
+        if (l && rail.__available && rail.__available.has(l)) jumpTo(l);
+      };
+      rail.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        // Capture makes the drag continue outside the rail; it also
+        // suppresses the synthetic click, so taps are handled here too.
+        rail.setPointerCapture(e.pointerId);
+        handle(e);
+      });
+      rail.addEventListener("pointermove", (e) => {
+        if (dragging) handle(e);
+      });
+      ["pointerup", "pointercancel"].forEach((ev) =>
+        rail.addEventListener(ev, () => {
+          dragging = false;
+          bubble.classList.remove("visible");
+        })
+      );
+      rail.__jumpTo = jumpTo;
+    }
+    rail.__available = available;
+  }
+
+  /* ================= detail ================= */
+
   function selectCountry(iso2) {
     state.selectedIso2 = iso2;
-    paintMap();
     renderDetail();
-    if (isMobileViewport()) {
-      openSheet();
-    } else {
-      document.getElementById("countryDetail").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
-    }
+    paintMap();
+    renderList();
+    if (isMobile()) openSheet();
   }
 
   function deselectCountry() {
     state.selectedIso2 = null;
-    paintMap();
     closeSheet();
     renderDetail();
+    paintMap();
+    renderList();
   }
 
   function openSheet() {
-    const el = document.getElementById("countryDetail");
-    const backdrop = document.getElementById("sheetBackdrop");
+    const el = $("countryDetail");
+    const backdrop = $("sheetBackdrop");
     el.classList.add("as-sheet");
-    backdrop.classList.add("visible");
+    backdrop.hidden = false;
     document.body.classList.add("sheet-open");
-    requestAnimationFrame(() => el.classList.add("sheet-visible"));
+    requestAnimationFrame(() => {
+      el.classList.add("sheet-visible");
+      backdrop.classList.add("visible");
+    });
   }
+
   function closeSheet() {
-    const el = document.getElementById("countryDetail");
-    const backdrop = document.getElementById("sheetBackdrop");
+    const el = $("countryDetail");
+    const backdrop = $("sheetBackdrop");
     el.classList.remove("sheet-visible");
     backdrop.classList.remove("visible");
     document.body.classList.remove("sheet-open");
-    window.setTimeout(() => el.classList.remove("as-sheet"), prefersReducedMotion() ? 0 : 400);
-  }
-
-  function shareCountry(country, eff) {
-    const lines = [
-      `${flagEmoji(country.iso2)} ${country.name} — ${catLabel(eff.category)}`,
-      country.maxStay ? `Max stay: ${country.maxStay} days` : null,
-      eff.upgraded ? `(Upgraded from ${catLabel(country.baseline)} via a held reference visa)` : null,
-      "",
-      "Indonesian Passport Index",
-    ].filter(Boolean).join("\n");
-    copyToClipboard(lines, `Copied ${country.name} details`);
-  }
-
-  function shareSummary() {
-    const counts = { visa_free: 0, voa_or_easy_evisa: 0, eta: 0, visa_required: 0 };
-    state.data.countries.forEach((c) => { counts[effectiveStatus(c).category]++; });
-    const selected = state.data.referenceVisas.filter((rv) => state.bonusVisas.has(rv.code));
-    const via = selected.length ? ` (holding ${selected.map((rv) => rv.label).join(" + ")})` : "";
-    const lines = [
-      `🇮🇩 Indonesian Passport Index${via}`,
-      `${counts.visa_free} Visa-Free · ${counts.voa_or_easy_evisa} VoA/eVisa · ${counts.eta} ETA · ${counts.visa_required} Visa Required`,
-      `(${state.data.countries.length} destinations tracked)`,
-    ].join("\n");
-    copyToClipboard(lines, "Copied summary to clipboard");
-  }
-
-  function copyToClipboard(text, successMessage) {
-    const done = () => showToast(successMessage);
-    const fail = () => {
-      // Fallback for contexts without Clipboard API permission
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        done();
-      } catch (e) {
-        showToast("Couldn't copy — select and copy manually");
-      }
+    const done = () => {
+      el.classList.remove("as-sheet");
+      backdrop.hidden = true;
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fail);
+    if (reducedMotion()) done();
+    else setTimeout(done, 420);
+  }
+
+  function renderDetail() {
+    const el = $("countryDetail");
+    const country = state.data.countries.find((c) => c.iso2 === state.selectedIso2);
+
+    if (!country) {
+      el.className = "detail is-empty";
+      el.innerHTML = `<div class="detail-empty"><p>Select a country to see its requirement, allowed stay, and official source.</p></div>`;
+      return;
+    }
+
+    const eff = effectiveStatus(country);
+    const wasSheet = el.classList.contains("as-sheet");
+    el.className = "detail" + (wasSheet ? " as-sheet sheet-visible" : "");
+
+    const stay = country.maxStay
+      ? `${country.maxStay} days`
+      : country.stayText || "See official source";
+
+    const viaLabel = eff.via
+      ? state.data.referenceVisas.find((v) => v.code === eff.via)?.label || eff.via
+      : null;
+
+    const rows = [
+      ["Requirement", catLabel(eff.category)],
+      ["Allowed stay", stay],
+    ];
+    if (eff.upgraded) rows.push(["Without that visa", catLabel(country.baseline)]);
+
+    el.innerHTML = `
+      <div class="detail-head">
+        <span class="detail-flag">${flagEmoji(country.iso2)}</span>
+        <div class="detail-title">
+          <h2>${country.name}</h2>
+          <span class="detail-sub">${country.iso2}</span>
+        </div>
+        <button class="icon-btn tiny detail-close" id="detailClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <span class="status-pill status-${eff.category}">
+        <span class="legend-dot" style="background:currentColor"></span>${catLabel(eff.category)}
+      </span>
+
+      ${
+        eff.upgraded
+          ? `<div class="upgrade-note">Unlocked by your ${viaLabel}${
+              eff.rule && eff.rule.conditions ? ` — ${eff.rule.conditions}` : ""
+            }</div>`
+          : ""
+      }
+
+      <dl class="detail-rows">
+        ${rows
+          .map((r) => `<div class="detail-row"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`)
+          .join("")}
+      </dl>
+
+      ${country.note ? `<p class="detail-note">${country.note}</p>` : ""}
+      ${
+        country.overrideReason
+          ? `<p class="detail-note">${country.overrideReason}</p>`
+          : ""
+      }
+
+      <div class="detail-actions">
+        <a class="btn btn-primary" href="${country.official.url}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          Official requirements
+        </a>
+        <button class="btn" id="detailCopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Copy
+        </button>
+      </div>
+      <p class="source-line">${
+        country.isOfficialGov ? country.official.name : `Via ${country.official.name}`
+      }</p>
+    `;
+
+    $("detailClose").addEventListener("click", deselectCountry);
+    $("detailCopy").addEventListener("click", () => copyCountry(country, eff));
+  }
+
+  function copyCountry(country, eff) {
+    const lines = [
+      `${country.name} — ${catLabel(eff.category)} for Indonesian passport holders`,
+      country.maxStay ? `Allowed stay: ${country.maxStay} days` : null,
+      eff.upgraded
+        ? `Unlocked by: ${
+            state.data.referenceVisas.find((v) => v.code === eff.via)?.label || eff.via
+          }`
+        : null,
+      country.note || null,
+      `Official source: ${country.official.url}`,
+      `Verify before booking — requirements change without notice.`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const ok = () => showToast(`Copied ${country.name}`);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lines).then(ok, fallbackCopy);
     } else {
-      fail();
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      const ta = document.createElement("textarea");
+      ta.value = lines;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        ok();
+      } catch {
+        showToast("Couldn't copy — select the text manually");
+      }
+      document.body.removeChild(ta);
     }
   }
 
   let toastTimer = null;
   function showToast(message) {
-    const toast = document.getElementById("toast");
+    const toast = $("toast");
     toast.textContent = message;
     toast.classList.add("visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2200);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
   }
 
-  function renderDetail() {
-    const el = document.getElementById("countryDetail");
-    const iso2 = state.selectedIso2;
-    if (!iso2) {
-      el.classList.add("empty");
-      el.innerHTML = `<div class="cd-empty-state"><div class="cd-empty-icon">🗺️</div><p>Select a country on the map, or search above, to see visa details.</p></div>`;
-      return;
-    }
-    const country = countryByIso2(iso2);
-    if (!country) return;
-    el.classList.remove("empty");
-    const eff = effectiveStatus(country);
-    const color = catColor(eff.category);
+  /* ================= recent changes ================= */
 
-    let upgradeHtml = "";
-    if (eff.upgraded && eff.via) {
-      const rv = state.data.referenceVisas.find((r) => r.code === eff.viaCode);
-      upgradeHtml = `<div class="cd-upgrade">↑ Upgraded from <strong>${catLabel(country.baseline)}</strong> to <strong>${catLabel(eff.category)}</strong> because you hold a valid ${rv ? rv.label : eff.viaCode}.
-        ${eff.via.conditions ? `<br/><span style="font-weight:400">Conditions: ${eff.via.conditions}</span>` : ""}</div>`;
+  function renderChanges() {
+    const entries = (state.changelog && state.changelog.entries) || [];
+    if (!entries.length) return;
 
-      // Other selected visas that also grant a benefit here (not necessarily the best one)
-      const others = state.data.referenceVisas.filter((rv2) =>
-        rv2.code !== eff.viaCode && state.bonusVisas.has(rv2.code) && country.bonus && country.bonus[rv2.code]
-      );
-      if (others.length) {
-        upgradeHtml += `<div class="cd-note" style="margin-top:8px">Also applicable: ${others.map((rv2) => {
-          const b = country.bonus[rv2.code];
-          return `<strong>${rv2.label}</strong> → ${catLabel(b.status)}`;
-        }).join("; ")}.</div>`;
-      }
-    }
+    const section = $("changes");
+    const list = $("changeList");
+    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
 
-    el.innerHTML = `
-      <div class="cd-header">
-        <span class="cd-flag">${flagEmoji(iso2)}</span>
-        <div class="cd-title">
-          <h2>${country.name}</h2>
-          <span class="cd-iso">${iso2}</span>
-        </div>
-        <button class="cd-close" aria-label="Close">&times;</button>
-      </div>
-      <div class="cd-badge" style="background:${color}22; color:${color}">
-        <span class="dot" style="background:${color}"></span>${catLabel(eff.category)}
-      </div>
-      <div class="cd-row"><span class="cd-k">Baseline (passport only)</span><span class="cd-v">${catLabel(country.baseline)}</span></div>
-      <div class="cd-row"><span class="cd-k">Max stay</span><span class="cd-v">${country.maxStay ? country.maxStay + " days" : "—"}</span></div>
-      ${upgradeHtml}
-      ${country.note ? `<div class="cd-note">${country.note}</div>` : ""}
-      <button type="button" class="cd-share">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
-        Copy details
-      </button>
-    `;
-    if (!prefersReducedMotion()) {
-      el.classList.remove("cd-fade-enter");
-      void el.offsetWidth;
-      el.classList.add("cd-fade-enter");
-    }
-    el.querySelector(".cd-close").addEventListener("click", deselectCountry);
-    el.querySelector(".cd-share").addEventListener("click", () => shareCountry(country, eff));
+    const shown = entries.slice(0, 8);
+    list.innerHTML = shown
+      .map((e) => {
+        const country = byIso.get(e.iso2);
+        const name = e.name || (country && country.name) || e.iso2;
+        let detail;
+        if (e.type === "category") {
+          detail = `<span style="color:${catColor(e.from)}">${catLabel(e.from)}</span>
+                    <span class="change-arrow">→</span>
+                    <span style="color:${catColor(e.to)}">${catLabel(e.to)}</span>`;
+        } else if (e.type === "stay") {
+          detail = `Allowed stay ${e.from} → ${e.to} days`;
+        } else {
+          detail = "Newly tracked";
+        }
+        return `<li class="change-item">
+          <span class="change-flag">${flagEmoji(e.iso2)}</span>
+          <span class="change-body">
+            <span class="change-name">${name}</span>
+            <span class="change-detail">${detail}</span>
+          </span>
+          <span class="change-date">${e.date}</span>
+        </li>`;
+      })
+      .join("");
+
+    section.hidden = false;
   }
 
-  /* ---------------- Stats strip (animated counters) ---------------- */
-  function animateValue(el, from, to, duration) {
-    if (from === to) { el.textContent = to; return; }
-    if (prefersReducedMotion() || duration <= 0) { el.textContent = to; return; }
-    const start = performance.now();
-    const ease = (t) => 1 - Math.pow(1 - t, 3); // ease-out cubic
-    function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const val = Math.round(from + (to - from) * ease(t));
-      el.textContent = val;
-      if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = to;
-    }
-    requestAnimationFrame(tick);
-  }
+  /* ================= provenance ================= */
 
-  function renderStats() {
-    const strip = document.getElementById("statsStrip");
-    const counts = { visa_free: 0, voa_or_easy_evisa: 0, eta: 0, visa_required: 0 };
-    state.data.countries.forEach((c) => { counts[effectiveStatus(c).category]++; });
-    const total = state.data.countries.length;
+  function renderProvenance() {
+    const d = state.data;
+    const meta = $("dataMeta");
+    const freshness = $("freshnessText");
 
-    const cards = [
-      { key: "total", label: "Destinations tracked", value: total, color: "var(--text-faint)" },
-      ...CATEGORY_ORDER.map((cat) => ({ key: cat, label: catLabel(cat), value: counts[cat], color: catColor(cat) })),
-    ];
-
-    if (!strip.children.length) {
-      strip.innerHTML = cards.map((c) => `
-        <div class="stat-card ${c.key === "total" ? "total" : ""}" style="--stat-color:${c.color}" data-key="${c.key}">
-          <div class="stat-value" data-value="${c.value}">${c.value}</div>
-          <div class="stat-label">${c.label}</div>
-        </div>
-      `).join("");
+    const verified = d.lastVerified ? new Date(d.lastVerified) : null;
+    if (verified && !Number.isNaN(verified.getTime())) {
+      const days = Math.floor((Date.now() - verified.getTime()) / 86400000);
+      freshness.textContent =
+        days <= 0 ? "Updated today" : days === 1 ? "Updated yesterday" : `Updated ${days}d ago`;
     } else {
-      cards.forEach((c) => {
-        const card = strip.querySelector(`.stat-card[data-key="${c.key}"]`);
-        if (!card) return;
-        const valEl = card.querySelector(".stat-value");
-        const from = parseInt(valEl.getAttribute("data-value") || "0", 10);
-        valEl.setAttribute("data-value", c.value);
-        animateValue(valEl, from, c.value, 450);
-      });
-    }
-    state.lastCounts = counts;
-  }
-
-  /* ---------------- Country list ---------------- */
-  function buildTabs() {
-    const tabs = document.getElementById("listTabs");
-    const defs = [{ key: "all", label: "All" }, ...CATEGORY_ORDER.map((c) => ({ key: c, label: catLabel(c) }))];
-    tabs.innerHTML = `<div class="seg-thumb" id="segThumb"></div>` +
-      defs.map((t) => `<button type="button" class="seg-btn ${t.key === state.activeTab ? "active" : ""}" data-tab="${t.key}" role="tab" aria-selected="${t.key === state.activeTab}">${t.label}</button>`).join("");
-    tabs.querySelectorAll(".seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeTab = btn.getAttribute("data-tab");
-        buildTabs();
-        renderList();
-      });
-    });
-    positionSegThumb();
-  }
-
-  function positionSegThumb() {
-    const tabs = document.getElementById("listTabs");
-    const thumb = document.getElementById("segThumb");
-    const active = tabs.querySelector(".seg-btn.active");
-    if (!active || !thumb) return;
-    thumb.style.width = active.offsetWidth + "px";
-    thumb.style.transform = `translateX(${active.offsetLeft - 3}px)`;
-  }
-
-  function buildAzRail(availableLetters) {
-    const rail = document.getElementById("azRail");
-    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-    rail.innerHTML = letters.map((l) =>
-      `<button type="button" data-letter="${l}" class="${availableLetters.has(l) ? "has-matches" : ""}" ${availableLetters.has(l) ? "" : "disabled"}>${l}</button>`
-    ).join("");
-
-    const bubble = document.getElementById("azBubble");
-    const list = document.getElementById("countryList");
-
-    function jumpTo(letter) {
-      const target = list.querySelector(`.cl-section-label[data-letter="${letter}"]`);
-      if (!target) return;
-      // Use rect deltas (not offsetTop) so this works regardless of the
-      // offsetParent chain between the list and its section-label children.
-      const listRect = list.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const newTop = list.scrollTop + (targetRect.top - listRect.top) - 2;
-      // `.country-list` has scroll-behavior:smooth for wheel/scrollbar use,
-      // but a rail tap/drag should snap immediately (Contacts-app style) —
-      // an eased scroll across the full list takes the better part of a
-      // second and reads as sluggish. behavior:"instant" overrides the CSS.
-      list.scrollTo({ top: newTop, behavior: "instant" });
-      bubble.textContent = letter;
-      bubble.classList.add("visible");
-      bubble.style.top = "calc(50% - 22px)";
-    }
-    function hideBubble() { bubble.classList.remove("visible"); }
-
-    const railButtons = () => Array.from(rail.querySelectorAll("button[data-letter]"));
-    function letterFromPointer(clientY, target) {
-      // Prefer the exact button under the pointer (precise for a simple tap);
-      // otherwise pick whichever button's own rect is vertically closest —
-      // more robust than a linear ratio, since the rail is vertically
-      // centered (justify-content:center), not stretched edge-to-edge.
-      const btn = target && target.closest && target.closest("button[data-letter]");
-      if (btn) return btn.getAttribute("data-letter");
-      let closest = null, closestDist = Infinity;
-      railButtons().forEach((b) => {
-        const r = b.getBoundingClientRect();
-        const mid = (r.top + r.bottom) / 2;
-        const dist = Math.abs(clientY - mid);
-        if (dist < closestDist) { closestDist = dist; closest = b; }
-      });
-      return closest ? closest.getAttribute("data-letter") : null;
+      freshness.textContent = `Updated ${d.generated}`;
     }
 
-    // A single pointer-event path handles both a tap and a drag-scrub across
-    // the rail (Contacts-app style) — setPointerCapture on the rail would
-    // otherwise suppress the click event on individual <button> children, so
-    // this intentionally does not rely on separate button click listeners.
-    let dragging = false;
-    rail.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      rail.setPointerCapture(e.pointerId);
-      const l = letterFromPointer(e.clientY, e.target);
-      if (availableLetters.has(l)) jumpTo(l);
-    });
-    rail.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const l = letterFromPointer(e.clientY, e.target);
-      if (availableLetters.has(l)) jumpTo(l);
-    });
-    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => {
-      rail.addEventListener(ev, () => { dragging = false; hideBubble(); });
-    });
+    const parts = [
+      `${d.countries.length} destinations tracked.`,
+      d.source && d.source.url
+        ? `Policy feed: <a href="${d.source.url}" target="_blank" rel="noopener noreferrer">${d.source.name}</a>${
+            d.source.revision ? ` (revision ${d.source.revision})` : ""
+          }.`
+        : null,
+      d.lastVerified ? `Last refreshed ${new Date(d.lastVerified).toUTCString()}.` : null,
+      `Where a government portal is not linked directly, the destination falls back to the <a href="${d.fallbackSource.url}" target="_blank" rel="noopener noreferrer">${d.fallbackSource.name}</a>.`,
+    ].filter(Boolean);
+    meta.innerHTML = parts.join(" ");
   }
 
-  function renderList(filterText) {
-    const ul = document.getElementById("countryList");
-    let list = state.data.countries.map((c) => ({ c, eff: effectiveStatus(c) }));
-    if (state.activeTab !== "all") list = list.filter((x) => x.eff.category === state.activeTab);
-    if (filterText) {
-      const q = filterText.toLowerCase();
-      list = list.filter((x) => x.c.name.toLowerCase().includes(q) || x.c.iso2.toLowerCase() === q);
-    }
-    list.sort((a, b) => a.c.name.localeCompare(b.c.name));
+  /* ================= events ================= */
 
-    const availableLetters = new Set();
-    let lastLetter = "";
-    const rows = list.map(({ c, eff }) => {
-      const letter = c.name[0].toUpperCase();
-      let sectionHtml = "";
-      if (letter !== lastLetter && /[A-Z]/.test(letter)) {
-        lastLetter = letter;
-        availableLetters.add(letter);
-        sectionHtml = `<li class="cl-section-label" data-letter="${letter}">${letter}</li>`;
-      }
-      return sectionHtml + `
-      <li class="cl-item ${eff.upgraded ? "upgraded" : ""} ${c.iso2 === state.selectedIso2 ? "is-active" : ""}" data-iso2="${c.iso2}">
-        <span class="cl-dot" style="background:${catColor(eff.category)}"></span>
-        <span class="cl-name">${flagEmoji(c.iso2)} ${c.name}</span>
-        <span class="cl-days">${c.maxStay ? c.maxStay + "d" : ""}</span>
-      </li>`;
-    }).join("");
+  function bindEvents() {
+    const input = $("countrySearch");
+    const clear = $("searchClear");
 
-    ul.innerHTML = rows || `<li class="cl-empty">No matches.</li>`;
-
-    ul.querySelectorAll(".cl-item").forEach((li) => {
-      li.addEventListener("click", () => selectCountry(li.getAttribute("data-iso2")));
-    });
-
-    buildAzRail(availableLetters);
-  }
-
-  /* ---------------- Search ---------------- */
-  function bindGlobalEvents() {
-    const input = document.getElementById("countrySearch");
-    const results = document.getElementById("searchResults");
     input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      renderList(input.value.trim());
-      if (!q) { results.classList.add("hidden"); results.innerHTML = ""; return; }
-      const matches = state.data.countries
-        .filter((c) => c.name.toLowerCase().includes(q) || c.iso2.toLowerCase() === q)
-        .slice(0, 8);
-      if (!matches.length) { results.classList.add("hidden"); results.innerHTML = ""; return; }
-      results.innerHTML = matches.map((c) => {
-        const eff = effectiveStatus(c);
-        return `<button data-iso2="${c.iso2}"><span class="sr-dot" style="background:${catColor(eff.category)}"></span>${flagEmoji(c.iso2)} ${c.name}<span class="sr-status">${catLabel(eff.category)}</span></button>`;
-      }).join("");
-      results.classList.remove("hidden");
-      results.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectCountry(btn.getAttribute("data-iso2"));
-          results.classList.add("hidden");
-          input.value = "";
-          renderList("");
-        });
-      });
+      state.search = input.value.trim();
+      clear.hidden = !state.search;
+      renderList();
     });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".search-group")) results.classList.add("hidden");
+    clear.addEventListener("click", () => {
+      input.value = "";
+      state.search = "";
+      clear.hidden = true;
+      renderList();
+      input.focus();
     });
 
-    document.getElementById("sheetBackdrop").addEventListener("click", deselectCountry);
+    $("sheetBackdrop").addEventListener("click", deselectCountry);
 
-    window.addEventListener("resize", () => positionSegThumb());
-  }
+    // Sticky-header hairline appears only once content is behind it.
+    const topbar = $("topbar");
+    const onScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 4);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
-  function initKeyboardShortcuts() {
     document.addEventListener("keydown", (e) => {
-      const tag = (e.target && e.target.tagName || "").toLowerCase();
-      const typing = tag === "input" || tag === "textarea";
-
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
       if (e.key === "/" && !typing) {
         e.preventDefault();
-        document.getElementById("countrySearch").focus();
-        return;
-      }
-      if (e.key === "Escape") {
-        const panel = document.getElementById("bonusVisaPanel");
-        const results = document.getElementById("searchResults");
-        if (!panel.classList.contains("hidden")) {
-          panel.classList.add("hidden");
-          document.getElementById("bonusVisaToggle").setAttribute("aria-expanded", "false");
-        } else if (!results.classList.contains("hidden")) {
-          results.classList.add("hidden");
+        input.focus();
+        input.select();
+      } else if (e.key === "Escape") {
+        if (state.search && typing) {
+          input.value = "";
+          state.search = "";
+          clear.hidden = true;
+          renderList();
+          input.blur();
         } else if (state.selectedIso2) {
           deselectCountry();
         }
-        if (typing) e.target.blur();
       }
     });
-  }
 
-  function renderAll() {
-    paintMap();
-    renderStats();
-    buildTabs();
-    renderList(document.getElementById("countrySearch").value.trim());
-    renderDetail();
+    // Leaving the mobile breakpoint must not strand the sheet classes.
+    let wasMobile = isMobile();
+    window.addEventListener("resize", () => {
+      const nowMobile = isMobile();
+      if (nowMobile !== wasMobile) {
+        wasMobile = nowMobile;
+        if (!nowMobile) {
+          $("countryDetail").classList.remove("as-sheet", "sheet-visible");
+          $("sheetBackdrop").classList.remove("visible");
+          $("sheetBackdrop").hidden = true;
+          document.body.classList.remove("sheet-open");
+        } else if (state.selectedIso2) {
+          openSheet();
+        }
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);

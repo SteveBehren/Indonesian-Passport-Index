@@ -5,6 +5,11 @@
   "private": true,
   "scripts": {
     "start": "python3 -m http.server 8765",
+    "test": "node scripts/test-parser.js",
+    "fetch": "node scripts/fetch-upstream.js",
+    "build": "node scripts/build-visa-data.js",
+    "validate": "node scripts/validate-data.js",
+    "refresh": "npm run test && npm run fetch && npm run build && npm run validate",
     "build:topo-index": "node scripts/build-topo-index.js"
   },
   "repository": {

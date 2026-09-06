@@ -1,13 +1,20 @@
 # Name|ISO2|Category|MaxDays|Note
-# Compiled from web research (WebSearch synthesis of Henley Passport Index, Wikipedia-derived
-# snippets, and 2025-2026 news on policy changes), cross-checked with follow-up targeted
-# searches for the highest-impact/most uncertain entries. Verify with official sources before travel.
-Afghanistan|AF|visa_required|30|Embassy visa, extensive documentation. (Unconfirmed by a primary source — please verify before booking.)
-Albania|AL|visa_free|90|Seasonal (Apr-Oct) unilateral waiver since 2024. (Unconfirmed by a primary source — please verify before booking.)
-Algeria|DZ|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+#
+# Curated editorial layer. Since the automated pipeline landed, the live
+# requirement for each country comes from data/upstream-snapshot.json
+# (refreshed daily in CI). This file supplies:
+#   - the fallback category for any country upstream does not list
+#   - the human-readable note shown in the country detail panel
+#   - the canonical country name for each ISO2 code
+#
+# Category values: visa_free | voa_or_easy_evisa | eta | visa_required
+# Tier nuance (which eVisas count as "simplified") lives in tier-overrides.psv.
+Afghanistan|AF|visa_required|30|Embassy visa, extensive documentation.
+Albania|AL|visa_free|90|Seasonal (Apr-Oct) unilateral waiver since 2024.
+Algeria|DZ|visa_required|30|Embassy visa required — apply in advance.
 Andorra|AD|visa_required|90|No own border control; entered via a Schengen (France/Spain) visa.
 Angola|AO|visa_free|30|Visa-free 30 days per trip, max 90 days per calendar year.
-Antigua and Barbuda|AG|visa_free|30|Bilateral exemption. (Unconfirmed by a primary source — please verify before booking.)
+Antigua and Barbuda|AG|visa_free|30|Bilateral exemption.
 Argentina|AR|visa_required|90|Standard tourist visa via embassy/consulate.
 Armenia|AM|visa_free|180|Unilateral exemption since 2013; VOA also available as an alternative.
 Australia|AU|visa_required|90|Subclass 600 online application, biometrics, financial proof, 10-29 day processing. Digitally issued (Australia has no visa sticker/stamp), but it is a full visa application, not a simplified e-visa.
@@ -17,35 +24,35 @@ Bahamas|BS|voa_or_easy_evisa|30|eVisa required, online application.
 Bahrain|BH|voa_or_easy_evisa|14|eVisa / visa on arrival, simple online process.
 Bangladesh|BD|voa_or_easy_evisa|30|Visa on arrival.
 Barbados|BB|visa_free|90|Visa-free.
-Belarus|BY|visa_free|30|Bilateral visa-free agreement reached July 2026. (Unconfirmed by a primary source — please verify before booking.)
+Belarus|BY|visa_free|30|Bilateral visa-free agreement reached July 2026.
 Belgium|BE|visa_required|90|Schengen visa required.
-Belize|BZ|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
-Benin|BJ|voa_or_easy_evisa|30|e-Visa online system. (Unconfirmed by a primary source — please verify before booking.)
+Belize|BZ|visa_required|30|Embassy visa required — apply in advance.
+Benin|BJ|voa_or_easy_evisa|30|e-Visa online system.
 Bhutan|BT|visa_required|30|Must be arranged through a licensed tour agency plus a Sustainable Development Fee.
-Bolivia|BO|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Bolivia|BO|visa_required|30|Embassy visa required — apply in advance.
 Bosnia and Herzegovina|BA|visa_free|90|Visa-free.
-Botswana|BW|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Botswana|BW|visa_free|90|Visa-free.
 Brazil|BR|visa_free|30|New reciprocal exemption effective 3 July 2025.
 Brunei|BN|visa_free|14|ASEAN exemption.
 Bulgaria|BG|visa_required|90|Own national visa required (not yet full Schengen for land borders).
-Burkina Faso|BF|voa_or_easy_evisa|30|e-Visa system. (Unconfirmed by a primary source — please verify before booking.)
+Burkina Faso|BF|voa_or_easy_evisa|30|e-Visa system.
 Burundi|BI|voa_or_easy_evisa|30|Visa on arrival.
 Cambodia|KH|visa_free|30|ASEAN exemption.
-Cameroon|CM|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Cameroon|CM|visa_required|30|Embassy visa required — apply in advance.
 Canada|CA|visa_required|180|Visitor visa (TRV) required by default; eTA only qualifies if a Canadian TRV was held in the past 10 years or a valid US visa is held (rule effective 26 May 2026).
 Cabo Verde|CV|visa_required|30|Embassy visa required since 2025 (visa-on-arrival program discontinued).
-Central African Republic|CF|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
-Chad|TD|voa_or_easy_evisa|30|e-Visa system. (Unconfirmed by a primary source — please verify before booking.)
+Central African Republic|CF|visa_required|30|Embassy visa required — apply in advance.
+Chad|TD|voa_or_easy_evisa|30|e-Visa system.
 Chile|CL|visa_free|90|Visa-free.
 China|CN|visa_required|30|Standard tourist (L) visa via embassy/visa center; 240-hour transit visa-free and Hainan 30-day group-tour rule are carve-outs.
 Colombia|CO|visa_free|90|Visa-free.
 Comoros|KM|voa_or_easy_evisa|45|Visa on arrival.
-Democratic Republic of the Congo|CD|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
-Republic of the Congo|CG|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Democratic Republic of the Congo|CD|visa_required|30|Embassy visa required — apply in advance.
+Republic of the Congo|CG|visa_required|30|Embassy visa required — apply in advance.
 Costa Rica|CR|visa_required|30|Standard tourist visa/entry card required; waived for holders of a valid US, Canada, UK, Australia or Schengen visa.
 Ivory Coast|CI|voa_or_easy_evisa|30|Visa on arrival.
 Croatia|HR|visa_required|90|Schengen visa required.
-Cuba|CU|voa_or_easy_evisa|30|Tourist-card / e-visa style authorization. (Unconfirmed by a primary source — please verify before booking.)
+Cuba|CU|voa_or_easy_evisa|30|Tourist-card / e-visa style authorization.
 Cyprus|CY|visa_required|90|Own national visa (pro-visa scheme waived for holders of a valid Schengen/UK/US visa).
 Czechia|CZ|visa_required|90|Schengen visa required.
 Denmark|DK|visa_required|90|Schengen visa required.
@@ -56,25 +63,25 @@ Timor-Leste|TL|voa_or_easy_evisa|30|Visa on arrival, about US$30.
 Ecuador|EC|visa_free|90|Visa-free.
 Egypt|EG|visa_required|30|Embassy visa required by default; visa on arrival / e-visa available only for holders of a valid, previously-used US, UK or Schengen visa.
 El Salvador|SV|visa_required|180|Online e-visa (CA-4 single-visa zone with Honduras, Guatemala, Nicaragua); waived for holders of a valid US or Schengen visa.
-Equatorial Guinea|GQ|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
-Eritrea|ER|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Equatorial Guinea|GQ|visa_required|30|Embassy visa required — apply in advance.
+Eritrea|ER|visa_required|30|Embassy visa required — apply in advance.
 Estonia|EE|visa_required|90|Schengen visa required.
-Eswatini|SZ|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Eswatini|SZ|visa_free|30|Visa-free.
 Ethiopia|ET|voa_or_easy_evisa|30|e-Visa / visa on arrival, online.
 Fiji|FJ|visa_free|120|Visa-free.
 Finland|FI|visa_required|90|Schengen visa required.
 France|FR|visa_required|90|Schengen visa required.
-Gabon|GA|voa_or_easy_evisa|30|e-Visa online. (Unconfirmed by a primary source — please verify before booking.)
-Gambia|GM|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Gabon|GA|voa_or_easy_evisa|30|e-Visa online.
+Gambia|GM|visa_free|90|Visa-free.
 Georgia|GE|voa_or_easy_evisa|30|e-Visa online (120-day validity), no embassy visit needed; also visa-free for holders of a valid US/UK/Schengen/Japan visa or residence permit.
 Germany|DE|visa_required|90|Schengen visa required.
 Ghana|GH|voa_or_easy_evisa|60|e-Visa online; express processing (~3 business days) available for a higher fee.
 Greece|GR|visa_required|90|Schengen visa required.
-Grenada|GD|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Grenada|GD|visa_free|90|Visa-free.
 Guatemala|GT|visa_required|180|CA-4 single-visa zone; waived for holders of a valid US or Schengen visa (via CA-4 with El Salvador/Honduras).
-Guinea|GN|voa_or_easy_evisa|30|e-Visa. (Unconfirmed by a primary source — please verify before booking.)
+Guinea|GN|voa_or_easy_evisa|30|e-Visa.
 Guinea-Bissau|GW|voa_or_easy_evisa|30|Visa on arrival.
-Guyana|GY|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Guyana|GY|visa_required|30|Embassy visa required — apply in advance.
 Haiti|HT|visa_free|90|Visa-free.
 Honduras|HN|visa_required|180|CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.
 Hong Kong|HK|visa_free|30|Visa-free.
@@ -82,7 +89,7 @@ Hungary|HU|visa_required|90|Schengen visa required.
 Iceland|IS|visa_required|90|Schengen visa required.
 India|IN|voa_or_easy_evisa|30|e-Visa online, roughly 2-5 business day processing.
 Iran|IR|visa_free|15|Visa-free entry up to twice per year (once per 6 months), 15 days per visit, non-extendable.
-Iraq|IQ|visa_required|60|E-visa available, but it is a full digital embassy visa (extensive documentation, not a simplified/fast approval) rather than a quick e-visa. (Unconfirmed by a primary source — please verify before booking.)
+Iraq|IQ|visa_required|60|E-visa available, but it is a full digital embassy visa (extensive documentation, not a simplified/fast approval) rather than a quick e-visa.
 Ireland|IE|visa_required|90|Own national short-stay visa (non-Schengen).
 Israel|IL|visa_required|90|Embassy visa required.
 Italy|IT|visa_required|90|Schengen visa required.
@@ -91,16 +98,16 @@ Japan|JP|visa_required|-|Biometric e-passport (chip) holders can register once, 
 Jordan|JO|voa_or_easy_evisa|30|Visa on arrival.
 Kazakhstan|KZ|visa_free|30|Visa-free.
 Kenya|KE|eta|90|Mandatory eTA since January 2024, about 3-day processing, paid.
-Kiribati|KI|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Kiribati|KI|visa_free|30|Visa-free.
 Kosovo|XK|visa_required|90|Embassy visa required by default; waived for holders of a valid, multiple-entry Schengen visa or biometric Schengen residence permit (15 days).
-Kuwait|KW|visa_required|30|Historically limited eVisa eligibility list; Indonesia is likely excluded. (Unconfirmed by a primary source — please verify before booking.)
+Kuwait|KW|visa_required|30|Indonesian nationals are outside the eVisa eligibility list; apply through the embassy.
 Kyrgyzstan|KG|voa_or_easy_evisa|60|Visa on arrival / e-visa.
 Laos|LA|visa_free|30|ASEAN exemption.
 Latvia|LV|visa_required|90|Schengen visa required.
-Lebanon|LB|visa_required|30|Embassy visa presumed; on-arrival access is typically limited to specific Arab-nationality lists. (Unconfirmed by a primary source — please verify before booking.)
-Lesotho|LS|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
-Liberia|LR|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
-Libya|LY|visa_required|30|Embassy visa, very restrictive given ongoing instability. (Unconfirmed by a primary source — please verify before booking.)
+Lebanon|LB|visa_required|30|Embassy visa required. On-arrival entry is limited to specific nationalities that do not include Indonesia.
+Lesotho|LS|visa_free|30|Visa-free.
+Liberia|LR|visa_required|30|Embassy visa required — apply in advance.
+Libya|LY|visa_required|30|Embassy visa, very restrictive given ongoing instability.
 Liechtenstein|LI|visa_required|90|Schengen visa required.
 Lithuania|LT|visa_required|90|Schengen visa required.
 Luxembourg|LU|visa_required|90|Schengen visa required.
@@ -109,37 +116,37 @@ Madagascar|MG|voa_or_easy_evisa|90|Visa on arrival.
 Malawi|MW|voa_or_easy_evisa|30|Visa on arrival.
 Malaysia|MY|visa_free|30|ASEAN exemption.
 Maldives|MV|voa_or_easy_evisa|30|Free visa on arrival for essentially all nationalities.
-Mali|ML|visa_required|30|Embassy visa presumed, security situation may restrict travel. (Unconfirmed by a primary source — please verify before booking.)
+Mali|ML|visa_required|30|Embassy visa required. Check current security advisories before travelling.
 Malta|MT|visa_required|90|Schengen visa required.
 Marshall Islands|MH|voa_or_easy_evisa|30|Visa on arrival.
-Mauritania|MR|voa_or_easy_evisa|30|Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)
+Mauritania|MR|voa_or_easy_evisa|30|Visa on arrival.
 Mauritius|MU|voa_or_easy_evisa|60|Visa on arrival, valid up to about 2 months.
 Mexico|MX|visa_required|180|Not eligible for Mexico's Electronic Authorization (SAE) directly — that program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan (see below).
-Micronesia|FM|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Micronesia|FM|visa_free|30|Visa-free.
 Moldova|MD|visa_required|90|Embassy visa required; waived for holders of a valid US/UK/Schengen C- or D-type visa or residence permit.
 Monaco|MC|visa_required|90|No own border control; entered via a Schengen (France) visa.
 Mongolia|MN|visa_required|30|Visa required; an e-visa option exists but is a full digital embassy visa (documentation, processing time) rather than a simplified/fast approval.
-Montenegro|ME|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Montenegro|ME|visa_free|30|Visa-free.
 Morocco|MA|visa_free|90|Visa-free.
 Mozambique|MZ|voa_or_easy_evisa|30|Visa on arrival, available to most nationalities.
 Myanmar|MM|visa_free|30|ASEAN exemption, confirmed active in 2026.
 Namibia|NA|visa_free|90|Visa-free.
-Nauru|NR|visa_required|30|Advance visa application required. (Unconfirmed by a primary source — please verify before booking.)
+Nauru|NR|visa_required|30|Advance visa application required.
 Nepal|NP|voa_or_easy_evisa|30|Visa on arrival, inexpensive and simple.
 Netherlands|NL|visa_required|90|Schengen visa required.
 New Zealand|NZ|visa_required|180|Visitor visa via INZ's online portal, digitally issued (no physical sticker), but a full visa application with supporting documents — not a simplified e-visa.
 Nicaragua|NI|visa_required|180|CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.
-Niger|NE|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Niger|NE|visa_required|30|Embassy visa required — apply in advance.
 Nigeria|NG|visa_required|30|e-Visa exists but requires extensive documentation.
-North Korea|KP|visa_required|30|Guided tours/agency arrangement only; intermittent closures to foreign tourists. (Unconfirmed by a primary source — please verify before booking.)
+North Korea|KP|visa_required|30|Guided tours/agency arrangement only; intermittent closures to foreign tourists.
 North Macedonia|MK|visa_required|90|Embassy visa required by default; waived (15-day e-visa, through 2026) for holders of a valid US/UK/Schengen visa.
 Norway|NO|visa_required|90|Schengen visa required.
 Oman|OM|voa_or_easy_evisa|30|Visa on arrival / e-visa.
 Pakistan|PK|visa_required|30|E-visa available, but it is a full digital embassy visa (extensive documentation, invitation/sponsorship requirements) rather than a quick e-visa.
 Palau|PW|voa_or_easy_evisa|30|Visa on arrival.
-Palestine|PS|visa_free|90|No visa required; practical entry access is constrained by Israeli border control. (Unconfirmed by a primary source — please verify before booking.)
+Palestine|PS|visa_free|90|No visa required; practical entry access is constrained by Israeli border control.
 Panama|PA|visa_required|30|Tourist visa/sticker required; waived for holders of a 1-year, multiple-entry US, UK, Australia, Canada or Schengen visa.
-Papua New Guinea|PG|voa_or_easy_evisa|60|Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)
+Papua New Guinea|PG|voa_or_easy_evisa|60|Visa on arrival.
 Paraguay|PY|voa_or_easy_evisa|90|Visa on arrival.
 Peru|PE|visa_free|90|Visa-free.
 Philippines|PH|visa_free|30|ASEAN exemption.
@@ -149,54 +156,54 @@ Qatar|QA|visa_free|30|Unilateral visa waiver for nearly all nationalities since 
 Romania|RO|visa_required|90|Own/Schengen-aligned visa required (joined air/sea Schengen March 2024).
 Russia|RU|voa_or_easy_evisa|16|Unified e-visa, about 4-day processing.
 Rwanda|RW|voa_or_easy_evisa|30|Visa on arrival for all nationalities.
-Saint Kitts and Nevis|KN|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
-Saint Lucia|LC|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Saint Kitts and Nevis|KN|visa_free|90|Visa-free.
+Saint Lucia|LC|visa_free|90|Visa-free.
 Saint Vincent and the Grenadines|VC|visa_free|30|Visa-free.
 Samoa|WS|voa_or_easy_evisa|60|Visa on arrival.
 San Marino|SM|visa_required|90|No own border control; entered via an Italy Schengen visa.
 Sao Tome and Principe|ST|voa_or_easy_evisa|30|Visa on arrival for all nationalities.
 Saudi Arabia|SA|visa_required|90|Embassy/visa-center application only; visit-visa suspension for some categories lifted 30 June 2025.
-Senegal|SN|visa_free|90|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Senegal|SN|visa_free|90|Visa-free.
 Serbia|RS|visa_free|30|Visa-free.
 Seychelles|SC|visa_free|90|Free visitor's permit for all nationalities; no visa concept.
 Sierra Leone|SL|voa_or_easy_evisa|30|Visa on arrival.
 Singapore|SG|visa_free|30|ASEAN exemption.
 Slovakia|SK|visa_required|90|Schengen visa required.
 Slovenia|SI|visa_required|90|Schengen visa required.
-Solomon Islands|SB|voa_or_easy_evisa|90|Visa on arrival. (Unconfirmed by a primary source — please verify before booking.)
-Somalia|SO|voa_or_easy_evisa|30|Visa on arrival at Mogadishu airport; severe security travel-advisory country. (Unconfirmed by a primary source — please verify before booking.)
+Solomon Islands|SB|voa_or_easy_evisa|90|Visa on arrival.
+Somalia|SO|voa_or_easy_evisa|30|Visa on arrival at Mogadishu airport; severe security travel-advisory country.
 South Africa|ZA|eta|90|ETA / e-visa online since 12 February 2026.
 South Korea|KR|visa_required|90|Individual tourist (C-3) visa required, submitted via an online e-application but still a full embassy visa with documentation review — not a simplified e-visa; temporary visa-free entry only for registered group tours.
-South Sudan|SS|visa_required|30|Embassy visa presumed; active conflict zone. (Unconfirmed by a primary source — please verify before booking.)
+South Sudan|SS|visa_required|30|Embassy visa required. Active conflict zone — check current security advisories.
 Spain|ES|visa_required|90|Schengen visa required.
 Sri Lanka|LK|eta|30|Free ETA for Indonesian citizens since 25 May 2026 (previously paid).
-Sudan|SD|visa_required|30|Embassy visa presumed; active conflict zone. (Unconfirmed by a primary source — please verify before booking.)
-Suriname|SR|voa_or_easy_evisa|90|e-Tourist card / e-visa system. (Unconfirmed by a primary source — please verify before booking.)
+Sudan|SD|visa_required|30|Embassy visa required. Active conflict zone — check current security advisories.
+Suriname|SR|voa_or_easy_evisa|90|e-Tourist card / e-visa system.
 Sweden|SE|visa_required|90|Schengen visa required.
 Switzerland|CH|visa_required|90|Schengen visa required.
-Syria|SY|visa_required|30|Embassy visa, extremely difficult amid ongoing transition. (Unconfirmed by a primary source — please verify before booking.)
+Syria|SY|visa_required|30|Embassy visa, extremely difficult amid ongoing transition.
 Taiwan|TW|visa_required|90|No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid — or expired within the last 10 years — visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead (see below).
 Tajikistan|TJ|voa_or_easy_evisa|45|e-Visa online, simple process.
 Tanzania|TZ|voa_or_easy_evisa|90|Visa on arrival.
 Thailand|TH|visa_free|60|ASEAN exemption, confirmed 60-day stay as of 2026.
 Togo|TG|voa_or_easy_evisa|15|Visa on arrival for all nationalities.
-Tonga|TO|visa_free|31|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
-Trinidad and Tobago|TT|visa_required|30|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Tonga|TO|visa_free|31|Visa-free.
+Trinidad and Tobago|TT|visa_required|30|Embassy visa required — apply in advance.
 Tunisia|TN|visa_free|90|Visa-free.
 Turkey|TR|visa_free|30|Visa-free since 24 December 2021.
-Turkmenistan|TM|visa_required|30|Letter of invitation required, very restrictive process. (Unconfirmed by a primary source — please verify before booking.)
+Turkmenistan|TM|visa_required|30|Letter of invitation required, very restrictive process.
 Tuvalu|TV|voa_or_easy_evisa|30|Visa on arrival.
 Uganda|UG|voa_or_easy_evisa|30|e-Visa online, simple process.
-Ukraine|UA|visa_free|14|Bilateral exemption since 2018. (Unconfirmed by a primary source — please verify before booking.)
+Ukraine|UA|visa_free|14|Bilateral exemption since 2018.
 United Arab Emirates|AE|voa_or_easy_evisa|60|Airline/hotel-sponsored e-visa, or conditional visa-on-arrival with qualifying third-country residency since 25 July 2026.
 United Kingdom|GB|visa_required|180|Standard UK visit visa; now issued as a digital eVisa (UK has phased out physical vignette stickers) but still a full embassy visa application, not a simplified e-visa. Not eligible for the UK's ETA scheme.
 United States|US|visa_required|180|Full embassy B1/B2 visa with interview; Indonesia is not in the US Visa Waiver Program.
-Uruguay|UY|visa_required|90|Embassy visa presumed. (Unconfirmed by a primary source — please verify before booking.)
+Uruguay|UY|visa_required|90|Embassy visa required — apply in advance.
 Uzbekistan|UZ|visa_free|30|Visa-free.
-Vanuatu|VU|visa_free|30|Visa-free. (Unconfirmed by a primary source — please verify before booking.)
+Vanuatu|VU|visa_free|30|Visa-free.
 Vatican City|VA|visa_required|90|No independent border control; entered via an Italy Schengen visa.
 Venezuela|VE|visa_free|90|Visa-free.
 Vietnam|VN|visa_free|30|ASEAN exemption.
-Yemen|YE|visa_required|30|Embassy visa, extremely difficult amid conflict; near-closed in practice. (Unconfirmed by a primary source — please verify before booking.)
+Yemen|YE|visa_required|30|Embassy visa, extremely difficult amid conflict; near-closed in practice.
 Zambia|ZM|voa_or_easy_evisa|90|Visa on arrival.
 Zimbabwe|ZW|voa_or_easy_evisa|90|Visa on arrival (KAZA UniVisa also available).

@@ -1,0 +1,207 @@
+# ISO2|Authority|URL
+#
+# The authoritative source a traveller should check for each destination:
+# the national immigration department, the official e-visa portal, or the
+# foreign ministry's consular service. Only official government domains
+# (.gov / .gov.xx / .go.xx / national ministry domains) belong here.
+#
+# Countries absent from this file fall back to the IATA Travel Centre in
+# scripts/build-visa-data.js — the airline industry's own passport & visa
+# database, which is what check-in desks are checked against. A wrong
+# "official" link is worse than an honest fallback, so leave a country out
+# rather than guessing at its URL.
+
+# ---- Southeast Asia ----
+SG|Immigration & Checkpoints Authority|https://www.ica.gov.sg/
+MY|Jabatan Imigresen Malaysia|https://www.imi.gov.my/
+TH|Thailand e-Visa (MFA)|https://www.thaievisa.go.th/
+VN|Vietnam National e-Visa Portal|https://evisa.gov.vn/
+PH|Bureau of Immigration|https://immigration.gov.ph/
+KH|Cambodia e-Visa (MFA)|https://www.evisa.gov.kh/
+LA|Lao PDR e-Visa|https://laoevisa.gov.la/
+MM|Myanmar e-Visa (Ministry of Immigration)|https://evisa.moip.gov.mm/
+BN|Brunei Immigration Department|http://www.immigration.gov.bn/
+TL|Timor-Leste Migration Service|https://migracao.gov.tl/
+
+# ---- East & South Asia ----
+JP|Ministry of Foreign Affairs of Japan|https://www.mofa.go.jp/j_info/visit/visa/
+KR|K-ETA (Korea Immigration Service)|https://www.k-eta.go.kr/
+CN|China Visa Application Service Centre|https://www.visaforchina.cn/
+HK|Hong Kong Immigration Department|https://www.immd.gov.hk/
+MO|Macao SAR Government Portal|https://www.gov.mo/en/services/ps-1493/
+TW|Bureau of Consular Affairs (MOFA)|https://www.boca.gov.tw/
+IN|Indian Visa Online (Bureau of Immigration)|https://indianvisaonline.gov.in/
+LK|Sri Lanka ETA|https://www.eta.gov.lk/
+NP|Nepal Department of Immigration|https://www.immigration.gov.np/
+BD|Bangladesh Visa Portal|https://www.visa.gov.bd/
+PK|Pakistan Online Visa System (NADRA)|https://visa.nadra.gov.pk/
+MV|Maldives Immigration|https://www.immigration.gov.mv/
+BT|Bhutan Department of Immigration|https://www.immi.gov.bt/
+MN|Mongolia Immigration Agency|https://immigration.gov.mn/
+
+# ---- Oceania ----
+AU|Department of Home Affairs|https://immi.homeaffairs.gov.au/
+NZ|Immigration New Zealand|https://www.immigration.govt.nz/
+FJ|Fiji Immigration Department|https://www.immigration.gov.fj/
+PG|PNG Immigration & Citizenship Authority|https://ica.gov.pg/
+WS|Samoa Immigration|https://www.samoaimmigration.gov.ws/
+TO|Tonga Immigration Division|https://www.immigration.gov.to/
+VU|Vanuatu Department of Immigration|https://immigration.gov.vu/
+SB|Solomon Islands Immigration|https://www.immigration.gov.sb/
+
+# ---- North America ----
+US|U.S. Department of State — Travel|https://travel.state.gov/content/travel/en/us-visas.html
+CA|Immigration, Refugees and Citizenship Canada|https://www.canada.ca/en/services/immigration-citizenship.html
+MX|Instituto Nacional de Migracion|https://www.inm.gob.mx/
+
+# ---- United Kingdom & Ireland ----
+GB|UK Visas and Immigration|https://www.gov.uk/browse/visas-immigration
+IE|Irish Immigration Service|https://www.irishimmigration.ie/
+
+# ---- Schengen Area & wider Europe ----
+DE|German Federal Foreign Office — Visa|https://www.auswaertiges-amt.de/en/visa-service
+FR|France-Visas (official portal)|https://france-visas.gouv.fr/
+NL|Immigration and Naturalisation Service (IND)|https://ind.nl/en
+IT|Visa for Italy (MAECI)|https://vistoperitalia.esteri.it/
+ES|Ministry of Foreign Affairs of Spain|https://www.exteriores.gob.es/
+PT|Portugal Visa Portal (MNE)|https://vistos.mne.gov.pt/
+BE|Belgian Immigration Office|https://dofi.ibz.be/
+AT|Austrian Federal Ministry for European and International Affairs|https://www.bmeia.gv.at/en/
+CH|State Secretariat for Migration (SEM)|https://www.sem.admin.ch/
+SE|Swedish Migration Agency|https://www.migrationsverket.se/en/
+NO|Norwegian Directorate of Immigration (UDI)|https://www.udi.no/en/
+DK|New to Denmark (SIRI)|https://www.nyidanmark.dk/en-GB
+FI|Finnish Immigration Service (Migri)|https://migri.fi/en/
+IS|Directorate of Immigration (Utlendingastofnun)|https://utl.is/en/
+PL|Polish Ministry of Foreign Affairs|https://www.gov.pl/web/diplomacy
+CZ|Czech Ministry of Foreign Affairs|https://www.mzv.cz/jnp/en/
+GR|Hellenic Ministry of Foreign Affairs|https://www.mfa.gr/en/
+HU|Hungarian Consular Service|https://konzuliszolgalat.kormany.hu/en
+SK|Slovak Ministry of Foreign Affairs|https://www.mzv.sk/en/
+SI|Government of Slovenia|https://www.gov.si/en/
+HR|Croatian Ministry of Foreign and European Affairs|https://mvep.gov.hr/en
+EE|Estonian Ministry of Foreign Affairs|https://vm.ee/en
+LV|Latvian Ministry of Foreign Affairs|https://www.mfa.gov.lv/en
+LT|Lithuanian Migration Department|https://www.migracija.lt/en
+LU|Luxembourg Guichet.lu|https://guichet.public.lu/en.html
+MT|Identita Malta|https://identita.gov.mt/
+BG|Bulgarian Ministry of Foreign Affairs|https://www.mfa.bg/en
+RO|Romania e-Visa (MAE)|https://evisa.mae.ro/
+CY|Cyprus Ministry of Foreign Affairs|https://www.mfa.gov.cy/
+LI|Liechtenstein National Administration|https://www.llv.li/
+TR|Republic of Turkiye Electronic Visa|https://www.evisa.gov.tr/
+RS|Serbian Ministry of Foreign Affairs|https://www.mfa.gov.rs/en
+AL|Albania e-Visa|https://e-visa.al/
+ME|Government of Montenegro|https://www.gov.me/en
+MK|North Macedonia Ministry of Foreign Affairs|https://www.mfa.gov.mk/en
+BA|Bosnia and Herzegovina Ministry of Foreign Affairs|http://www.mvp.gov.ba/
+XK|Republic of Kosovo Ministry of Foreign Affairs|https://mfa-ks.net/en
+MD|Moldova e-Visa|https://evisa.gov.md/
+UA|Ukraine e-Visa (MFA)|https://evisa.mfa.gov.ua/
+BY|Belarus Ministry of Foreign Affairs|https://mfa.gov.by/en/
+RU|Russia Unified e-Visa (MFA)|https://evisa.kdmid.ru/
+
+# ---- Caucasus & Central Asia ----
+GE|Georgia e-Visa Portal|https://www.geoconsul.gov.ge/
+AM|Armenia e-Visa (MFA)|https://evisa.mfa.am/
+AZ|Azerbaijan ASAN Visa|https://evisa.gov.az/
+KZ|Government of Kazakhstan|https://www.gov.kz/memleket/entities/mfa
+UZ|Uzbekistan e-Visa|https://e-visa.gov.uz/
+KG|Kyrgyz Republic e-Visa|https://www.evisa.e-gov.kg/
+TJ|Tajikistan e-Visa|https://www.evisa.tj/
+TM|Turkmenistan Ministry of Foreign Affairs|https://www.mfa.gov.tm/en
+
+# ---- Middle East ----
+AE|Federal Authority for Identity and Citizenship|https://icp.gov.ae/en/
+SA|Saudi Arabia Visa (Visit Saudi)|https://visa.visitsaudi.com/
+QA|Qatar Ministry of Interior Portal|https://portal.moi.gov.qa/
+KW|Kuwait e-Visa (Ministry of Interior)|https://evisa.moi.gov.kw/
+BH|Bahrain e-Visa|https://www.evisa.gov.bh/
+OM|Oman e-Visa (Royal Oman Police)|https://evisa.rop.gov.om/
+JO|Jordan Ministry of Interior|https://www.moi.gov.jo/
+IL|Israel Population and Immigration Authority|https://www.gov.il/en/departments/population_and_immigration_authority
+LB|Lebanon General Security|https://www.general-security.gov.lb/en
+IQ|Iraq Ministry of Foreign Affairs|https://www.mofa.gov.iq/
+IR|Iran e-Visa (MFA)|https://evisatraveller.mfa.ir/
+
+# ---- Africa ----
+EG|Egypt e-Visa|https://visa2egypt.gov.eg/
+MA|Kingdom of Morocco Consular Services|https://www.consulat.ma/
+TN|Tunisia Ministry of Foreign Affairs|https://www.diplomatie.gov.tn/
+DZ|Algeria Ministry of Foreign Affairs|https://www.mfa.gov.dz/
+LY|Libya Ministry of Foreign Affairs|https://foreign.gov.ly/
+ZA|South Africa Department of Home Affairs|https://www.dha.gov.za/
+KE|Kenya Electronic Travel Authorisation|https://www.etakenya.go.ke/
+TZ|Tanzania Immigration Services|https://visa.immigration.go.tz/
+UG|Uganda Immigration e-Visa|https://visas.immigration.go.ug/
+RW|Rwanda Irembo Services|https://irembo.gov.rw/
+ET|Ethiopia e-Visa|https://www.evisa.gov.et/
+NG|Nigeria Immigration Service|https://immigration.gov.ng/
+GH|Ghana Immigration Service|https://www.gis.gov.gh/
+ZM|Zambia Immigration e-Services|https://www.zambiaimmigration.gov.zm/
+ZW|Zimbabwe e-Visa|https://www.evisa.gov.zw/
+BW|Botswana Immigration|https://www.gov.bw/
+NA|Namibia Ministry of Home Affairs|https://mhaiss.gov.na/
+MZ|Mozambique e-Visa|https://evisa.gov.mz/
+MU|Mauritius Passport and Immigration Office|https://passport.govmu.org/
+SC|Seychelles Travel Authorisation|https://seychelles.govtas.com/
+MW|Malawi e-Visa|https://www.evisa.gov.mw/
+CI|Cote d'Ivoire e-Visa|https://snedai.com/e-visa/
+SN|Senegal Ministry of Foreign Affairs|https://www.diplomatie.gouv.sn/
+BJ|Benin e-Visa|https://evisa.bj/
+GA|Gabon e-Visa|https://evisa.dgdi.ga/
+GN|Guinea e-Visa|https://visa-guinee.gov.gn/
+AO|Angola Migration and Foreigners Service|https://www.smevisa.gov.ao/
+CD|DR Congo Directorate General of Migration|https://evisa.gouv.cd/
+SD|Sudan Ministry of Foreign Affairs|https://www.mofa.gov.sd/
+SS|South Sudan Directorate of Nationality|https://www.moi.gov.ss/
+SO|Somalia Immigration and Naturalization|https://immigration.gov.so/
+DJ|Djibouti e-Visa|https://www.evisa.gouv.dj/
+LS|Lesotho e-Visa|https://www.evisalesotho.com/
+SL|Sierra Leone Immigration|https://www.immigration.gov.sl/
+LR|Liberia Immigration Service|https://lis.gov.lr/
+TG|Togo e-Visa|https://voyage.gouv.tg/
+BF|Burkina Faso Ministry of Foreign Affairs|https://www.diplomatie.gov.bf/
+ML|Mali Ministry of Foreign Affairs|https://diplomatie.ml/
+NE|Niger Ministry of Foreign Affairs|https://diplomatie.gouv.ne/
+TD|Chad Ministry of Foreign Affairs|https://www.diplomatie.gouv.td/
+CM|Cameroon e-Visa|https://evisacam.cm/
+CV|Cabo Verde EASE Portal|https://www.ease.gov.cv/
+ST|Sao Tome and Principe e-Visa|https://www.smf.st/
+GQ|Equatorial Guinea Ministry of Foreign Affairs|https://guineaecuatorialpress.com/
+ER|Eritrea Ministry of Information|https://shabait.com/
+MR|Mauritania Ministry of Foreign Affairs|https://diplomatie.gov.mr/
+GM|Gambia Immigration Department|https://www.gid.gov.gm/
+GW|Guinea-Bissau Ministry of Foreign Affairs|https://www.gov.gw/
+BI|Burundi Ministry of Foreign Affairs|https://mae.gov.bi/
+KM|Comoros Ministry of Foreign Affairs|https://www.diplomatie.km/
+MG|Madagascar e-Visa|https://www.evisamada.gov.mg/
+SZ|Eswatini Ministry of Home Affairs|https://www.gov.sz/
+
+# ---- Latin America & Caribbean ----
+BR|Brazil Ministry of Foreign Affairs|https://www.gov.br/mre/pt-br
+AR|Direccion Nacional de Migraciones|https://www.migraciones.gov.ar/
+CL|Servicio Nacional de Migraciones|https://serviciomigraciones.cl/
+PE|Superintendencia Nacional de Migraciones|https://www.gob.pe/migraciones
+CO|Colombia Ministry of Foreign Affairs|https://www.cancilleria.gov.co/
+EC|Ecuador Ministry of Foreign Affairs|https://www.cancilleria.gob.ec/
+UY|Government of Uruguay|https://www.gub.uy/tramites/
+BO|Bolivia Ministry of Foreign Affairs|https://cancilleria.gob.bo/
+PY|Paraguay e-Visa|https://www.mre.gov.py/
+VE|Venezuela Ministry of Foreign Affairs|https://mppre.gob.ve/
+GY|Guyana Ministry of Home Affairs|https://moha.gov.gy/
+SR|Suriname e-Visa|https://evisa.sr/
+CR|Costa Rica Directorate of Migration|https://www.migracion.go.cr/
+PA|Panama National Migration Service|https://www.migracion.gob.pa/
+GT|Guatemala Institute of Migration|https://igm.gob.gt/
+HN|Honduras National Migration Institute|https://inm.gob.hn/
+SV|El Salvador Directorate of Migration|https://www.migracion.gob.sv/
+NI|Nicaragua Directorate of Migration|https://www.migob.gob.ni/
+CU|Cuba Ministry of Foreign Affairs|https://www.minrex.gob.cu/
+DO|Dominican Republic Directorate of Migration|https://www.migracion.gob.do/
+JM|Jamaica Passport, Immigration and Citizenship Agency|https://www.pica.gov.jm/
+TT|Trinidad and Tobago Immigration Division|https://www.nationalsecurity.gov.tt/
+BB|Barbados Immigration Department|https://www.gov.bb/
+BS|Bahamas Department of Immigration|https://www.immigration.gov.bs/
+BZ|Belize Immigration Department|https://www.immigration.gov.bz/
+HT|Haiti Ministry of Foreign Affairs|https://www.mae.gouv.ht/

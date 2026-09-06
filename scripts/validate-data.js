@@ -1,0 +1,114 @@
+// Final gate before data/visa-data.json is allowed to publish.
+// Run: node scripts/validate-data.js
+//
+// The daily refresh is unattended, so this asserts the invariants the
+// dashboard relies on. A failure here fails the workflow and leaves the
+// previously published data in place.
+
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const DATA_PATH = path.join(ROOT, "data", "visa-data.json");
+const TOPO_INDEX_PATH = path.join(ROOT, "data", "topo-index.json");
+
+const VALID_CATS = new Set(["visa_free", "voa_or_easy_evisa", "eta", "visa_required"]);
+const MIN_COUNTRIES = 190;
+const MIN_VISA_FREE = 15; // a collapse below this means the feed went wrong
+
+const errors = [];
+const warnings = [];
+
+function fail(msg) { errors.push(msg); }
+function warn(msg) { warnings.push(msg); }
+
+const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+
+/* ---------- shape ---------- */
+if (!Array.isArray(data.countries)) fail("countries is not an array");
+if (data.passport !== "Indonesia") fail(`unexpected passport: ${data.passport}`);
+if (!data.categories || Object.keys(data.categories).length !== 4) {
+  fail("expected exactly 4 categories");
+}
+if (!Array.isArray(data.referenceVisas) || !data.referenceVisas.length) {
+  fail("referenceVisas missing or empty");
+}
+
+const countries = data.countries || [];
+
+/* ---------- volume ---------- */
+if (countries.length < MIN_COUNTRIES) {
+  fail(`only ${countries.length} countries (expected >= ${MIN_COUNTRIES})`);
+}
+
+/* ---------- per-country invariants ---------- */
+const seenIso = new Set();
+const counts = { visa_free: 0, voa_or_easy_evisa: 0, eta: 0, visa_required: 0 };
+
+for (const c of countries) {
+  const where = c.name || c.iso2 || "<unnamed>";
+  if (!c.iso2 || !/^[A-Z]{2}$/.test(c.iso2)) fail(`${where}: bad iso2 "${c.iso2}"`);
+  if (seenIso.has(c.iso2)) fail(`${where}: duplicate iso2 ${c.iso2}`);
+  seenIso.add(c.iso2);
+
+  if (!c.name || typeof c.name !== "string") fail(`${c.iso2}: missing name`);
+  if (!VALID_CATS.has(c.baseline)) fail(`${where}: invalid category "${c.baseline}"`);
+  else counts[c.baseline]++;
+
+  if (c.maxStay != null && (!Number.isInteger(c.maxStay) || c.maxStay < 0 || c.maxStay > 3650)) {
+    fail(`${where}: implausible maxStay ${c.maxStay}`);
+  }
+
+  if (!c.official || !c.official.url || !/^https?:\/\//.test(c.official.url)) {
+    fail(`${where}: missing or malformed official source link`);
+  }
+
+  for (const [ref, bonus] of Object.entries(c.bonus || {})) {
+    if (!VALID_CATS.has(bonus.status)) {
+      fail(`${where}: bonus[${ref}] has invalid status "${bonus.status}"`);
+    }
+  }
+
+  // Hedging language must not reach the published product.
+  const prose = `${c.note || ""} ${c.overrideReason || ""}`;
+  if (/\b(unconfirmed|presumed|uncertain|beta|may not be accurate)\b/i.test(prose)) {
+    fail(`${where}: hedging language in note: "${prose.trim().slice(0, 80)}"`);
+  }
+}
+
+/* ---------- distribution sanity ---------- */
+if (counts.visa_free < MIN_VISA_FREE) {
+  fail(`only ${counts.visa_free} visa-free countries (expected >= ${MIN_VISA_FREE})`);
+}
+if (counts.visa_required === countries.length) {
+  fail("every country is visa_required — the feed almost certainly failed");
+}
+
+/* ---------- map coverage ---------- */
+if (fs.existsSync(TOPO_INDEX_PATH)) {
+  const topoIndex = JSON.parse(fs.readFileSync(TOPO_INDEX_PATH, "utf8"));
+  const missing = countries.filter((c) => !(c.iso2 in topoIndex)).map((c) => c.name);
+  if (missing.length > 12) {
+    fail(`${missing.length} countries have no map geometry: ${missing.slice(0, 15).join(", ")}`);
+  } else if (missing.length) {
+    warn(`${missing.length} countries not on the map (microstates are expected): ${missing.join(", ")}`);
+  }
+}
+
+/* ---------- provenance ---------- */
+if (!data.lastVerified) {
+  warn("lastVerified is null — built from the curated layer without an upstream refresh");
+}
+
+/* ---------- report ---------- */
+warnings.forEach((w) => console.warn(`WARN  ${w}`));
+if (errors.length) {
+  errors.forEach((e) => console.error(`ERROR ${e}`));
+  console.error(`\nValidation failed: ${errors.length} error(s).`);
+  process.exit(1);
+}
+console.log(`Validation passed: ${countries.length} countries.`);
+console.log("Category counts:", counts);
+console.log(
+  `Official government links: ${countries.filter((c) => c.isOfficialGov).length}/${countries.length}`
+);

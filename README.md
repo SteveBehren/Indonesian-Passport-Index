@@ -1,43 +1,97 @@
 # 🇮🇩 Indonesian Passport Index
 
-An interactive, Henley/Arton-style dashboard built specifically for the **Indonesian passport** — a color-coded world map of visa requirements, plus a unique **"I also hold a visa from…"** simulator that shows how holding a valid US, UK, Schengen, Irish, Australian, New Zealand, or Japanese visa unlocks additional visa-free / visa-on-arrival access for Indonesian travelers.
+Where an Indonesian passport can actually take you — a colour-coded world map of visa
+requirements, allowed stay, and a direct link to the government authority that decides
+each entry. Plus an **"I also hold a visa from…"** simulator showing how a US, UK,
+Schengen, Irish, Australian, New Zealand, or Japanese visa unlocks further access.
 
-No build step, no framework, no backend — pure static HTML/CSS/JS. Open `index.html` or deploy to any static host (GitHub Pages workflow included).
+The dataset **refreshes itself daily** from a citation-backed policy feed. No build step,
+no framework, no backend — static HTML/CSS/JS deployed to GitHub Pages.
 
-## Features
+## Requirement tiers
 
-- **Interactive choropleth world map** (D3 + TopoJSON) color-coded by access level:
-  - 🟢 **Visa-Free** — no visa needed
-  - 🔵 **VoA / eVisa** — obtainable on arrival or online, approved instantly to within ~3 days
-  - 🟡 **ETA Required** — a formal Electronic Travel Authorization scheme (ESTA/UK-ETA style)
-  - 🔴 **Visa Required** — full embassy/consulate visa, or a complex e-visa requiring extensive documentation
-- **"I also hold a visa from…" simulator** — pick a reference visa (🇺🇸 US, 🇬🇧 UK, 🇪🇺 Schengen, 🇮🇪 Ireland, 🇦🇺 Australia, 🇳🇿 New Zealand, 🇯🇵 Japan) and the map + stats + country list instantly recompute which destinations upgrade (e.g. Mexico, Panama, Georgia, the Balkans and others waive their normal visa requirement for travelers already holding one of these "reference" visas).
-- Country search, clickable country detail panel, category filter tabs, live summary stats, light/dark theme, pan & zoom.
-- D3, topojson-client, and the world map topology (`world-atlas`) load from jsDelivr at runtime. `data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id) is generated locally and committed, since it only needs regenerating if the upstream topology's ids ever change.
+| | Tier | Meaning |
+|---|---|---|
+| 🟢 | **Visa-Free** | No advance authorisation needed. |
+| 🔵 | **VoA / eVisa** | Issued at the border, or online in minutes to a few days, on documents a tourist already carries. |
+| 🟡 | **ETA Required** | A formal Electronic Travel Authorization scheme (ESTA / UK-ETA style). |
+| 🔴 | **Visa Required** | A consular visa — including "eVisas" that are really an embassy visa in digital form (financial disclosure, sponsorship, biometrics, multi-week adjudication). |
 
-## Data
+That last distinction is the one travellers get caught by, so it is maintained
+explicitly in [`scripts/raw/tier-overrides.psv`](scripts/raw/tier-overrides.psv), with a
+written reason per country.
 
-`data/visa-data.json` holds the dataset: baseline status per destination for a plain Indonesian passport, plus a `bonus` map per destination for each reference visa where holding it changes the outcome.
+## How the data stays current
 
-Compiled from public sources — Wikipedia's "Visa requirements for Indonesian citizens" and "Visa policy of [country]" pages, Henley Passport Index, official immigration/foreign-ministry pages, and immigration-law summaries. **Visa policy changes frequently and reference-visa waiver rules often carry conditions (multiple-entry only, must be previously used, minimum remaining validity, residence permit vs. visa, etc.) that are summarized but not exhaustive.** This dashboard is for travel-planning research only — always confirm with the destination's embassy, consulate, or a IATA Travel Centre / Timatic lookup before booking travel.
+```
+Wikipedia policy feed ──► fetch-upstream.js ──► data/upstream-snapshot.json
+   (citation-backed,          (parser +                      │
+    tracks government         sanity guards)                 ▼
+    announcements)                              build-visa-data.js ──► data/visa-data.json
+                                                        ▲                data/changelog.json
+scripts/raw/*.psv ──────────────────────────────────────┘
+  (curated tiers, notes, bonus-visa rules, official links)
+```
 
-### Regenerating the map topology index
+A [scheduled workflow](.github/workflows/update-data.yml) runs this every day at 02:15 UTC:
 
-`data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id mapping, matched against Natural Earth 1:50m via the `world-atlas` npm package) is a build artifact. To regenerate:
+1. **Unit-test the parser** (`scripts/test-parser.js`) — 48 assertions over a fixture. If
+   upstream markup drifts, the run fails here rather than publishing bad data.
+2. **Fetch** the upstream feed. Guards abort the run if the parse yields implausibly few
+   rows or the response is truncated.
+3. **Rebuild** `data/visa-data.json`, recording every requirement and allowed-stay change
+   in `data/changelog.json` (surfaced as "Recent policy changes" in the UI).
+4. **Validate** (`scripts/validate-data.js`) — schema, volume, distribution, map coverage,
+   and a check that no hedging language reached the published product.
+5. **Commit** only if something actually changed.
+
+Precedence for a country's displayed tier is `tier override → upstream status → curated fallback`.
+
+### Sources and their roles
+
+- **Upstream policy feed** — Wikipedia's *Visa requirements for Indonesian citizens*. Chosen
+  as the automated feed because it is citation-backed, tracks government announcements within
+  days, and is machine-readable. It is the **change detector**, not the authority.
+- **Official government links** — [`scripts/raw/official-links.psv`](scripts/raw/official-links.psv)
+  maps 175 of 198 destinations to their immigration department, e-visa portal, or foreign
+  ministry. This is the **authority**, and every country's detail panel links to it.
+- **IATA Travel Centre** — the fallback for destinations without a verified government URL.
+  A wrong "official" link is worse than an honest fallback, so countries are left out of the
+  link table rather than guessed at.
+
+## Not legal or immigration advice
+
+This is a planning tool. Requirements depend on your purpose of travel, passport type, and
+history, and can change without notice. Confirm with the destination's official government
+website or your airline before you travel.
+
+## Development
 
 ```bash
 npm install
-npm run build:topo-index
+npm start            # serve on http://localhost:8765
+
+npm test             # parser unit tests (offline, no network)
+npm run fetch        # refresh data/upstream-snapshot.json from the live feed
+npm run build        # rebuild data/visa-data.json + changelog
+npm run validate     # assert the published dataset's invariants
+npm run refresh      # test → fetch → build → validate, as CI runs it
 ```
 
-## Running locally
+`node scripts/fetch-upstream.js --fixture --dry-run` exercises the whole fetch/parse path
+offline against `scripts/fixtures/sample-visa-table.wiki`.
 
-```bash
-npm run start   # serves the static site on http://localhost:8765
-```
+`data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id, matched against Natural
+Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with
+`npm run build:topo-index` only if the upstream topology's ids change.
 
-Or just open `index.html` directly in a browser (all data is fetched via relative paths, so a local static server is recommended over `file://` to avoid CORS restrictions on `fetch`).
+### Editing the curated layer
 
-## Disclaimer
+| File | Holds |
+|---|---|
+| `scripts/raw/baseline.psv` | Canonical country name per ISO2, display note, fallback tier |
+| `scripts/raw/tier-overrides.psv` | Countries deliberately reclassified away from their upstream status, with reasons |
+| `scripts/raw/bonus.psv` | Second-visa unlock rules and their conditions |
+| `scripts/raw/official-links.psv` | Authoritative government URL per destination |
 
-Not legal or immigration advice. All data is provided for general research and trip-planning purposes; verify current requirements directly with official government sources before travel.
+Run `npm run build && npm run validate` after editing any of them.

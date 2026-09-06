@@ -1,0 +1,25 @@
+# ISO2|Category|Reason
+#
+# The upstream feed records only *what kind of authorisation* a country
+# issues (visa-free / VoA / eVisa / ETA / visa required). It does not record
+# how hard that authorisation is to get — and for a traveller that is the
+# distinction that actually matters.
+#
+# This dashboard's blue "VoA / eVisa" tier means an authorisation issued
+# on arrival or granted online in minutes to a few days, on documents a
+# tourist already carries. Several countries issue what is technically an
+# "eVisa" but is really an embassy visa in digital form: full financial
+# disclosure, sponsorship or itinerary evidence, biometrics, and multi-week
+# adjudication. Those belong in the red tier.
+#
+# Each row below reclassifies a country away from the tier its upstream
+# status would otherwise imply. Category values match baseline.psv.
+
+AU|visa_required|Australia's Visitor visa (subclass 600) is lodged online but requires full financial evidence, and is adjudicated over weeks.
+NZ|visa_required|NZ Visitor Visa requires funds evidence, sponsorship or itinerary documentation, and embassy-grade assessment. NZeTA covers visa-waiver nationals only, which does not include Indonesia.
+KR|visa_required|Indonesian nationals need a consular visa; K-ETA applies only to visa-waiver nationals.
+GB|visa_required|The UK Standard Visitor visa is applied for online but requires biometrics at a visa centre and full supporting documents. UK ETA covers visa-waiver nationals only.
+MN|visa_required|Mongolia's eVisa requires invitation and supporting documents with consular-level assessment.
+PK|visa_required|Pakistan's online visa requires sponsorship or hotel confirmation plus documentary review, not instant approval.
+SY|visa_required|Syrian entry authorisation requires prior security clearance and is not granted on routine tourist documents.
+IQ|visa_required|Iraq's federal visa requires sponsorship and security clearance. On-arrival entry is limited to the Kurdistan Region and specific nationalities.
