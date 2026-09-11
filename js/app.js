@@ -244,20 +244,28 @@
     }
   }
 
-  /** Counts change when a visa is toggled; animating shows what moved. */
+  /**
+   * Counts change when a visa is toggled; animating shows what moved.
+   * Each run stamps a generation on the element so that toggling faster than
+   * the animation cannot leave an earlier run's stale target on screen.
+   */
+  let countGeneration = 0;
   function animateCount(el, from, to) {
-    if (from === to) return;
-    if (reducedMotion()) {
+    const gen = ++countGeneration;
+    el.dataset.gen = String(gen);
+    if (from === to || reducedMotion()) {
       el.textContent = String(to);
       return;
     }
     const start = performance.now();
     const dur = 400;
     function step(now) {
+      if (el.dataset.gen !== String(gen)) return; // superseded
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = String(Math.round(from + (to - from) * eased));
       if (p < 1) requestAnimationFrame(step);
+      else el.textContent = String(to); // land exactly on the target
     }
     requestAnimationFrame(step);
   }
@@ -342,17 +350,23 @@
         const iso2 = idToIso.get(String(d.id));
         if (iso2 && byIso.has(iso2)) selectCountry(iso2);
       })
+      // Hover tooltips are for pointing devices only. On touch there is no
+      // hover state to leave, so the tooltip would stick under the finger —
+      // and a tap already opens the detail sheet, which says strictly more.
       .on("pointerenter", (event, d) => {
+        if (event.pointerType !== "mouse") return;
         const iso2 = idToIso.get(String(d.id));
         const country = byIso.get(iso2);
         if (!country) return;
         showTooltip(event, country);
       })
       .on("pointermove", (event, d) => {
+        if (event.pointerType !== "mouse") return;
         const iso2 = idToIso.get(String(d.id));
         if (byIso.has(iso2)) positionTooltip(event);
       })
-      .on("pointerleave", hideTooltip);
+      .on("pointerleave", hideTooltip)
+      .on("pointercancel", hideTooltip);
 
     state.zoom = d3
       .zoom()
@@ -562,16 +576,27 @@
   }
 
   function deselectCountry() {
+    const wasSheet = $("countryDetail").classList.contains("as-sheet");
     state.selectedIso2 = null;
-    closeSheet();
-    renderDetail();
     paintMap();
     renderList();
+    // Swapping in the empty state immediately would drop the sheet's
+    // positioning classes mid-animation and make it vanish rather than slide
+    // out, so on mobile the re-render waits for the transition to finish.
+    if (wasSheet) closeSheet(renderDetail);
+    else renderDetail();
   }
+
+  // The close animation tears down its classes on a timer. Reopening before
+  // that timer fires must cancel it, or it strips `as-sheet` off the sheet
+  // that just opened and leaves the panel stranded mid-screen.
+  let sheetTeardown = null;
 
   function openSheet() {
     const el = $("countryDetail");
     const backdrop = $("sheetBackdrop");
+    clearTimeout(sheetTeardown);
+    sheetTeardown = null;
     el.classList.add("as-sheet");
     backdrop.hidden = false;
     document.body.classList.add("sheet-open");
@@ -581,18 +606,25 @@
     });
   }
 
-  function closeSheet() {
+  function closeSheet(onDone) {
     const el = $("countryDetail");
     const backdrop = $("sheetBackdrop");
+    if (!el.classList.contains("as-sheet")) {
+      if (onDone) onDone();
+      return;
+    }
     el.classList.remove("sheet-visible");
     backdrop.classList.remove("visible");
     document.body.classList.remove("sheet-open");
+    clearTimeout(sheetTeardown);
     const done = () => {
+      sheetTeardown = null;
       el.classList.remove("as-sheet");
       backdrop.hidden = true;
+      if (onDone) onDone();
     };
     if (reducedMotion()) done();
-    else setTimeout(done, 420);
+    else sheetTeardown = setTimeout(done, 420);
   }
 
   function renderDetail() {
@@ -609,9 +641,7 @@
     const wasSheet = el.classList.contains("as-sheet");
     el.className = "detail" + (wasSheet ? " as-sheet sheet-visible" : "");
 
-    const stay = country.maxStay
-      ? `${country.maxStay} days`
-      : country.stayText || "See official source";
+    const stay = country.maxStay ? `${country.maxStay} days` : "See official source";
 
     const viaLabel = eff.via
       ? state.data.referenceVisas.find((v) => v.code === eff.via)?.label || eff.via
@@ -773,25 +803,17 @@
     const meta = $("dataMeta");
     const freshness = $("freshnessText");
 
-    const verified = d.lastVerified ? new Date(d.lastVerified) : null;
-    if (verified && !Number.isNaN(verified.getTime())) {
-      const days = Math.floor((Date.now() - verified.getTime()) / 86400000);
-      freshness.textContent =
-        days <= 0 ? "Updated today" : days === 1 ? "Updated yesterday" : `Updated ${days}d ago`;
-    } else {
-      freshness.textContent = `Updated ${d.generated}`;
-    }
+    // The dataset is a reviewed snapshot, so state its date plainly rather
+    // than implying a live feed.
+    freshness.textContent = d.generated ? `Reviewed ${d.generated}` : "Sources";
 
+    const govLinked = d.countries.filter((c) => c.isOfficialGov).length;
     const parts = [
-      `${d.countries.length} destinations tracked.`,
-      d.source && d.source.url
-        ? `Policy feed: <a href="${d.source.url}" target="_blank" rel="noopener noreferrer">${d.source.name}</a>${
-            d.source.revision ? ` (revision ${d.source.revision})` : ""
-          }.`
-        : null,
-      d.lastVerified ? `Last refreshed ${new Date(d.lastVerified).toUTCString()}.` : null,
-      `Where a government portal is not linked directly, the destination falls back to the <a href="${d.fallbackSource.url}" target="_blank" rel="noopener noreferrer">${d.fallbackSource.name}</a>.`,
-    ].filter(Boolean);
+      `${d.countries.length} destinations tracked, last reviewed ${d.generated}.`,
+      `${govLinked} link directly to a government immigration, e-visa, or foreign-ministry page;`,
+      `the remaining ${d.countries.length - govLinked} fall back to the`,
+      `<a href="${d.fallbackSource.url}" target="_blank" rel="noopener noreferrer">${d.fallbackSource.name}</a>.`,
+    ];
     meta.innerHTML = parts.join(" ");
   }
 

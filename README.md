@@ -5,8 +5,8 @@ requirements, allowed stay, and a direct link to the government authority that d
 each entry. Plus an **"I also hold a visa from…"** simulator showing how a US, UK,
 Schengen, Irish, Australian, New Zealand, or Japanese visa unlocks further access.
 
-The dataset **refreshes itself daily** from a citation-backed policy feed. No build step,
-no framework, no backend — static HTML/CSS/JS deployed to GitHub Pages.
+Static HTML/CSS/JS deployed to GitHub Pages. No framework, no backend, no build step
+for the site itself.
 
 ## Requirement tiers
 
@@ -21,43 +21,33 @@ That last distinction is the one travellers get caught by, so it is maintained
 explicitly in [`scripts/raw/tier-overrides.psv`](scripts/raw/tier-overrides.psv), with a
 written reason per country.
 
-## How the data stays current
+## How the data works
+
+The dataset is **curated and reviewed by hand, not fetched live.** An earlier version of
+this project tried to refresh itself daily from an upstream policy feed; that parser did
+not survive contact with the real source markup, so the automation was removed rather
+than left failing. The site states its review date plainly and does not claim to be live.
 
 ```
-Wikipedia policy feed ──► fetch-upstream.js ──► data/upstream-snapshot.json
-   (citation-backed,          (parser +                      │
-    tracks government         sanity guards)                 ▼
-    announcements)                              build-visa-data.js ──► data/visa-data.json
-                                                        ▲                data/changelog.json
-scripts/raw/*.psv ──────────────────────────────────────┘
-  (curated tiers, notes, bonus-visa rules, official links)
+scripts/raw/*.psv ──► build-visa-data.js ──► data/visa-data.json
+  baseline                                   data/changelog.json
+  tier-overrides                                    ▲
+  bonus                                             │
+  official-links                     validate-data.js gates the result
 ```
 
-A [scheduled workflow](.github/workflows/update-data.yml) runs this every day at 02:15 UTC:
+Editing a source file and rebuilding diffs the result against the previous build, so any
+tier or allowed-stay change is written to `data/changelog.json` with today's date and
+appears in the site's **Recent policy changes** section automatically.
 
-1. **Unit-test the parser** (`scripts/test-parser.js`) — 48 assertions over a fixture. If
-   upstream markup drifts, the run fails here rather than publishing bad data.
-2. **Fetch** the upstream feed. Guards abort the run if the parse yields implausibly few
-   rows or the response is truncated.
-3. **Rebuild** `data/visa-data.json`, recording every requirement and allowed-stay change
-   in `data/changelog.json` (surfaced as "Recent policy changes" in the UI).
-4. **Validate** (`scripts/validate-data.js`) — schema, volume, distribution, map coverage,
-   and a check that no hedging language reached the published product.
-5. **Commit** only if something actually changed.
+### Sources
 
-Precedence for a country's displayed tier is `tier override → upstream status → curated fallback`.
-
-### Sources and their roles
-
-- **Upstream policy feed** — Wikipedia's *Visa requirements for Indonesian citizens*. Chosen
-  as the automated feed because it is citation-backed, tracks government announcements within
-  days, and is machine-readable. It is the **change detector**, not the authority.
 - **Official government links** — [`scripts/raw/official-links.psv`](scripts/raw/official-links.psv)
   maps 175 of 198 destinations to their immigration department, e-visa portal, or foreign
-  ministry. This is the **authority**, and every country's detail panel links to it.
-- **IATA Travel Centre** — the fallback for destinations without a verified government URL.
-  A wrong "official" link is worse than an honest fallback, so countries are left out of the
-  link table rather than guessed at.
+  ministry. This is the authority, and every country's detail panel links to it.
+- **IATA Travel Centre** — the fallback for the remaining destinations. A wrong "official"
+  link is worse than an honest fallback, so countries are left out of the link table
+  rather than guessed at.
 
 ## Not legal or immigration advice
 
@@ -69,29 +59,36 @@ website or your airline before you travel.
 
 ```bash
 npm install
-npm start            # serve on http://localhost:8765
+npm start          # serve on http://localhost:8765
 
-npm test             # parser unit tests (offline, no network)
-npm run fetch        # refresh data/upstream-snapshot.json from the live feed
-npm run build        # rebuild data/visa-data.json + changelog
-npm run validate     # assert the published dataset's invariants
-npm run refresh      # test → fetch → build → validate, as CI runs it
+npm run rebuild    # rebuild data/visa-data.json, then validate it
+npm run test:ui    # Playwright UI regression suite (needs the site served)
 ```
 
-`node scripts/fetch-upstream.js --fixture --dry-run` exercises the whole fetch/parse path
-offline against `scripts/fixtures/sample-visa-table.wiki`.
+`npm run test:ui` expects the site on `http://localhost:8791`; override with
+`TEST_URL=...`. Every check in it corresponds to a bug that actually shipped and was
+confirmed to fail against the code before its fix.
 
 `data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id, matched against Natural
 Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with
 `npm run build:topo-index` only if the upstream topology's ids change.
 
-### Editing the curated layer
+### Editing the data
 
 | File | Holds |
 |---|---|
-| `scripts/raw/baseline.psv` | Canonical country name per ISO2, display note, fallback tier |
-| `scripts/raw/tier-overrides.psv` | Countries deliberately reclassified away from their upstream status, with reasons |
+| `scripts/raw/baseline.psv` | Canonical country name per ISO2, tier, allowed stay, display note |
+| `scripts/raw/tier-overrides.psv` | Countries deliberately reclassified, with reasons |
 | `scripts/raw/bonus.psv` | Second-visa unlock rules and their conditions |
 | `scripts/raw/official-links.psv` | Authoritative government URL per destination |
 
-Run `npm run build && npm run validate` after editing any of them.
+Run `npm run rebuild` after editing any of them. The validator enforces schema, volume,
+category distribution, map coverage, well-formed source URLs, and the absence of hedging
+language in published prose.
+
+## Deployment
+
+`.github/workflows/deploy.yml` publishes the repository's **default branch** to GitHub
+Pages on every push, after the dataset validates. It resolves the default branch at run
+time rather than naming one — pointing it at a hardcoded `main` that did not exist is why
+the site previously never deployed.

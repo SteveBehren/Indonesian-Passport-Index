@@ -1,9 +1,6 @@
-// Final gate before data/visa-data.json is allowed to publish.
-// Run: node scripts/validate-data.js
-//
-// The daily refresh is unattended, so this asserts the invariants the
-// dashboard relies on. A failure here fails the workflow and leaves the
-// previously published data in place.
+// Asserts the invariants the dashboard relies on, so a bad edit to the
+// curated source files is caught before it reaches the site.
+// Run after every build: node scripts/validate-data.js
 
 const fs = require("fs");
 const path = require("path");
@@ -14,7 +11,7 @@ const TOPO_INDEX_PATH = path.join(ROOT, "data", "topo-index.json");
 
 const VALID_CATS = new Set(["visa_free", "voa_or_easy_evisa", "eta", "visa_required"]);
 const MIN_COUNTRIES = 190;
-const MIN_VISA_FREE = 15; // a collapse below this means the feed went wrong
+const MIN_VISA_FREE = 15; // a collapse below this means an edit went wrong
 
 const errors = [];
 const warnings = [];
@@ -81,7 +78,7 @@ if (counts.visa_free < MIN_VISA_FREE) {
   fail(`only ${counts.visa_free} visa-free countries (expected >= ${MIN_VISA_FREE})`);
 }
 if (counts.visa_required === countries.length) {
-  fail("every country is visa_required — the feed almost certainly failed");
+  fail("every country is visa_required — the build almost certainly went wrong");
 }
 
 /* ---------- map coverage ---------- */
@@ -96,8 +93,11 @@ if (fs.existsSync(TOPO_INDEX_PATH)) {
 }
 
 /* ---------- provenance ---------- */
-if (!data.lastVerified) {
-  warn("lastVerified is null — built from the curated layer without an upstream refresh");
+if (!data.generated || !/^\d{4}-\d{2}-\d{2}$/.test(data.generated)) {
+  fail(`missing or malformed generated date: ${data.generated}`);
+}
+if (!data.fallbackSource || !data.fallbackSource.url) {
+  fail("fallbackSource missing");
 }
 
 /* ---------- report ---------- */

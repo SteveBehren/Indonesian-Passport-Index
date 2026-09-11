@@ -1,17 +1,17 @@
-// Builds data/visa-data.json from three layers, and records what changed.
+// Builds data/visa-data.json from the curated source files:
 //
-//   1. data/upstream-snapshot.json   live requirement per country (daily, CI)
-//   2. scripts/raw/tier-overrides.psv  editorial tier nuance
-//   3. scripts/raw/baseline.psv        canonical names, notes, fallback tier
-//      scripts/raw/bonus.psv           second-visa unlock rules
-//      scripts/raw/official-links.psv  authoritative link per country
+//   scripts/raw/baseline.psv        canonical name, tier, allowed stay, note
+//   scripts/raw/tier-overrides.psv  countries reclassified, with a reason
+//   scripts/raw/bonus.psv           second-visa unlock rules
+//   scripts/raw/official-links.psv  authoritative government link per country
 //
-// Precedence for the displayed category:
-//   tier override  >  upstream status  >  curated fallback
+// Precedence for the displayed category: tier override > baseline.
 //
-// Any category change against the previous build is appended to
-// data/changelog.json, which is what the dashboard's "Recent changes" feed
-// reads. Run: node scripts/build-visa-data.js
+// Any category or allowed-stay change against the previous build is appended
+// to data/changelog.json, which the dashboard's "Recent changes" feed reads.
+// So editing a .psv and rebuilding produces a dated changelog entry for free.
+//
+// Run: node scripts/build-visa-data.js
 
 const fs = require("fs");
 const path = require("path");
@@ -21,21 +21,9 @@ const RAW_DIR = path.join(__dirname, "raw");
 const DATA_DIR = path.join(ROOT, "data");
 const OUT_PATH = path.join(DATA_DIR, "visa-data.json");
 const CHANGELOG_PATH = path.join(DATA_DIR, "changelog.json");
-const SNAPSHOT_PATH = path.join(DATA_DIR, "upstream-snapshot.json");
 
 const VALID_CATS = new Set(["visa_free", "voa_or_easy_evisa", "eta", "visa_required"]);
 const VALID_REF = new Set(["US", "UK", "SCHENGEN", "IE", "AU", "NZ", "JP"]);
-
-// Upstream's vocabulary -> this dashboard's four tiers.
-const UPSTREAM_TO_TIER = {
-  visa_free: "visa_free",
-  freedom_of_movement: "visa_free",
-  visa_on_arrival: "voa_or_easy_evisa",
-  evisa: "voa_or_easy_evisa",
-  eta: "eta",
-  visa_required: "visa_required",
-  admission_refused: "visa_required",
-};
 
 const CATEGORY_LABELS = {
   visa_free: "Visa-Free",
@@ -78,12 +66,6 @@ function main() {
   const overrideRows = readPSV("tier-overrides.psv");
   const linkRows = readPSV("official-links.psv");
 
-  const snapshot = readJSON(SNAPSHOT_PATH, null);
-  const upstreamByIso = new Map();
-  if (snapshot && Array.isArray(snapshot.countries)) {
-    for (const row of snapshot.countries) upstreamByIso.set(row.iso2, row);
-  }
-
   const overrides = new Map();
   for (const [iso2raw, category, reason] of overrideRows) {
     const iso2 = (iso2raw || "").toUpperCase();
@@ -110,27 +92,14 @@ function main() {
     }
     if (iso2 === "ID") continue; // home country, not a destination
 
-    const upstream = upstreamByIso.get(iso2) || null;
     const override = overrides.get(iso2) || null;
 
     // Resolve the displayed tier.
-    let baseline = category;
-    let basis = "curated";
-    if (upstream && UPSTREAM_TO_TIER[upstream.status]) {
-      baseline = UPSTREAM_TO_TIER[upstream.status];
-      basis = "upstream";
-    }
-    if (override) {
-      baseline = override.category;
-      basis = "override";
-    }
+    const baseline = override ? override.category : category;
+    const basis = override ? "override" : "curated";
 
-    // Allowed stay: upstream is fresher when it has a value.
-    const curatedDays = (() => {
-      const m = (maxDaysRaw || "").match(/\d+/);
-      return m ? parseInt(m[0], 10) : null;
-    })();
-    const maxStay = upstream && upstream.stayDays != null ? upstream.stayDays : curatedDays;
+    const dayMatch = (maxDaysRaw || "").match(/\d+/);
+    const maxStay = dayMatch ? parseInt(dayMatch[0], 10) : null;
 
     const note = noteParts.join("|").trim();
     const link = links.get(iso2) || IATA_FALLBACK;
@@ -141,14 +110,10 @@ function main() {
       baseline,
       basis,
       maxStay,
-      stayText: upstream ? upstream.stayText || "" : "",
       note,
       overrideReason: override ? override.reason : "",
-      upstreamStatus: upstream ? upstream.status : null,
-      upstreamNote: upstream ? upstream.notes || "" : "",
       official: link,
       isOfficialGov: links.has(iso2),
-      sourceRefs: upstream ? upstream.refUrls || [] : [],
       bonus: {},
     });
   }
@@ -228,12 +193,8 @@ function main() {
   /* ---------- emit ---------- */
   const out = {
     generated: today,
-    lastVerified: snapshot ? snapshot.fetched : null,
     passport: "Indonesia",
     homeIso2: "ID",
-    source: snapshot
-      ? snapshot.source
-      : { name: "Curated dataset", url: null, revision: null },
     fallbackSource: IATA_FALLBACK,
     categories: {
       visa_free: { label: CATEGORY_LABELS.visa_free, color: "#1fa363" },
@@ -257,7 +218,7 @@ function main() {
 
   /* ---------- report ---------- */
   const counts = { visa_free: 0, voa_or_easy_evisa: 0, eta: 0, visa_required: 0 };
-  const basisCounts = { upstream: 0, override: 0, curated: 0 };
+  const basisCounts = { override: 0, curated: 0 };
   let withGovLink = 0;
   list.forEach((c) => {
     counts[c.baseline]++;
@@ -270,10 +231,6 @@ function main() {
   console.log("Category counts:", counts);
   console.log("Category basis:", basisCounts);
   console.log(`Official government links: ${withGovLink}/${list.length} (rest use IATA Travel Centre).`);
-  if (!snapshot) {
-    console.log("No upstream snapshot present — built from the curated layer only.");
-    console.log("Run `node scripts/fetch-upstream.js` first for live data.");
-  }
   if (changes.length) {
     console.log(`\nRecorded ${changes.length} change(s) to data/changelog.json:`);
     changes.slice(0, 20).forEach((ch) => {
@@ -287,26 +244,6 @@ function main() {
     });
   }
 
-  /* ---------- divergence report (maintenance signal) ---------- */
-  if (snapshot) {
-    const diverged = list.filter(
-      (c) =>
-        c.basis === "override" &&
-        c.upstreamStatus &&
-        UPSTREAM_TO_TIER[c.upstreamStatus] !== c.baseline
-    );
-    if (diverged.length) {
-      console.log(`\n${diverged.length} country/countries intentionally overridden away from upstream:`);
-      diverged.forEach((c) =>
-        console.log(`  ${c.name}: upstream ${c.upstreamStatus} -> ${c.baseline}`)
-      );
-    }
-    const missing = list.filter((c) => !c.upstreamStatus);
-    if (missing.length) {
-      console.log(`\n${missing.length} country/countries not found upstream (using curated tier):`);
-      console.log("  " + missing.map((c) => c.name).join(", "));
-    }
-  }
 }
 
 main();

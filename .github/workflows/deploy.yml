@@ -1,8 +1,12 @@
 name: Deploy to GitHub Pages
 
+# Runs on a push to any branch, but only publishes the repository's default
+# branch. Naming a branch in the trigger is what silently broke this before:
+# it pointed at `main`, which this repository does not have, so the site was
+# never deployed. Resolving the default branch at run time keeps working if
+# the branch is later renamed.
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,12 +20,22 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # Guard the published data the same way a local build would, so a bad
+      # edit to the curated files cannot reach the live site.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate dataset
+        run: node scripts/validate-data.js
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

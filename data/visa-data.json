@@ -1,13 +1,7 @@
 {
-  "generated": "2026-09-06",
-  "lastVerified": null,
+  "generated": "2026-09-11",
   "passport": "Indonesia",
   "homeIso2": "ID",
-  "source": {
-    "name": "Curated dataset",
-    "url": null,
-    "revision": null
-  },
   "fallbackSource": {
     "name": "IATA Travel Centre",
     "url": "https://www.iatatravelcentre.com/"
@@ -74,17 +68,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa, extensive documentation.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -93,17 +83,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Seasonal (Apr-Oct) unilateral waiver since 2024.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Albania e-Visa",
         "url": "https://e-visa.al/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -133,17 +119,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Algeria Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.dz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -152,17 +134,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No own border control; entered via a Schengen (France/Spain) visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -171,17 +149,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free 30 days per trip, max 90 days per calendar year.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Angola Migration and Foreigners Service",
         "url": "https://www.smevisa.gov.ao/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -190,17 +164,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Bilateral exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -209,17 +179,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Standard tourist visa via embassy/consulate.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Direccion Nacional de Migraciones",
         "url": "https://www.migraciones.gov.ar/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -228,17 +194,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "Unilateral exemption since 2013; VOA also available as an alternative.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Armenia e-Visa (MFA)",
         "url": "https://evisa.mfa.am/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -247,17 +209,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 90,
-      "stayText": "",
       "note": "Subclass 600 online application, biometrics, financial proof, 10-29 day processing. Digitally issued (Australia has no visa sticker/stamp), but it is a full visa application, not a simplified e-visa.",
       "overrideReason": "Australia's Visitor visa (subclass 600) is lodged online but requires full financial evidence, and is adjudicated over weeks.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Department of Home Affairs",
         "url": "https://immi.homeaffairs.gov.au/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "AU": {
           "status": "visa_free",
@@ -272,17 +230,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen short-stay visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Austrian Federal Ministry for European and International Affairs",
         "url": "https://www.bmeia.gv.at/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -297,17 +251,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASAN e-visa online, about 3 business days processing.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Azerbaijan ASAN Visa",
         "url": "https://evisa.gov.az/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -316,17 +266,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "eVisa required, online application.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bahamas Department of Immigration",
         "url": "https://www.immigration.gov.bs/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -335,17 +281,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 14,
-      "stayText": "",
       "note": "eVisa / visa on arrival, simple online process.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bahrain e-Visa",
         "url": "https://www.evisa.gov.bh/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -354,17 +296,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bangladesh Visa Portal",
         "url": "https://www.visa.gov.bd/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -373,17 +311,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Barbados Immigration Department",
         "url": "https://www.gov.bb/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -392,17 +326,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Bilateral visa-free agreement reached July 2026.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Belarus Ministry of Foreign Affairs",
         "url": "https://mfa.gov.by/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -411,17 +341,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Belgian Immigration Office",
         "url": "https://dofi.ibz.be/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -436,17 +362,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Belize Immigration Department",
         "url": "https://www.immigration.gov.bz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -455,17 +377,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa online system.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Benin e-Visa",
         "url": "https://evisa.bj/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -474,17 +392,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Must be arranged through a licensed tour agency plus a Sustainable Development Fee.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bhutan Department of Immigration",
         "url": "https://www.immi.gov.bt/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -493,17 +407,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bolivia Ministry of Foreign Affairs",
         "url": "https://cancilleria.gob.bo/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -512,17 +422,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bosnia and Herzegovina Ministry of Foreign Affairs",
         "url": "http://www.mvp.gov.ba/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -547,17 +453,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Botswana Immigration",
         "url": "https://www.gov.bw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -566,17 +468,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "New reciprocal exemption effective 3 July 2025.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Brazil Ministry of Foreign Affairs",
         "url": "https://www.gov.br/mre/pt-br"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -585,17 +483,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 14,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Brunei Immigration Department",
         "url": "http://www.immigration.gov.bn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -604,17 +498,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Own national visa required (not yet full Schengen for land borders).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bulgarian Ministry of Foreign Affairs",
         "url": "https://www.mfa.bg/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -629,17 +519,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa system.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Burkina Faso Ministry of Foreign Affairs",
         "url": "https://www.diplomatie.gov.bf/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -648,17 +534,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Burundi Ministry of Foreign Affairs",
         "url": "https://mae.gov.bi/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -667,17 +549,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required since 2025 (visa-on-arrival program discontinued).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cabo Verde EASE Portal",
         "url": "https://www.ease.gov.cv/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -686,17 +564,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cambodia e-Visa (MFA)",
         "url": "https://www.evisa.gov.kh/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -705,17 +579,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cameroon e-Visa",
         "url": "https://evisacam.cm/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -724,17 +594,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "Visitor visa (TRV) required by default; eTA only qualifies if a Canadian TRV was held in the past 10 years or a valid US visa is held (rule effective 26 May 2026).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Immigration, Refugees and Citizenship Canada",
         "url": "https://www.canada.ca/en/services/immigration-citizenship.html"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "eta",
@@ -749,17 +615,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -768,17 +630,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa system.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Chad Ministry of Foreign Affairs",
         "url": "https://www.diplomatie.gouv.td/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -787,17 +645,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Servicio Nacional de Migraciones",
         "url": "https://serviciomigraciones.cl/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -806,17 +660,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Standard tourist (L) visa via embassy/visa center; 240-hour transit visa-free and Hainan 30-day group-tour rule are carve-outs.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "China Visa Application Service Centre",
         "url": "https://www.visaforchina.cn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -825,17 +675,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Colombia Ministry of Foreign Affairs",
         "url": "https://www.cancilleria.gov.co/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -850,17 +696,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 45,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Comoros Ministry of Foreign Affairs",
         "url": "https://www.diplomatie.km/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -869,17 +711,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Standard tourist visa/entry card required; waived for holders of a valid US, Canada, UK, Australia or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Costa Rica Directorate of Migration",
         "url": "https://www.migracion.go.cr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -904,17 +742,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Croatian Ministry of Foreign and European Affairs",
         "url": "https://mvep.gov.hr/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -929,17 +763,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Tourist-card / e-visa style authorization.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cuba Ministry of Foreign Affairs",
         "url": "https://www.minrex.gob.cu/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -948,17 +778,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Own national visa (pro-visa scheme waived for holders of a valid Schengen/UK/US visa).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cyprus Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.cy/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -973,17 +799,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Czech Ministry of Foreign Affairs",
         "url": "https://www.mzv.cz/jnp/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -998,17 +820,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "DR Congo Directorate General of Migration",
         "url": "https://evisa.gouv.cd/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1017,17 +835,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "New to Denmark (SIRI)",
         "url": "https://www.nyidanmark.dk/en-GB"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1042,17 +856,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 31,
-      "stayText": "",
       "note": "Visa on arrival / e-visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Djibouti e-Visa",
         "url": "https://www.evisa.gouv.dj/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1061,17 +871,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 21,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1080,17 +886,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required; waived for holders of a valid US, UK, Schengen or Irish visa or residence card.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Dominican Republic Directorate of Migration",
         "url": "https://www.migracion.gob.do/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1120,17 +922,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ecuador Ministry of Foreign Affairs",
         "url": "https://www.cancilleria.gob.ec/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1139,17 +937,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required by default; visa on arrival / e-visa available only for holders of a valid, previously-used US, UK or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Egypt e-Visa",
         "url": "https://visa2egypt.gov.eg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "voa_or_easy_evisa",
@@ -1189,17 +983,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "Online e-visa (CA-4 single-visa zone with Honduras, Guatemala, Nicaragua); waived for holders of a valid US or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "El Salvador Directorate of Migration",
         "url": "https://www.migracion.gob.sv/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1219,17 +1009,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Equatorial Guinea Ministry of Foreign Affairs",
         "url": "https://guineaecuatorialpress.com/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1238,17 +1024,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Eritrea Ministry of Information",
         "url": "https://shabait.com/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1257,17 +1039,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Estonian Ministry of Foreign Affairs",
         "url": "https://vm.ee/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1282,17 +1060,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Eswatini Ministry of Home Affairs",
         "url": "https://www.gov.sz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1301,17 +1075,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa / visa on arrival, online.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ethiopia e-Visa",
         "url": "https://www.evisa.gov.et/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1320,17 +1090,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 120,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Fiji Immigration Department",
         "url": "https://www.immigration.gov.fj/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1339,17 +1105,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Finnish Immigration Service (Migri)",
         "url": "https://migri.fi/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1364,17 +1126,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "France-Visas (official portal)",
         "url": "https://france-visas.gouv.fr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1389,17 +1147,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa online.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Gabon e-Visa",
         "url": "https://evisa.dgdi.ga/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1408,17 +1162,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Gambia Immigration Department",
         "url": "https://www.gid.gov.gm/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1427,17 +1177,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa online (120-day validity), no embassy visit needed; also visa-free for holders of a valid US/UK/Schengen/Japan visa or residence permit.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Georgia e-Visa Portal",
         "url": "https://www.geoconsul.gov.ge/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1482,17 +1228,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "German Federal Foreign Office — Visa",
         "url": "https://www.auswaertiges-amt.de/en/visa-service"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1507,17 +1249,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "e-Visa online; express processing (~3 business days) available for a higher fee.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ghana Immigration Service",
         "url": "https://www.gis.gov.gh/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1526,17 +1264,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Hellenic Ministry of Foreign Affairs",
         "url": "https://www.mfa.gr/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1551,17 +1285,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1570,17 +1300,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa (via CA-4 with El Salvador/Honduras).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Guatemala Institute of Migration",
         "url": "https://igm.gob.gt/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1600,17 +1326,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Guinea e-Visa",
         "url": "https://visa-guinee.gov.gn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1619,17 +1341,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Guinea-Bissau Ministry of Foreign Affairs",
         "url": "https://www.gov.gw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1638,17 +1356,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Guyana Ministry of Home Affairs",
         "url": "https://moha.gov.gy/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1657,17 +1371,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Haiti Ministry of Foreign Affairs",
         "url": "https://www.mae.gouv.ht/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1676,17 +1386,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Honduras National Migration Institute",
         "url": "https://inm.gob.hn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -1706,17 +1412,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Hong Kong Immigration Department",
         "url": "https://www.immd.gov.hk/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1725,17 +1427,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Hungarian Consular Service",
         "url": "https://konzuliszolgalat.kormany.hu/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1750,17 +1448,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Directorate of Immigration (Utlendingastofnun)",
         "url": "https://utl.is/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1775,17 +1469,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa online, roughly 2-5 business day processing.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Indian Visa Online (Bureau of Immigration)",
         "url": "https://indianvisaonline.gov.in/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1794,17 +1484,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 15,
-      "stayText": "",
       "note": "Visa-free entry up to twice per year (once per 6 months), 15 days per visit, non-extendable.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Iran e-Visa (MFA)",
         "url": "https://evisatraveller.mfa.ir/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1813,17 +1499,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 60,
-      "stayText": "",
       "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, not a simplified/fast approval) rather than a quick e-visa.",
       "overrideReason": "Iraq's federal visa requires sponsorship and security clearance. On-arrival entry is limited to the Kurdistan Region and specific nationalities.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Iraq Ministry of Foreign Affairs",
         "url": "https://www.mofa.gov.iq/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1832,17 +1514,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Own national short-stay visa (non-Schengen).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Irish Immigration Service",
         "url": "https://www.irishimmigration.ie/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "IE": {
           "status": "visa_free",
@@ -1862,17 +1540,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Israel Population and Immigration Authority",
         "url": "https://www.gov.il/en/departments/population_and_immigration_authority"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1881,17 +1555,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Visa for Italy (MAECI)",
         "url": "https://vistoperitalia.esteri.it/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -1906,17 +1576,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Cote d'Ivoire e-Visa",
         "url": "https://snedai.com/e-visa/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1925,17 +1591,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Jamaica Passport, Immigration and Citizenship Agency",
         "url": "https://www.pica.gov.jm/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1944,17 +1606,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": null,
-      "stayText": "",
       "note": "Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver — 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ministry of Foreign Affairs of Japan",
         "url": "https://www.mofa.go.jp/j_info/visit/visa/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "JP": {
           "status": "visa_free",
@@ -1969,17 +1627,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Jordan Ministry of Interior",
         "url": "https://www.moi.gov.jo/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -1988,17 +1642,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Government of Kazakhstan",
         "url": "https://www.gov.kz/memleket/entities/mfa"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2007,17 +1657,13 @@
       "baseline": "eta",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Mandatory eTA since January 2024, about 3-day processing, paid.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Kenya Electronic Travel Authorisation",
         "url": "https://www.etakenya.go.ke/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2026,17 +1672,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2045,17 +1687,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy visa required by default; waived for holders of a valid, multiple-entry Schengen visa or biometric Schengen residence permit (15 days).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Republic of Kosovo Ministry of Foreign Affairs",
         "url": "https://mfa-ks.net/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2070,17 +1708,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Indonesian nationals are outside the eVisa eligibility list; apply through the embassy.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Kuwait e-Visa (Ministry of Interior)",
         "url": "https://evisa.moi.gov.kw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2089,17 +1723,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "Visa on arrival / e-visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Kyrgyz Republic e-Visa",
         "url": "https://www.evisa.e-gov.kg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2108,17 +1738,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Lao PDR e-Visa",
         "url": "https://laoevisa.gov.la/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2127,17 +1753,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Latvian Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.lv/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2152,17 +1774,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required. On-arrival entry is limited to specific nationalities that do not include Indonesia.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Lebanon General Security",
         "url": "https://www.general-security.gov.lb/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2171,17 +1789,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Lesotho e-Visa",
         "url": "https://www.evisalesotho.com/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2190,17 +1804,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Liberia Immigration Service",
         "url": "https://lis.gov.lr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2209,17 +1819,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa, very restrictive given ongoing instability.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Libya Ministry of Foreign Affairs",
         "url": "https://foreign.gov.ly/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2228,17 +1834,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Liechtenstein National Administration",
         "url": "https://www.llv.li/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2253,17 +1855,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Lithuanian Migration Department",
         "url": "https://www.migracija.lt/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2278,17 +1876,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Luxembourg Guichet.lu",
         "url": "https://guichet.public.lu/en.html"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2303,17 +1897,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Macao SAR Government Portal",
         "url": "https://www.gov.mo/en/services/ps-1493/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2322,17 +1912,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Madagascar e-Visa",
         "url": "https://www.evisamada.gov.mg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2341,17 +1927,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Malawi e-Visa",
         "url": "https://www.evisa.gov.mw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2360,17 +1942,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Jabatan Imigresen Malaysia",
         "url": "https://www.imi.gov.my/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2379,17 +1957,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Free visa on arrival for essentially all nationalities.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Maldives Immigration",
         "url": "https://www.immigration.gov.mv/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2398,17 +1972,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required. Check current security advisories before travelling.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Mali Ministry of Foreign Affairs",
         "url": "https://diplomatie.ml/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2417,17 +1987,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Identita Malta",
         "url": "https://identita.gov.mt/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2442,17 +2008,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2461,17 +2023,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Mauritania Ministry of Foreign Affairs",
         "url": "https://diplomatie.gov.mr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2480,17 +2038,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "Visa on arrival, valid up to about 2 months.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Mauritius Passport and Immigration Office",
         "url": "https://passport.govmu.org/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2499,17 +2053,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "Not eligible for Mexico's Electronic Authorization (SAE) directly — that program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan (see below).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Instituto Nacional de Migracion",
         "url": "https://www.inm.gob.mx/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -2539,17 +2089,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2558,17 +2104,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy visa required; waived for holders of a valid US/UK/Schengen C- or D-type visa or residence permit.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Moldova e-Visa",
         "url": "https://evisa.gov.md/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -2598,17 +2140,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No own border control; entered via a Schengen (France) visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2617,17 +2155,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa required; an e-visa option exists but is a full digital embassy visa (documentation, processing time) rather than a simplified/fast approval.",
       "overrideReason": "Mongolia's eVisa requires invitation and supporting documents with consular-level assessment.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Mongolia Immigration Agency",
         "url": "https://immigration.gov.mn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2636,17 +2170,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Government of Montenegro",
         "url": "https://www.gov.me/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -2691,17 +2221,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Kingdom of Morocco Consular Services",
         "url": "https://www.consulat.ma/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2710,17 +2236,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival, available to most nationalities.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Mozambique e-Visa",
         "url": "https://evisa.gov.mz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2729,17 +2251,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption, confirmed active in 2026.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Myanmar e-Visa (Ministry of Immigration)",
         "url": "https://evisa.moip.gov.mm/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2748,17 +2266,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Namibia Ministry of Home Affairs",
         "url": "https://mhaiss.gov.na/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2767,17 +2281,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Advance visa application required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2786,17 +2296,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival, inexpensive and simple.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Nepal Department of Immigration",
         "url": "https://www.immigration.gov.np/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2805,17 +2311,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Immigration and Naturalisation Service (IND)",
         "url": "https://ind.nl/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -2830,17 +2332,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 180,
-      "stayText": "",
       "note": "Visitor visa via INZ's online portal, digitally issued (no physical sticker), but a full visa application with supporting documents — not a simplified e-visa.",
       "overrideReason": "NZ Visitor Visa requires funds evidence, sponsorship or itinerary documentation, and embassy-grade assessment. NZeTA covers visa-waiver nationals only, which does not include Indonesia.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Immigration New Zealand",
         "url": "https://www.immigration.govt.nz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "NZ": {
           "status": "visa_free",
@@ -2855,17 +2353,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "CA-4 single-visa zone; waived for holders of a valid US or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Nicaragua Directorate of Migration",
         "url": "https://www.migob.gob.ni/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -2885,17 +2379,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Niger Ministry of Foreign Affairs",
         "url": "https://diplomatie.gouv.ne/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2904,17 +2394,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa exists but requires extensive documentation.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Nigeria Immigration Service",
         "url": "https://immigration.gov.ng/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2923,17 +2409,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Guided tours/agency arrangement only; intermittent closures to foreign tourists.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -2942,17 +2424,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy visa required by default; waived (15-day e-visa, through 2026) for holders of a valid US/UK/Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "North Macedonia Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.mk/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "voa_or_easy_evisa",
@@ -2982,17 +2460,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Norwegian Directorate of Immigration (UDI)",
         "url": "https://www.udi.no/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3007,17 +2481,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival / e-visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Oman e-Visa (Royal Oman Police)",
         "url": "https://evisa.rop.gov.om/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3026,17 +2496,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 30,
-      "stayText": "",
       "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, invitation/sponsorship requirements) rather than a quick e-visa.",
       "overrideReason": "Pakistan's online visa requires sponsorship or hotel confirmation plus documentary review, not instant approval.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Pakistan Online Visa System (NADRA)",
         "url": "https://visa.nadra.gov.pk/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3045,17 +2511,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3064,17 +2526,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No visa required; practical entry access is constrained by Israeli border control.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3083,17 +2541,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Tourist visa/sticker required; waived for holders of a 1-year, multiple-entry US, UK, Australia, Canada or Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Panama National Migration Service",
         "url": "https://www.migracion.gob.pa/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -3133,17 +2587,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "PNG Immigration & Citizenship Authority",
         "url": "https://ica.gov.pg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3152,17 +2602,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Paraguay e-Visa",
         "url": "https://www.mre.gov.py/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3171,17 +2617,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Superintendencia Nacional de Migraciones",
         "url": "https://www.gob.pe/migraciones"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3190,17 +2632,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bureau of Immigration",
         "url": "https://immigration.gov.ph/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3209,17 +2647,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Polish Ministry of Foreign Affairs",
         "url": "https://www.gov.pl/web/diplomacy"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3234,17 +2668,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Portugal Visa Portal (MNE)",
         "url": "https://vistos.mne.gov.pt/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3259,17 +2689,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Unilateral visa waiver for nearly all nationalities since 2017.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Qatar Ministry of Interior Portal",
         "url": "https://portal.moi.gov.qa/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3278,17 +2704,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3297,17 +2719,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Own/Schengen-aligned visa required (joined air/sea Schengen March 2024).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Romania e-Visa (MAE)",
         "url": "https://evisa.mae.ro/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3322,17 +2740,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 16,
-      "stayText": "",
       "note": "Unified e-visa, about 4-day processing.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Russia Unified e-Visa (MFA)",
         "url": "https://evisa.kdmid.ru/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3341,17 +2755,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival for all nationalities.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Rwanda Irembo Services",
         "url": "https://irembo.gov.rw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3360,17 +2770,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3379,17 +2785,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3398,17 +2800,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3417,17 +2815,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Samoa Immigration",
         "url": "https://www.samoaimmigration.gov.ws/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3436,17 +2830,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No own border control; entered via an Italy Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3455,17 +2845,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival for all nationalities.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Sao Tome and Principe e-Visa",
         "url": "https://www.smf.st/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3474,17 +2860,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy/visa-center application only; visit-visa suspension for some categories lifted 30 June 2025.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Saudi Arabia Visa (Visit Saudi)",
         "url": "https://visa.visitsaudi.com/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "voa_or_easy_evisa",
@@ -3509,17 +2891,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Senegal Ministry of Foreign Affairs",
         "url": "https://www.diplomatie.gouv.sn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3528,17 +2906,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Serbian Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.rs/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -3568,17 +2942,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Free visitor's permit for all nationalities; no visa concept.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Seychelles Travel Authorisation",
         "url": "https://seychelles.govtas.com/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3587,17 +2957,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Sierra Leone Immigration",
         "url": "https://www.immigration.gov.sl/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3606,17 +2972,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Immigration & Checkpoints Authority",
         "url": "https://www.ica.gov.sg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3625,17 +2987,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Slovak Ministry of Foreign Affairs",
         "url": "https://www.mzv.sk/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3650,17 +3008,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Government of Slovenia",
         "url": "https://www.gov.si/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3675,17 +3029,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Solomon Islands Immigration",
         "url": "https://www.immigration.gov.sb/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3694,17 +3044,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival at Mogadishu airport; severe security travel-advisory country.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Somalia Immigration and Naturalization",
         "url": "https://immigration.gov.so/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3713,17 +3059,13 @@
       "baseline": "eta",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "ETA / e-visa online since 12 February 2026.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "South Africa Department of Home Affairs",
         "url": "https://www.dha.gov.za/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3732,17 +3074,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 90,
-      "stayText": "",
       "note": "Individual tourist (C-3) visa required, submitted via an online e-application but still a full embassy visa with documentation review — not a simplified e-visa; temporary visa-free entry only for registered group tours.",
       "overrideReason": "Indonesian nationals need a consular visa; K-ETA applies only to visa-waiver nationals.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "K-ETA (Korea Immigration Service)",
         "url": "https://www.k-eta.go.kr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3751,17 +3089,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required. Active conflict zone — check current security advisories.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "South Sudan Directorate of Nationality",
         "url": "https://www.moi.gov.ss/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3770,17 +3104,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ministry of Foreign Affairs of Spain",
         "url": "https://www.exteriores.gob.es/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3795,17 +3125,13 @@
       "baseline": "eta",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Free ETA for Indonesian citizens since 25 May 2026 (previously paid).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Sri Lanka ETA",
         "url": "https://www.eta.gov.lk/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3814,17 +3140,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required. Active conflict zone — check current security advisories.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Sudan Ministry of Foreign Affairs",
         "url": "https://www.mofa.gov.sd/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3833,17 +3155,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "e-Tourist card / e-visa system.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Suriname e-Visa",
         "url": "https://evisa.sr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3852,17 +3170,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Swedish Migration Agency",
         "url": "https://www.migrationsverket.se/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3877,17 +3191,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Schengen visa required.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "State Secretariat for Migration (SEM)",
         "url": "https://www.sem.admin.ch/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
@@ -3902,17 +3212,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa, extremely difficult amid ongoing transition.",
       "overrideReason": "Syrian entry authorisation requires prior security clearance and is not granted on routine tourist documents.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3921,17 +3227,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid — or expired within the last 10 years — visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead (see below).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Bureau of Consular Affairs (MOFA)",
         "url": "https://www.boca.gov.tw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "voa_or_easy_evisa",
@@ -3971,17 +3273,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 45,
-      "stayText": "",
       "note": "e-Visa online, simple process.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Tajikistan e-Visa",
         "url": "https://www.evisa.tj/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -3990,17 +3288,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Tanzania Immigration Services",
         "url": "https://visa.immigration.go.tz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4009,17 +3303,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "ASEAN exemption, confirmed 60-day stay as of 2026.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Thailand e-Visa (MFA)",
         "url": "https://www.thaievisa.go.th/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4028,17 +3318,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival, about US$30.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Timor-Leste Migration Service",
         "url": "https://migracao.gov.tl/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4047,17 +3333,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 15,
-      "stayText": "",
       "note": "Visa on arrival for all nationalities.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Togo e-Visa",
         "url": "https://voyage.gouv.tg/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4066,17 +3348,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 31,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Tonga Immigration Division",
         "url": "https://www.immigration.gov.to/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4085,17 +3363,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Trinidad and Tobago Immigration Division",
         "url": "https://www.nationalsecurity.gov.tt/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4104,17 +3378,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Tunisia Ministry of Foreign Affairs",
         "url": "https://www.diplomatie.gov.tn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4123,17 +3393,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free since 24 December 2021.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Republic of Turkiye Electronic Visa",
         "url": "https://www.evisa.gov.tr/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4142,17 +3408,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Letter of invitation required, very restrictive process.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Turkmenistan Ministry of Foreign Affairs",
         "url": "https://www.mfa.gov.tm/en"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4161,17 +3423,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4180,17 +3438,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "e-Visa online, simple process.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Uganda Immigration e-Visa",
         "url": "https://visas.immigration.go.ug/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4199,17 +3453,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 14,
-      "stayText": "",
       "note": "Bilateral exemption since 2018.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Ukraine e-Visa (MFA)",
         "url": "https://evisa.mfa.gov.ua/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4218,17 +3468,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "stayText": "",
       "note": "Airline/hotel-sponsored e-visa, or conditional visa-on-arrival with qualifying third-country residency since 25 July 2026.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Federal Authority for Identity and Citizenship",
         "url": "https://icp.gov.ae/en/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "voa_or_easy_evisa",
@@ -4268,17 +3514,13 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 180,
-      "stayText": "",
       "note": "Standard UK visit visa; now issued as a digital eVisa (UK has phased out physical vignette stickers) but still a full embassy visa application, not a simplified e-visa. Not eligible for the UK's ETA scheme.",
       "overrideReason": "The UK Standard Visitor visa is applied for online but requires biometrics at a visa centre and full supporting documents. UK ETA covers visa-waiver nationals only.",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "UK Visas and Immigration",
         "url": "https://www.gov.uk/browse/visas-immigration"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "UK": {
           "status": "visa_free",
@@ -4293,17 +3535,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "stayText": "",
       "note": "Full embassy B1/B2 visa with interview; Indonesia is not in the US Visa Waiver Program.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "U.S. Department of State — Travel",
         "url": "https://travel.state.gov/content/travel/en/us-visas.html"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -4318,17 +3556,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Embassy visa required — apply in advance.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Government of Uruguay",
         "url": "https://www.gub.uy/tramites/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4337,17 +3571,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Uzbekistan e-Visa",
         "url": "https://e-visa.gov.uz/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {
         "US": {
           "status": "visa_free",
@@ -4392,17 +3622,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Vanuatu Department of Immigration",
         "url": "https://immigration.gov.vu/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4411,17 +3637,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "No independent border control; entered via an Italy Schengen visa.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4430,17 +3652,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa-free.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Venezuela Ministry of Foreign Affairs",
         "url": "https://mppre.gob.ve/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4449,17 +3667,13 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "ASEAN exemption.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Vietnam National e-Visa Portal",
         "url": "https://evisa.gov.vn/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4468,17 +3682,13 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "stayText": "",
       "note": "Embassy visa, extremely difficult amid conflict; near-closed in practice.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "IATA Travel Centre",
         "url": "https://www.iatatravelcentre.com/"
       },
       "isOfficialGov": false,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4487,17 +3697,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival.",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Zambia Immigration e-Services",
         "url": "https://www.zambiaimmigration.gov.zm/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     },
     {
@@ -4506,17 +3712,13 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "stayText": "",
       "note": "Visa on arrival (KAZA UniVisa also available).",
       "overrideReason": "",
-      "upstreamStatus": null,
-      "upstreamNote": "",
       "official": {
         "name": "Zimbabwe e-Visa",
         "url": "https://www.evisa.gov.zw/"
       },
       "isOfficialGov": true,
-      "sourceRefs": [],
       "bonus": {}
     }
   ]
