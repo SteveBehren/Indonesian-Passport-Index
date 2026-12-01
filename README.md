@@ -106,6 +106,9 @@ category distribution, map coverage, well-formed source URLs, and the style guid
 
 ## Deployment
 
+The site is static: Vercel serves the repository root as it is. **Do not add an npm script named `build`.** Vercel runs it automatically and then fails looking for a `public/` folder, which is what stopped every deploy after the redesign. The data build is `npm run build:data` for that reason.
+
+
 `.github/workflows/deploy.yml` publishes the repository's **default branch** to GitHub
 Pages on every push, after the dataset validates. It resolves the default branch at run
 time rather than naming one, pointing it at a hardcoded `main` that did not exist is why
