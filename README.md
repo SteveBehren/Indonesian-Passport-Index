@@ -1,6 +1,6 @@
 # 🇮🇩 Indonesian Passport Index
 
-Where an Indonesian passport can actually take you — a colour-coded world map of visa
+Where an Indonesian passport can actually take you, a colour-coded world map of visa
 requirements, allowed stay, and a direct link to the government authority that decides
 each entry. Plus an **"I also hold a visa from…"** simulator showing how a US, UK,
 Schengen, Irish, Australian, New Zealand, or Japanese visa unlocks further access.
@@ -12,10 +12,10 @@ for the site itself.
 
 | | Tier | Meaning |
 |---|---|---|
-| 🟢 | **Visa-Free** | No advance authorisation needed. |
+| 🟢 | **Visa-free** | No advance authorisation needed. |
 | 🔵 | **VoA / eVisa** | Issued at the border, or online in minutes to a few days, on documents a tourist already carries. |
-| 🟡 | **ETA Required** | A formal Electronic Travel Authorization scheme (ESTA / UK-ETA style). |
-| 🔴 | **Visa Required** | A consular visa — including "eVisas" that are really an embassy visa in digital form (financial disclosure, sponsorship, biometrics, multi-week adjudication). |
+| 🟡 | **ETA required** | A formal Electronic Travel Authorization scheme (ESTA / UK-ETA style). |
+| 🔴 | **Visa required** | A consular visa, including "eVisas" that are really an embassy visa in digital form (financial disclosure, sponsorship, biometrics, multi-week adjudication). |
 
 That last distinction is the one travellers get caught by, so it is maintained
 explicitly in [`scripts/raw/tier-overrides.psv`](scripts/raw/tier-overrides.psv), with a
@@ -42,10 +42,10 @@ appears in the site's **Recent policy changes** section automatically.
 
 ### Sources
 
-- **Official government links** — [`scripts/raw/official-links.psv`](scripts/raw/official-links.psv)
+- **Official government links**, [`scripts/raw/official-links.psv`](scripts/raw/official-links.psv)
   maps 175 of 198 destinations to their immigration department, e-visa portal, or foreign
   ministry. This is the authority, and every country's detail panel links to it.
-- **IATA Travel Centre** — the fallback for the remaining destinations. A wrong "official"
+- **IATA Travel Centre**, the fallback for the remaining destinations. A wrong "official"
   link is worse than an honest fallback, so countries are left out of the link table
   rather than guessed at.
 
@@ -55,23 +55,42 @@ This is a planning tool. Requirements depend on your purpose of travel, passport
 history, and can change without notice. Confirm with the destination's official government
 website or your airline before you travel.
 
+## Design
+
+The interface follows the Stephen Behren brand and web style guide (v1.0): the Appendix A tokens, the Appendix B component snippets, the motion spec, and the voice rules. In short: solid tiles, one blue accent, SF Pro (Inter elsewhere), squircle corners, capsule buttons, one segmented-control design, frosted bar and flyouts only where a layer floats above content, and no glow, gradient controls or toasts.
+
+**The theme follows the system setting, and there is no toggle.** Light and dark are two token sets switched by `prefers-color-scheme`, and the map recolours through the same CSS variables. The only stored preferences are the second visas a visitor selects and the dyslexia-friendly font.
+
+Where the build departs from the guide, and why (the guide asks for departures to be logged):
+
+| Departure | Reason |
+|---|---|
+| One page with anchored sections, not one page per menu item | The map, filter and visa selection must keep their state while a visitor moves between sections |
+| Inline text links are underlined | WCAG 1.4.1: colour alone cannot mark a link. The guide targets AA |
+| Inactive segment text is `#636366`, not `#767680` | `#767680` fails AA on the segment track (3.9 to 1) |
+| Tertiary text is `#6e6e73` | The guide's own proposed fix for its known contrast gap |
+| Reset pill is 12px, not 9.5px | The guide's minimum for words is 11px |
+| Large map fills use the guide's data colours; status text uses its solid result boxes | Category colours cannot be text, so the tier is always written out as well |
+| English only | The guide asks for eight languages. This is an open item, not a decision |
+
+Fonts are served from `fonts/`, never from a third party: Inter (variable, only fetched on devices without SF Pro) and Atkinson Hyperlegible (only fetched when dyslexia-friendly mode is on). See `THIRD_PARTY_NOTICES.md`.
+
+Shareable links: `?country=JP&visa=US,SCHENGEN` opens a destination with the second visas applied. The Copy summary button includes this link.
+
 ## Development
 
 ```bash
 npm install
-npm start          # serve on http://localhost:8765
+npm start               # serve on http://localhost:8765
 
-npm run rebuild    # rebuild data/visa-data.json, then validate it
-npm run test:ui    # Playwright UI regression suite (needs the site served)
+npm run rebuild         # rebuild data/visa-data.json, then validate it
+npm run test:ui         # Playwright regression suite (needs the site served)
+npm run test:a11y       # axe-core audit: WCAG 2.2 AA, light, dark and phone
 ```
 
-`npm run test:ui` expects the site on `http://localhost:8791`; override with
-`TEST_URL=...`. Every check in it corresponds to a bug that actually shipped and was
-confirmed to fail against the code before its fix.
+Both browser tests read `TEST_URL` (default `http://localhost:8791/index.html`), for example `TEST_URL=http://localhost:8765/index.html npm run test:ui`. The site loads D3 and the world topology from jsDelivr, so the machine running them needs internet access. Every race-condition check in the suite corresponds to a bug that actually shipped and was confirmed to fail before its fix.
 
-`data/topo-index.json` (ISO 3166-1 alpha-2 → topojson numeric id, matched against Natural
-Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with
-`npm run build:topo-index` only if the upstream topology's ids change.
+`data/topo-index.json` (ISO 3166-1 alpha-2 to topojson numeric id, matched against Natural Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with `npm run build:topo-index` only if the upstream topology's ids change.
 
 ### Editing the data
 
@@ -83,12 +102,11 @@ Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with
 | `scripts/raw/official-links.psv` | Authoritative government URL per destination |
 
 Run `npm run rebuild` after editing any of them. The validator enforces schema, volume,
-category distribution, map coverage, well-formed source URLs, and the absence of hedging
-language in published prose.
+category distribution, map coverage, well-formed source URLs, and the style guide's copy rules in every displayed sentence: no em or en dashes, no hedging language.
 
 ## Deployment
 
 `.github/workflows/deploy.yml` publishes the repository's **default branch** to GitHub
 Pages on every push, after the dataset validates. It resolves the default branch at run
-time rather than naming one — pointing it at a hardcoded `main` that did not exist is why
+time rather than naming one, pointing it at a hardcoded `main` that did not exist is why
 the site previously never deployed.

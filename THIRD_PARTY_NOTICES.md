@@ -15,3 +15,12 @@ Copyright 2012-2019 Michael Bostock. Same ISC-style license. https://github.com/
 Copyright 2013-2019 Michael Bostock. Same ISC-style license. World topology derived from Natural Earth (public domain). https://github.com/topojson/world-atlas
 
 `data/topo-index.json` in this repo is a small derived build artifact (an ISO 3166-1 alpha-2 → topojson numeric id lookup table), generated locally against the same `world-atlas` package via `scripts/build-topo-index.js`.
+
+## Fonts (`fonts/`)
+
+Both typefaces are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org), obtained through the Fontsource packages and served from this repository, never from a third-party host.
+
+- **Inter** (variable, latin subset), `fonts/inter-latin-wght.woff2`. Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter). Used on devices that do not have SF Pro, so that the type matches Apple's.
+- **Atkinson Hyperlegible** (400 and 700, latin subset), `fonts/atkinson-latin-400.woff2` and `fonts/atkinson-latin-700.woff2`. Copyright 2020 Braille Institute of America, Inc. (https://brailleinstitute.org/freefont). Loaded only when a visitor switches on dyslexia-friendly mode.
+
+SF Pro is never bundled or hosted. Apple devices render it natively through the system font stack.

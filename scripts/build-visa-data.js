@@ -25,11 +25,12 @@ const CHANGELOG_PATH = path.join(DATA_DIR, "changelog.json");
 const VALID_CATS = new Set(["visa_free", "voa_or_easy_evisa", "eta", "visa_required"]);
 const VALID_REF = new Set(["US", "UK", "SCHENGEN", "IE", "AU", "NZ", "JP"]);
 
+// Sentence case, per the style guide. Colours live in css/style.css only.
 const CATEGORY_LABELS = {
-  visa_free: "Visa-Free",
+  visa_free: "Visa-free",
   voa_or_easy_evisa: "VoA / eVisa",
-  eta: "ETA Required",
-  visa_required: "Visa Required",
+  eta: "ETA required",
+  visa_required: "Visa required",
 };
 
 // Airline industry passport & visa database — what check-in desks verify
@@ -197,10 +198,10 @@ function main() {
     homeIso2: "ID",
     fallbackSource: IATA_FALLBACK,
     categories: {
-      visa_free: { label: CATEGORY_LABELS.visa_free, color: "#1fa363" },
-      voa_or_easy_evisa: { label: CATEGORY_LABELS.voa_or_easy_evisa, color: "#2f9be0" },
-      eta: { label: CATEGORY_LABELS.eta, color: "#e0ab13" },
-      visa_required: { label: CATEGORY_LABELS.visa_required, color: "#d94141" },
+      visa_free: { label: CATEGORY_LABELS.visa_free },
+      voa_or_easy_evisa: { label: CATEGORY_LABELS.voa_or_easy_evisa },
+      eta: { label: CATEGORY_LABELS.eta },
+      visa_required: { label: CATEGORY_LABELS.visa_required },
     },
     referenceVisas: [
       { code: "US", label: "United States Visa", flag: "🇺🇸" },

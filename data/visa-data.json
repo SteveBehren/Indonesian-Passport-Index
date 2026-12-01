@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11",
+  "generated": "2026-12-01",
   "passport": "Indonesia",
   "homeIso2": "ID",
   "fallbackSource": {
@@ -8,20 +8,16 @@
   },
   "categories": {
     "visa_free": {
-      "label": "Visa-Free",
-      "color": "#1fa363"
+      "label": "Visa-free"
     },
     "voa_or_easy_evisa": {
-      "label": "VoA / eVisa",
-      "color": "#2f9be0"
+      "label": "VoA / eVisa"
     },
     "eta": {
-      "label": "ETA Required",
-      "color": "#e0ab13"
+      "label": "ETA required"
     },
     "visa_required": {
-      "label": "Visa Required",
-      "color": "#d94141"
+      "label": "Visa required"
     }
   },
   "referenceVisas": [
@@ -119,7 +115,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Algeria Ministry of Foreign Affairs",
@@ -219,7 +215,7 @@
       "bonus": {
         "AU": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to Australia itself.",
+          "conditions": "You already hold this visa. It grants entry to Australia itself.",
           "source": "Tautological"
         }
       }
@@ -240,7 +236,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -351,7 +347,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -362,7 +358,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Belize Immigration Department",
@@ -407,7 +403,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Bolivia Ministry of Foreign Affairs",
@@ -439,11 +435,6 @@
           "status": "visa_free",
           "conditions": "Multiple-entry Schengen visa, an EU-member-state visa, or an EU/Schengen residence permit; up to 90 days within 180, single stay max 30.",
           "source": "BiH visa-policy summaries"
-        },
-        "IE": {
-          "status": "visa_free",
-          "conditions": "BiH's rule covers \"a visa issued by an EU Member State\" — Ireland qualifies by inference.",
-          "source": "BiH visa-policy summaries [inferred via EU membership]"
         }
       }
     },
@@ -508,7 +499,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state (Bulgaria joined fully by land Jan 2025).",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state (Bulgaria joined fully by land Jan 2025).",
           "source": "Tautological"
         }
       }
@@ -579,7 +570,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Cameroon e-Visa",
@@ -615,7 +606,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "IATA Travel Centre",
@@ -752,7 +743,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -809,7 +800,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -820,7 +811,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "DR Congo Directorate General of Migration",
@@ -845,7 +836,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1009,7 +1000,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Equatorial Guinea Ministry of Foreign Affairs",
@@ -1024,7 +1015,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Eritrea Ministry of Information",
@@ -1049,7 +1040,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1115,7 +1106,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1136,7 +1127,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1200,11 +1191,6 @@
           "conditions": "Same as the US entry, via the \"EU member state\" visa/permit clause.",
           "source": "Georgia visa-policy summaries"
         },
-        "IE": {
-          "status": "visa_free",
-          "conditions": "Ireland is an EU member state, covered by Georgia's \"EU member state\" clause (inferred, not separately confirmed).",
-          "source": "Georgia visa-policy summaries [inferred via EU membership]"
-        },
         "AU": {
           "status": "visa_free",
           "conditions": "Explicitly named.",
@@ -1231,14 +1217,14 @@
       "note": "Schengen visa required.",
       "overrideReason": "",
       "official": {
-        "name": "German Federal Foreign Office — Visa",
+        "name": "German Federal Foreign Office",
         "url": "https://www.auswaertiges-amt.de/en/visa-service"
       },
       "isOfficialGov": true,
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1274,7 +1260,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1356,7 +1342,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Guyana Ministry of Home Affairs",
@@ -1437,7 +1423,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1458,7 +1444,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1524,7 +1510,7 @@
       "bonus": {
         "IE": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to Ireland itself.",
+          "conditions": "You already hold this visa. It grants entry to Ireland itself.",
           "source": "Tautological"
         },
         "UK": {
@@ -1565,7 +1551,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1606,7 +1592,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": null,
-      "note": "Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver — 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.",
+      "note": "Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver, 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.",
       "overrideReason": "",
       "official": {
         "name": "Ministry of Foreign Affairs of Japan",
@@ -1616,7 +1602,7 @@
       "bonus": {
         "JP": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to Japan itself.",
+          "conditions": "You already hold this visa. It grants entry to Japan itself.",
           "source": "Tautological"
         }
       }
@@ -1763,7 +1749,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1804,7 +1790,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Liberia Immigration Service",
@@ -1844,7 +1830,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1865,7 +1851,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1886,7 +1872,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -1997,7 +1983,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -2053,7 +2039,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 180,
-      "note": "Not eligible for Mexico's Electronic Authorization (SAE) directly — that program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan (see below).",
+      "note": "Not eligible for Mexico's Electronic Authorization (SAE) directly. That program covers only Brazil, Russia, Turkey and Ukraine. A standard Mexican visa is required by default; waived for holders of a valid visa or residence permit from the US, UK, a Schengen state, or Japan.",
       "overrideReason": "",
       "official": {
         "name": "Instituto Nacional de Migracion",
@@ -2126,11 +2112,6 @@
           "status": "visa_free",
           "conditions": "C- or D-type Schengen visa, or a Schengen residence permit.",
           "source": "Moldova MFA"
-        },
-        "IE": {
-          "status": "visa_free",
-          "conditions": "Same EU-membership inference as Georgia.",
-          "source": "Moldova MFA [inferred via EU membership]"
         }
       }
     },
@@ -2321,7 +2302,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -2332,7 +2313,7 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 180,
-      "note": "Visitor visa via INZ's online portal, digitally issued (no physical sticker), but a full visa application with supporting documents — not a simplified e-visa.",
+      "note": "Visitor visa via INZ's online portal, digitally issued (no physical sticker), but a full visa application with supporting documents, not a simplified e-visa.",
       "overrideReason": "NZ Visitor Visa requires funds evidence, sponsorship or itinerary documentation, and embassy-grade assessment. NZeTA covers visa-waiver nationals only, which does not include Indonesia.",
       "official": {
         "name": "Immigration New Zealand",
@@ -2342,7 +2323,7 @@
       "bonus": {
         "NZ": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to New Zealand itself.",
+          "conditions": "You already hold this visa. It grants entry to New Zealand itself.",
           "source": "Tautological"
         }
       }
@@ -2379,7 +2360,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Niger Ministry of Foreign Affairs",
@@ -2446,11 +2427,6 @@
           "status": "voa_or_easy_evisa",
           "conditions": "Temporary measure (through 2026); underlying rule also covers EU/Schengen residence permits.",
           "source": "North Macedonia visa-policy coverage"
-        },
-        "IE": {
-          "status": "voa_or_easy_evisa",
-          "conditions": "Via the EU/Schengen residence-permit clause (inferred).",
-          "source": "North Macedonia visa-policy coverage [inferred]"
         }
       }
     },
@@ -2470,7 +2446,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -2564,19 +2540,9 @@
           "conditions": "Same multiple-entry / previously-used / 1-year-validity rule, via the \"EU member states\" clause.",
           "source": "Embassy of Panama visa page"
         },
-        "IE": {
-          "status": "visa_free",
-          "conditions": "Same EU-membership inference as Georgia.",
-          "source": "Embassy of Panama visa page [inferred via EU membership]"
-        },
         "AU": {
           "status": "visa_free",
           "conditions": "Explicitly named; multiple-entry, previously used, 1-year validity.",
-          "source": "Embassy of Panama visa page"
-        },
-        "JP": {
-          "status": "visa_free",
-          "conditions": "Explicitly named; multiple-entry, previously used, 1-year validity (unconfirmed for Japan specifically alongside the US/UK/AU/Schengen list — verify).",
           "source": "Embassy of Panama visa page"
         }
       }
@@ -2657,7 +2623,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -2678,7 +2644,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -2704,7 +2670,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "IATA Travel Centre",
@@ -2729,7 +2695,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state (Romania joined fully by land Jan 2025).",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state (Romania joined fully by land Jan 2025).",
           "source": "Tautological"
         }
       }
@@ -2997,7 +2963,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -3018,7 +2984,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -3074,7 +3040,7 @@
       "baseline": "visa_required",
       "basis": "override",
       "maxStay": 90,
-      "note": "Individual tourist (C-3) visa required, submitted via an online e-application but still a full embassy visa with documentation review — not a simplified e-visa; temporary visa-free entry only for registered group tours.",
+      "note": "Individual tourist (C-3) visa required, submitted via an online e-application but still a full embassy visa with documentation review, not a simplified e-visa; temporary visa-free entry only for registered group tours.",
       "overrideReason": "Indonesian nationals need a consular visa; K-ETA applies only to visa-waiver nationals.",
       "official": {
         "name": "K-ETA (Korea Immigration Service)",
@@ -3089,7 +3055,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Active conflict zone — check current security advisories.",
+      "note": "Embassy visa required. Active conflict zone. Check current security advisories.",
       "overrideReason": "",
       "official": {
         "name": "South Sudan Directorate of Nationality",
@@ -3114,7 +3080,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -3140,7 +3106,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Active conflict zone — check current security advisories.",
+      "note": "Embassy visa required. Active conflict zone. Check current security advisories.",
       "overrideReason": "",
       "official": {
         "name": "Sudan Ministry of Foreign Affairs",
@@ -3180,7 +3146,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -3201,7 +3167,7 @@
       "bonus": {
         "SCHENGEN": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to every Schengen area member state.",
+          "conditions": "You already hold this visa. It grants entry to every Schengen area member state.",
           "source": "Tautological"
         }
       }
@@ -3227,7 +3193,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid — or expired within the last 10 years — visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead (see below).",
+      "note": "No individual visa-free track for Indonesia by default; group-tour e-visa via a licensed agency is one option. Separately, holders of a valid (or expired within the last 10 years) visa or residence permit from the US, UK, a Schengen state, Japan, Australia or New Zealand can apply online for a fast Travel Authorization Certificate (TAC) instead.",
       "overrideReason": "",
       "official": {
         "name": "Bureau of Consular Affairs (MOFA)",
@@ -3238,32 +3204,32 @@
         "US": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years US visa, previously used to enter the US (e-visas/ESTA do not qualify); fast online Travel Authorization Certificate (TAC), 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         },
         "UK": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years UK visa, previously used to enter the UK; TAC online, 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         },
         "SCHENGEN": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years Schengen visa, previously used to enter the Schengen area; TAC online, 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         },
         "JP": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years Japanese visa, previously used to enter Japan; TAC online, 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         },
         "AU": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years Australian visa, previously used to enter Australia; TAC online, 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         },
         "NZ": {
           "status": "voa_or_easy_evisa",
           "conditions": "Valid or expired-within-10-years New Zealand visa, previously used to enter New Zealand; TAC online, 30 days/visit, 90-day multi-entry validity.",
-          "source": "ROC (Taiwan) Ministry of Foreign Affairs — TAC eligibility"
+          "source": "ROC (Taiwan) Ministry of Foreign Affairs, TAC eligibility"
         }
       }
     },
@@ -3363,7 +3329,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Trinidad and Tobago Immigration Division",
@@ -3524,7 +3490,7 @@
       "bonus": {
         "UK": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to the United Kingdom itself.",
+          "conditions": "You already hold this visa. It grants entry to the United Kingdom itself.",
           "source": "Tautological"
         }
       }
@@ -3538,14 +3504,14 @@
       "note": "Full embassy B1/B2 visa with interview; Indonesia is not in the US Visa Waiver Program.",
       "overrideReason": "",
       "official": {
-        "name": "U.S. Department of State — Travel",
+        "name": "U.S. Department of State",
         "url": "https://travel.state.gov/content/travel/en/us-visas.html"
       },
       "isOfficialGov": true,
       "bonus": {
         "US": {
           "status": "visa_free",
-          "conditions": "You already hold this visa — it grants entry to the United States itself.",
+          "conditions": "You already hold this visa. It grants entry to the United States itself.",
           "source": "Tautological"
         }
       }
@@ -3556,7 +3522,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Embassy visa required — apply in advance.",
+      "note": "Embassy visa required. Apply in advance.",
       "overrideReason": "",
       "official": {
         "name": "Government of Uruguay",

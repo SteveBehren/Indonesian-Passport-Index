@@ -2,7 +2,7 @@
 #
 # The upstream feed records only *what kind of authorisation* a country
 # issues (visa-free / VoA / eVisa / ETA / visa required). It does not record
-# how hard that authorisation is to get — and for a traveller that is the
+# how hard that authorisation is to get, and for a traveller that is the
 # distinction that actually matters.
 #
 # This dashboard's blue "VoA / eVisa" tier means an authorisation issued

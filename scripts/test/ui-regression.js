@@ -1,121 +1,235 @@
-// UI regression suite.
+// UI regression suite for the redesigned interface.
 //
-// Each check corresponds to a bug that actually shipped, and each was
-// confirmed to fail against the code before its fix. Timing-sensitive
-// interactions are driven in-page rather than through Playwright's click
-// helpers, whose actionability waits are slow enough to step over the very
-// race windows being tested.
+// Every race-condition check here corresponds to a bug that actually shipped
+// once. Timing-sensitive steps run in the page rather than through Playwright's
+// click helpers, whose actionability waits step over the race windows being tested.
 //
-// Serve the site first, then: node scripts/test/ui-regression.js
-// Override the URL with TEST_URL=... if you serve on another port.
-const { chromium, devices } = require('playwright');
-const URL = process.env.TEST_URL || 'http://localhost:8791/index.html';
+// Serve the site, then: node scripts/test/ui-regression.js
+// Override the address with TEST_URL=... if you serve elsewhere.
+
+const { chromium, devices } = require("playwright");
+const URL = process.env.TEST_URL || "http://localhost:8791/index.html";
+
 let pass = 0, fail = 0;
-const ok = (label, cond, extra = '') => {
+const ok = (label, cond, extra = "") => {
   if (cond) { pass++; console.log(`  PASS  ${label}`); }
   else { fail++; console.log(`  FAIL  ${label} ${extra}`); }
 };
+const wait = (page, ms) => page.waitForTimeout(ms);
+
+async function open(browser, opts, errs) {
+  const page = await browser.newPage(opts);
+  page.on("pageerror", (e) => errs.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+  await page.goto(URL, { waitUntil: "load" });
+  await wait(page, 1300);
+  return page;
+}
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-
-  /* ---- 1. sheet teardown race (mobile) ---- */
-  console.log('\n[1] sheet close->reopen race');
-  let page = await browser.newPage({ ...devices['iPhone 14 Pro'] });
+  const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
   const errs = [];
-  page.on('pageerror', e => errs.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await page.goto(URL, { waitUntil: 'load' });
-  await page.waitForTimeout(1300);
 
-  await page.click('.cl-item');                 // open
-  await page.waitForTimeout(500);
-  ok('sheet open has as-sheet', await page.evaluate(() =>
-    document.getElementById('countryDetail').classList.contains('as-sheet')));
+  /* ---------------- theme ---------------- */
+  console.log("\n[1] theme follows the system, no toggle");
+  for (const scheme of ["light", "dark"]) {
+    const p = await open(browser, { viewport: { width: 1280, height: 800 }, colorScheme: scheme }, errs);
+    const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    ok(`${scheme}: page background`, bg === (scheme === "dark" ? "rgb(0, 0, 0)" : "rgb(255, 255, 255)"), bg);
+    ok(`${scheme}: no theme toggle in the page`, (await p.locator("#themeToggle, [aria-label*='theme' i], [aria-label*='dark mode' i]").count()) === 0);
+    await p.close();
+  }
+  {
+    const p = await open(browser, { viewport: { width: 1280, height: 800 }, colorScheme: "light" }, errs);
+    await p.emulateMedia({ colorScheme: "dark" });
+    await wait(p, 300);
+    const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    ok("switches live when the system theme changes", bg === "rgb(0, 0, 0)", bg);
+    ok("map recolours with the theme (CSS only)", await p.evaluate(() => getComputedStyle(document.querySelector("#worldMap path.c-free")).fill !== "") );
+    await p.close();
+  }
 
-  // Driven in-page: Playwright's actionability waits are slow enough to miss
-  // the 420ms teardown window entirely, which is what we need to land inside.
-  await page.evaluate(async () => {
-    document.getElementById('detailClose').click();      // close
-    await new Promise(r => setTimeout(r, 60));           // deep inside teardown
-    document.querySelectorAll('.cl-item')[2].click();    // reopen
+  /* ---------------- desktop flows ---------------- */
+  console.log("\n[2] desktop: data, filter, chips, selection");
+  let p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  const nums = async () => p.evaluate(() => [...document.querySelectorAll(".seg-n")].map((e) => parseInt(e.textContent, 10)));
+  let n = await nums();
+  ok("segment counts sum to the total", n.slice(1).reduce((a, b) => a + b, 0) === n[0], JSON.stringify(n));
+  ok("map paints every tier", (await p.locator("#worldMap path.c-free").count()) > 20 && (await p.locator("#worldMap path.c-req").count()) > 20);
+  ok("Indonesia is highlighted", (await p.locator("#worldMap path.is-home").count()) >= 1);
+  ok("Kosovo, which has no numeric map id, is painted too", (await p.locator('#worldMap path[data-iso2="XK"].pick').count()) >= 1);
+  ok("every shape of a multi-part country is painted (Australia)", await p.evaluate(() => [...document.querySelectorAll('#worldMap path[data-iso2="AU"]')].every((n) => /\bc-/.test(n.getAttribute("class") || ""))));
+
+  await p.click('.seg-btn[data-key="visa_free"]');
+  await wait(p, 700);
+  ok("filter dims the other tiers on the map", (await p.locator("#worldMap path.dim").count()) > 100);
+  ok("filter narrows the list", (await p.locator(".dest").count()) === (await nums())[1]);
+  ok("Reset appears once touched", await p.locator("#resetBtn").isVisible());
+  await p.click("#resetBtn");
+  await wait(p, 500);
+  ok("Reset restores everything", (await p.locator("#worldMap path.dim").count()) === 0 && !(await p.locator("#resetBtn").isVisible()) && (await p.locator(".dest").count()) === 198);
+
+  await p.click('.chip[data-visa="US"]');
+  await wait(p, 800);
+  n = await nums();
+  ok("a held visa upgrades counts, still summing to total", n[1] > 53 && n.slice(1).reduce((a, b) => a + b, 0) === n[0], JSON.stringify(n));
+  ok("hero line reflects the visa", /With your visa/.test(await p.textContent("#heroLead")));
+
+  await p.locator('#worldMap path[data-iso2="MX"]').first().dispatchEvent("click");
+  await wait(p, 400);
+  const insp = await p.textContent("#inspBody");
+  ok("selecting a country shows details", /Mexico/.test(insp) && /Unlocked by your United States visa/.test(insp));
+  ok("official source link is present", (await p.locator("#inspBody a.btn-primary").getAttribute("href")).startsWith("http"));
+  ok("selection is in the URL", /country=MX/.test(await p.evaluate(() => location.search)) && /visa=US/.test(await p.evaluate(() => location.search)));
+  await p.keyboard.press("Escape");
+  await wait(p, 300);
+  ok("Escape clears the selection", /Select a country/.test(await p.textContent("#inspBody")));
+  await p.close();
+
+  /* ---------------- flyouts ---------------- */
+  console.log("\n[3] search and menu flyouts");
+  p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  await p.click("#searchBtn");
+  await wait(p, 600);
+  ok("search opens and focuses the input on fine pointers", await p.evaluate(() => document.activeElement && document.activeElement.id === "q"));
+  ok("page behind is inert while a layer is open", await p.evaluate(() => document.getElementById("main").inert));
+  await p.fill("#q", "japan");
+  ok("search finds Japan", (await p.locator(".res").first().textContent()).includes("Japan"));
+  await p.keyboard.press("Enter");
+  await wait(p, 600);
+  ok("Enter selects the first result and closes the panel", /Japan/.test(await p.textContent("#inspBody")) && !(await p.evaluate(() => document.getElementById("searchPanel").classList.contains("open"))));
+  ok("page is interactive again", !(await p.evaluate(() => document.getElementById("main").inert)));
+  await p.keyboard.press("/");
+  await wait(p, 500);
+  ok('"/" opens search', await p.evaluate(() => document.getElementById("searchPanel").classList.contains("open")));
+  await p.keyboard.press("Escape");
+  await wait(p, 500);
+  ok("Escape closes the panel", !(await p.evaluate(() => document.getElementById("searchPanel").classList.contains("open"))));
+
+  await p.click("#menuBtn");
+  await wait(p, 600);
+  await p.click("#dysSwitch");
+  ok("dyslexia-friendly mode switches on and persists", (await p.evaluate(() => document.documentElement.dataset.dyslexic)) === "true" && (await p.evaluate(() => localStorage.getItem("ipi-dyslexic"))) === "1");
+  await wait(p, 300);
+  ok("Atkinson font is applied", (await p.evaluate(() => getComputedStyle(document.body).fontFamily)).includes("Atkinson"));
+  await p.click("#dysSwitch");
+  ok("and switches back off", (await p.evaluate(() => document.documentElement.dataset.dyslexic)) === "false");
+  await p.close();
+
+  /* ---------------- list rail ---------------- */
+  console.log("\n[4] A to Z rail");
+  p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  await p.evaluate(() => document.getElementById("destinations").scrollIntoView());
+  await wait(p, 300);
+  await p.click('.az button[data-letter="Z"]');
+  await wait(p, 200);
+  const firstVisible = await p.evaluate(() => {
+    const sc = document.getElementById("listScroll"); const r = sc.getBoundingClientRect();
+    return [...sc.querySelectorAll(".dest-name")].filter((e) => { const b = e.getBoundingClientRect(); return b.top >= r.top && b.bottom <= r.bottom; }).map((e) => e.textContent);
   });
-  await page.waitForTimeout(800);                        // past the stale timer
+  ok("tapping Z lands on Zambia and Zimbabwe immediately", firstVisible.includes("Zambia") && firstVisible.includes("Zimbabwe"), JSON.stringify(firstVisible.slice(0, 4)));
+  await p.locator(".dest", { hasText: "Zambia" }).click();
+  await wait(p, 900);
+  ok("choosing from the list scrolls the map into view and shows details", /Zambia/.test(await p.textContent("#inspBody")) && (await p.evaluate(() => document.getElementById("mapTile").getBoundingClientRect().top)) < 400);
+  await p.close();
 
-  const sheet = await page.evaluate(() => {
-    const el = document.getElementById('countryDetail');
-    const bd = document.getElementById('sheetBackdrop');
-    return {
-      asSheet: el.classList.contains('as-sheet'),
-      visible: el.classList.contains('sheet-visible'),
-      backdropHidden: bd.hidden,
-      bodyLocked: document.body.classList.contains('sheet-open'),
-    };
+  /* ---------------- mobile ---------------- */
+  console.log("\n[5] phone: sheet, races, touch");
+  p = await open(browser, { ...devices["iPhone 14 Pro"] }, errs);
+  ok("no horizontal overflow", await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  ok("nav links hide, menu stays", !(await p.locator(".gnav-links").isVisible()) && (await p.locator("#menuBtn").isVisible()));
+  ok("tap targets are at least 44px", await p.evaluate(() => [...document.querySelectorAll(".gnav-btn, .chip, .icon-btn, .dest, .seg-btn")].every((e) => { const r = e.getBoundingClientRect(); return r.width === 0 || (r.height >= 43.5 && r.width >= 43.5); })));
+
+  await p.locator(".dest").nth(3).scrollIntoViewIfNeeded();
+  await p.locator(".dest").nth(3).tap();
+  await wait(p, 700);
+  ok("selecting opens the bottom sheet", await p.evaluate(() => document.getElementById("inspector").classList.contains("open")));
+  ok("sheet sits at the bottom of the screen", await p.evaluate(() => { const r = document.getElementById("inspector").getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 2; }));
+
+  // Race: close, then reopen inside the 360ms teardown window.
+  await p.evaluate(async () => {
+    document.getElementById("inspClose").click();
+    await new Promise((r) => setTimeout(r, 60));
+    document.querySelectorAll(".dest")[5].click();
   });
-  ok('reopened sheet kept as-sheet', sheet.asSheet, JSON.stringify(sheet));
-  ok('reopened sheet is visible', sheet.visible, JSON.stringify(sheet));
-  ok('backdrop still shown', sheet.backdropHidden === false, JSON.stringify(sheet));
-  ok('body scroll still locked', sheet.bodyLocked, JSON.stringify(sheet));
-  await page.close();
+  await wait(p, 900);
+  const sheet = await p.evaluate(() => ({ open: document.getElementById("inspector").classList.contains("open"), curtain: !document.getElementById("curtain").hidden, locked: document.body.classList.contains("layer-open"), text: document.getElementById("inspBody").textContent.length > 40 }));
+  ok("close then reopen keeps the sheet, curtain and lock", sheet.open && sheet.curtain && sheet.locked && sheet.text, JSON.stringify(sheet));
 
-  /* ---- 2. rapid visa toggling leaves correct counts ---- */
-  console.log('\n[2] rapid visa toggle count accuracy');
-  page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
-  page.on('pageerror', e => errs.push(e.message));
-  await page.goto(URL, { waitUntil: 'load' });
-  await page.waitForTimeout(1300);
+  await p.evaluate(() => document.getElementById("curtain").click());
+  await wait(p, 800);
+  ok("tapping the curtain closes the sheet and unlocks the page", await p.evaluate(() => !document.getElementById("inspector").classList.contains("open") && !document.body.classList.contains("layer-open") && document.getElementById("curtain").hidden));
 
-  // Again in-page, so the toggles land well inside the 400ms count animation.
-  await page.evaluate(async () => {
-    for (const c of ['US', 'UK', 'SCHENGEN', 'AU', 'US', 'UK']) {
-      document.querySelector(`.chip[data-visa="${c}"]`).click();
-      await new Promise(r => setTimeout(r, 25));
-    }
+  await p.evaluate(async () => {
+    for (const c of ["US", "UK", "SCHENGEN", "AU", "US", "UK"]) { document.querySelector(`.chip[data-visa="${c}"]`).click(); await new Promise((r) => setTimeout(r, 25)); }
   });
-  await page.waitForTimeout(1200);               // let everything settle
+  await wait(p, 1200);
+  const counts = await p.evaluate(() => [...document.querySelectorAll(".seg-n")].map((e) => parseInt(e.textContent, 10)));
+  ok("rapid chip toggling settles on counts that sum to the total", counts.slice(1).reduce((a, b) => a + b, 0) === counts[0], JSON.stringify(counts));
 
-  const counts = await page.evaluate(() => ({
-    shown: Array.from(document.querySelectorAll('.filter-count')).map((e) => parseInt(e.textContent, 10)),
-  }));
-  const sum = counts.shown.slice(1).reduce((a, b) => a + b, 0);
-  ok('category counts sum to total', sum === counts.shown[0],
-     `total=${counts.shown[0]} sum=${sum} shown=${JSON.stringify(counts.shown)}`);
+  await p.tap('#worldMap path[data-iso2="BR"]').catch(() => {});
+  await wait(p, 400);
+  ok("no hover tooltip sticks on touch", await p.evaluate(() => document.getElementById("tip").hidden));
+  await p.close();
 
-  // and they must match the actual filtered list lengths
-  const listLen = await page.evaluate(async () => {
-    document.querySelector('.filter-btn.f-visa_free').click();
-    await new Promise(r => setTimeout(r, 300));
-    return document.querySelectorAll('.cl-item').length;
-  });
-  ok('visa-free count matches list length', listLen === counts.shown[1],
-     `count=${counts.shown[1]} list=${listLen}`);
-  await page.close();
+  /* ---------------- content rules ---------------- */
+  console.log("\n[6] content rules from the style guide");
+  p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  await p.click('.chip[data-visa="SCHENGEN"]');
+  await p.locator('#worldMap path[data-iso2="AU"]').first().dispatchEvent("click");
+  await wait(p, 400);
+  const text = await p.evaluate(() => document.body.innerText);
+  ok("no em or en dash in any visible text", !/[—–]/.test(text));
+  ok("no claim of live updating", !/updated daily|every day|refreshed automatically|real.time/i.test(text));
+  ok("no beta or accuracy-warning wording", !/\bbeta\b|may not be accurate|unconfirmed|inferred/i.test(text));
+  ok("keeps the not-legal-advice disclaimer", /not legal advice/i.test(text));
+  ok("states an updated date", /Updated: [A-Z][a-z]+ \d{4}/.test(text));
+  ok("exactly one H1", (await p.locator("h1").count()) === 1);
+  await p.close();
 
-  /* ---- 3. no tooltip on touch ---- */
-  console.log('\n[3] tooltip suppressed on touch');
-  page = await browser.newPage({ ...devices['iPhone 14 Pro'] });
-  await page.goto(URL, { waitUntil: 'load' });
-  await page.waitForTimeout(1300);
-  await page.tap('#worldMap path[data-iso2="BR"]').catch(() => {});
-  await page.waitForTimeout(400);
-  const tipHidden = await page.evaluate(() => document.getElementById('mapTooltip').hidden);
-  ok('map tooltip stays hidden after tap', tipHidden === true);
-  await page.close();
+  /* ---------------- release checklist: widths, reduced motion, keyboard ---------------- */
+  console.log("\n[7] release checklist: widths, reduced motion, keyboard only");
+  for (const w of [320, 390, 768, 900, 1000, 1067, 1280, 1600]) {
+    const q = await open(browser, { viewport: { width: w, height: 800 } }, errs);
+    const m = await q.evaluate(() => ({ over: document.documentElement.scrollWidth - window.innerWidth, h1: document.querySelector("h1").getBoundingClientRect().width, seg: document.getElementById("seg").getBoundingClientRect().width, map: document.getElementById("worldMap").getBoundingClientRect().width }));
+    ok(`${w}px: no horizontal scroll, headline, control and map all fit`, m.over <= 0 && m.h1 <= w && m.seg <= w && m.map > 200, JSON.stringify(m));
+    await q.close();
+  }
 
-  /* ---- 4. provenance wording makes no automation claim ---- */
-  console.log('\n[4] no false freshness claims');
-  page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
-  await page.goto(URL, { waitUntil: 'load' });
-  await page.waitForTimeout(1300);
-  const text = await page.evaluate(() => document.body.innerText.toLowerCase());
-  ok('no "updated daily"', !text.includes('updated daily'));
-  ok('no "every day"', !text.includes('every day'));
-  ok('no "refreshed automatically"', !text.includes('refreshed automatically'));
-  ok('states a review date', /reviewed \d{4}-\d{2}-\d{2}/.test(text), text.slice(0, 0));
-  ok('keeps the not-legal-advice disclaimer', text.includes('not legal or immigration advice'));
-  await page.close();
+  p = await open(browser, { viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" }, errs);
+  await p.click("#searchBtn");
+  await wait(p, 200);
+  ok("reduced motion: panel text is visible at once, nothing waits on a stagger", await p.evaluate(() => getComputedStyle(document.querySelector("#searchPanel .stag")).opacity === "1"));
+  await p.keyboard.press("Escape");
+  await p.click('.chip[data-visa="JP"]');
+  await wait(p, 120);
+  const rm = await p.evaluate(() => [...document.querySelectorAll(".seg-n")].map((e) => parseInt(e.textContent, 10)));
+  ok("reduced motion: counts change instantly and add up", rm.slice(1).reduce((a, b) => a + b, 0) === rm[0], JSON.stringify(rm));
+  await p.close();
 
-  console.log(`\nerrors: ${JSON.stringify(errs)}`);
+  p = await open(browser, { viewport: { width: 1280, height: 800 } }, errs);
+  await p.focus("#menuBtn");
+  await p.keyboard.press("Enter");
+  await wait(p, 500);
+  ok("keyboard: Enter opens the menu", await p.evaluate(() => document.getElementById("menuPanel").classList.contains("open")));
+  await p.keyboard.press("Escape");
+  await wait(p, 500);
+  ok("keyboard: Escape closes it and focus returns to the menu button", await p.evaluate(() => document.activeElement.id === "menuBtn"));
+  await p.focus('.seg-btn[aria-checked="true"]');
+  await p.keyboard.press("ArrowRight");
+  await wait(p, 300);
+  ok("keyboard: arrow keys move the segmented control", (await p.getAttribute('.seg-btn[data-key="visa_free"]', "aria-checked")) === "true");
+  await p.focus('.chip[data-visa="UK"]');
+  await p.keyboard.press("Space");
+  ok("keyboard: Space toggles a chip", (await p.getAttribute('.chip[data-visa="UK"]', "aria-pressed")) === "true");
+  const firstRow = (await p.locator(".dest-name").first().textContent()).trim();
+  await p.focus(".dest >> nth=0");
+  await p.keyboard.press("Enter");
+  await wait(p, 600);
+  ok("keyboard: Enter on a list row opens its details", (await p.textContent("#inspBody")).includes(firstRow), firstRow);
+  await p.close();
+
+  console.log(`\nconsole and page errors: ${JSON.stringify(errs)}`);
   console.log(`${pass} passed, ${fail} failed`);
   await browser.close();
   process.exit(fail === 0 && errs.length === 0 ? 0 : 1);

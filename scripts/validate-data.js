@@ -19,6 +19,16 @@ const warnings = [];
 function fail(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
 
+// Rules from the brand style guide that apply to every published sentence.
+// Legal content must be exact or silent, so a rule that is only inferred is
+// removed from the data rather than shown with a caveat.
+const HEDGING = /\b(unconfirmed|presumed|uncertain|inferred|assumed|beta|may not be accurate|verify)\b/i;
+function checkProse(where, text) {
+  if (!text) return;
+  if (/[\u2014\u2013]/.test(text)) fail(`${where}: contains an em or en dash: "${text.slice(0, 70)}"`);
+  if (HEDGING.test(text)) fail(`${where}: hedging language: "${text.slice(0, 70)}"`);
+}
+
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 
 /* ---------- shape ---------- */
@@ -64,13 +74,12 @@ for (const c of countries) {
     if (!VALID_CATS.has(bonus.status)) {
       fail(`${where}: bonus[${ref}] has invalid status "${bonus.status}"`);
     }
+    checkProse(`${where}: bonus[${ref}]`, bonus.conditions);
   }
 
-  // Hedging language must not reach the published product.
-  const prose = `${c.note || ""} ${c.overrideReason || ""}`;
-  if (/\b(unconfirmed|presumed|uncertain|beta|may not be accurate)\b/i.test(prose)) {
-    fail(`${where}: hedging language in note: "${prose.trim().slice(0, 80)}"`);
-  }
+  checkProse(`${where}: note`, c.note);
+  checkProse(`${where}: overrideReason`, c.overrideReason);
+  checkProse(`${where}: official.name`, c.official && c.official.name);
 }
 
 /* ---------- distribution sanity ---------- */

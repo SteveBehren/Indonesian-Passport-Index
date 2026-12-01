@@ -6,7 +6,7 @@
 # (.gov / .gov.xx / .go.xx / national ministry domains) belong here.
 #
 # Countries absent from this file fall back to the IATA Travel Centre in
-# scripts/build-visa-data.js — the airline industry's own passport & visa
+# scripts/build-visa-data.js, the airline industry's own passport & visa
 # database, which is what check-in desks are checked against. A wrong
 # "official" link is worse than an honest fallback, so leave a country out
 # rather than guessing at its URL.
@@ -50,7 +50,7 @@ VU|Vanuatu Department of Immigration|https://immigration.gov.vu/
 SB|Solomon Islands Immigration|https://www.immigration.gov.sb/
 
 # ---- North America ----
-US|U.S. Department of State — Travel|https://travel.state.gov/content/travel/en/us-visas.html
+US|U.S. Department of State|https://travel.state.gov/content/travel/en/us-visas.html
 CA|Immigration, Refugees and Citizenship Canada|https://www.canada.ca/en/services/immigration-citizenship.html
 MX|Instituto Nacional de Migracion|https://www.inm.gob.mx/
 
@@ -59,7 +59,7 @@ GB|UK Visas and Immigration|https://www.gov.uk/browse/visas-immigration
 IE|Irish Immigration Service|https://www.irishimmigration.ie/
 
 # ---- Schengen Area & wider Europe ----
-DE|German Federal Foreign Office — Visa|https://www.auswaertiges-amt.de/en/visa-service
+DE|German Federal Foreign Office|https://www.auswaertiges-amt.de/en/visa-service
 FR|France-Visas (official portal)|https://france-visas.gouv.fr/
 NL|Immigration and Naturalisation Service (IND)|https://ind.nl/en
 IT|Visa for Italy (MAECI)|https://vistoperitalia.esteri.it/

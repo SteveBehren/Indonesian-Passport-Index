@@ -1,882 +1,924 @@
 /* Indonesian Passport Index
  * ---------------------------------------------------------------------------
- * Static dashboard. Data is produced by the pipeline in scripts/ and refreshed
- * daily in CI; this file only renders it.
+ * Static dashboard. The data is produced by scripts/build-visa-data.js; this
+ * file only renders it.
  *
- * Deliberately one control per job:
- *   - the summary counts ARE the category filter (no separate tab strip)
- *   - search filters the list in place (no second dropdown of the same hits)
- *   - the second-visa chips are always visible (no dropdown to open first)
+ * Design rules from the brand and web style guide that shape the code:
+ *   - The theme follows the system. There is no toggle and no stored theme.
+ *   - One selector design (the segmented control), chips only as filters.
+ *   - No toasts or alerts: feedback is shown in the content itself.
+ *   - Motion explains, then gets out of the way, and respects reduced motion.
+ *   - Every layer closes with Escape, the curtain, or its own close control.
  */
 (function () {
   "use strict";
 
-  const LS_VISAS = "ipi-bonus-visas";
-  const LS_THEME = "ipi-theme";
-  const MOBILE_BP = 640;
+  const LS_VISAS = "ipi-visas";
+  const LS_DYS = "ipi-dyslexic";
+  const HOME = "ID";
 
-  // Lower rank = better access. Used to pick the best status across the
-  // baseline and every selected second visa.
+  // Lower rank is better access. Used to pick the best status across the
+  // passport alone and every second visa the visitor holds.
   const RANK = { visa_free: 0, voa_or_easy_evisa: 1, eta: 2, visa_required: 3 };
+  const CATS = ["visa_free", "voa_or_easy_evisa", "eta", "visa_required"];
+  const CLS = { visa_free: "free", voa_or_easy_evisa: "voa", eta: "eta", visa_required: "req" };
+  const QUICK = ["JP", "SG", "KR", "AU", "SA", "US"];
+
+  const TIER_TEXT = {
+    visa_free: "No visa or authorisation is needed before you travel.",
+    voa_or_easy_evisa: "Granted on arrival, or online within minutes to a few days.",
+    eta: "Apply online for an electronic travel authorisation before you fly.",
+    visa_required: "Apply for a visa at an embassy or consulate before you travel.",
+  };
+  const TIER_DEF = {
+    visa_free: "No visa or authorisation is needed before you travel.",
+    voa_or_easy_evisa: "Granted on arrival, or online within minutes to a few days, on documents a tourist already carries.",
+    eta: "An electronic travel authorisation, applied for online before you fly.",
+    visa_required: "A consular visa. This includes eVisas that are an embassy application in digital form, with financial proof, sponsorship or weeks of review.",
+  };
 
   const state = {
     data: null,
-    changelog: null,
+    changelog: { entries: [] },
     topoIndex: null,
     world: null,
-    bonusVisas: new Set(),
+    byIso: new Map(),
+    eff: new Map(),
+    visas: new Set(),
     filter: "all",
-    search: "",
-    selectedIso2: null,
-    projection: null,
-    pathGen: null,
-    zoom: null,
+    selected: null,
+    layer: null, // "search" | "menu" | "sheet" | null
+    zoomK: 1,
+    paths: new Map(),
     svg: null,
-    g: null,
+    zoom: null,
+    mapReady: false,
   };
 
   /* ================= helpers ================= */
 
   const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  function reducedMotion() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const compactMQ = window.matchMedia("(max-width: 999px)");
+  const isCompact = () => compactMQ.matches;
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  function lsGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
+  function lsSet(key, val) { try { localStorage.setItem(key, val); } catch { /* private mode */ } }
+
+  const MONTH_YEAR = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const DAY_MONTH_YEAR = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  function when(iso, fmt) {
+    const d = new Date(`${iso}T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? iso : fmt.format(d);
   }
-  function isMobile() {
-    return window.innerWidth <= MOBILE_BP;
+
+  function flag(iso2) {
+    if (!iso2 || iso2.length !== 2) return "";
+    return String.fromCodePoint(...iso2.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
   }
+  const catLabel = (k) => (state.data.categories[k] && state.data.categories[k].label) || k;
+  const refLabel = (code) => {
+    const v = state.data.referenceVisas.find((r) => r.code === code);
+    return v ? v.label.replace(/ Visa$/, "") : code;
+  };
+
   async function loadJSON(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
     return res.json();
   }
 
-  function flagEmoji(iso2) {
-    if (!iso2 || iso2.length !== 2) return "🏳️";
-    return String.fromCodePoint(
-      ...iso2.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)
-    );
-  }
-
-  const catLabel = (key) => state.data.categories[key]?.label || key;
-
-  function catColor(key) {
-    const map = {
-      visa_free: "--c-free",
-      voa_or_easy_evisa: "--c-voa",
-      eta: "--c-eta",
-      visa_required: "--c-req",
-    };
-    return getComputedStyle(document.documentElement)
-      .getPropertyValue(map[key] || "--c-req")
-      .trim();
-  }
-  const homeColor = () =>
-    getComputedStyle(document.documentElement).getPropertyValue("--c-home").trim();
-  const landColor = () =>
-    getComputedStyle(document.documentElement).getPropertyValue("--map-land").trim();
-
-  /**
-   * Best status for a country given the currently selected second visas.
-   * Returns the baseline unless a held visa unlocks something better.
-   */
-  function effectiveStatus(country) {
+  /** Best status for a country given the second visas currently selected. */
+  function effective(country) {
     let best = { category: country.baseline, upgraded: false, via: null, rule: null };
-    for (const code of state.bonusVisas) {
+    for (const code of state.visas) {
       const rule = country.bonus && country.bonus[code];
-      if (!rule) continue;
-      if (RANK[rule.status] < RANK[best.category]) {
+      if (rule && RANK[rule.status] < RANK[best.category]) {
         best = { category: rule.status, upgraded: true, via: code, rule };
       }
     }
     return best;
   }
-
-  /** Countries that issue a held visa are themselves reachable with it. */
-  function issuerIso2s() {
-    const out = new Set();
-    for (const code of state.bonusVisas) {
-      if (code === "US") out.add("US");
-      else if (code === "UK") out.add("GB");
-      else if (code === "IE") out.add("IE");
-      else if (code === "AU") out.add("AU");
-      else if (code === "NZ") out.add("NZ");
-      else if (code === "JP") out.add("JP");
-      else if (code === "SCHENGEN") {
-        [
-          "AT","BE","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IT","LV","LI","LT","LU",
-          "MT","NL","NO","PL","PT","SK","SI","ES","SE","CH","HR","BG","RO",
-        ].forEach((c) => out.add(c));
-      }
-    }
-    return out;
+  function computeEff() {
+    state.eff = new Map(state.data.countries.map((c) => [c.iso2, effective(c)]));
   }
-
-  /* ================= persistence ================= */
-
-  function restoreBonusVisas() {
-    try {
-      const raw = localStorage.getItem(LS_VISAS);
-      if (!raw) return;
-      const codes = JSON.parse(raw);
-      if (!Array.isArray(codes)) return;
-      const valid = new Set(state.data.referenceVisas.map((v) => v.code));
-      codes.filter((c) => valid.has(c)).forEach((c) => state.bonusVisas.add(c));
-    } catch {
-      /* corrupt or unavailable storage is not worth surfacing */
-    }
+  function counts() {
+    const c = { all: state.data.countries.length };
+    CATS.forEach((k) => (c[k] = 0));
+    state.eff.forEach((e) => c[e.category]++);
+    return c;
   }
-  function persistBonusVisas() {
-    try {
-      localStorage.setItem(LS_VISAS, JSON.stringify([...state.bonusVisas]));
-    } catch {
-      /* private mode */
-    }
-  }
-
-  function initTheme() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(LS_THEME);
-    } catch {
-      /* ignore */
-    }
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
-
-    $("themeToggle").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const isDark = cur
-        ? cur === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const next = isDark ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem(LS_THEME, next);
-      } catch {
-        /* ignore */
-      }
-      paintMap(); // colours are read from CSS variables
-    });
-  }
+  const stayText = (c) => (c.maxStay ? `${c.maxStay} days` : null);
 
   /* ================= init ================= */
 
   async function init() {
-    initTheme();
+    initDyslexia();
+    bindChrome();
 
-    const [visaData, topoIndex, world] = await Promise.all([
-      loadJSON("data/visa-data.json"),
-      loadJSON("data/topo-index.json"),
-      loadJSON("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"),
-    ]);
-    state.data = visaData;
-    state.topoIndex = topoIndex;
-    state.world = world;
-    state.changelog = await loadJSON("data/changelog.json").catch(() => ({ entries: [] }));
-
-    restoreBonusVisas();
-    buildVisaChips();
-    buildLegend();
-    buildMap();
-    renderAll();
-    renderChanges();
-    renderProvenance();
-    bindEvents();
-  }
-
-  function renderAll() {
-    paintMap();
-    renderFilters();
-    renderList();
-    renderDetail();
-  }
-
-  /* ================= filter row (counts + filter in one) ================= */
-
-  function categoryCounts() {
-    const counts = { all: state.data.countries.length };
-    Object.keys(state.data.categories).forEach((k) => (counts[k] = 0));
-    state.data.countries.forEach((c) => {
-      counts[effectiveStatus(c).category]++;
-    });
-    return counts;
-  }
-
-  function renderFilters() {
-    const row = $("filterRow");
-    const counts = categoryCounts();
-    const defs = [
-      { key: "all", label: "All destinations" },
-      ...Object.keys(state.data.categories).map((k) => ({ key: k, label: catLabel(k) })),
-    ];
-
-    // Build once, then only update counts/selection so the numbers can
-    // animate rather than the whole row flashing.
-    if (row.children.length !== defs.length) {
-      row.innerHTML = defs
-        .map(
-          (d) => `
-        <button type="button" role="tab" class="filter-btn f-${d.key}" data-filter="${d.key}"
-                aria-selected="${d.key === state.filter}">
-          <span class="filter-count" data-count>${counts[d.key]}</span>
-          <span class="filter-label">
-            ${d.key === "all" ? "" : '<span class="filter-swatch" style="background:currentColor"></span>'}
-            ${d.label}
-          </span>
-        </button>`
-        )
-        .join("");
-      row.querySelectorAll("[data-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-filter");
-          state.filter = state.filter === key && key !== "all" ? "all" : key;
-          renderFilters();
-          renderList();
-        });
-      });
-    } else {
-      defs.forEach((d, i) => {
-        const btn = row.children[i];
-        btn.setAttribute("aria-selected", String(d.key === state.filter));
-        const el = btn.querySelector("[data-count]");
-        animateCount(el, parseInt(el.textContent, 10) || 0, counts[d.key]);
-      });
-    }
-  }
-
-  /**
-   * Counts change when a visa is toggled; animating shows what moved.
-   * Each run stamps a generation on the element so that toggling faster than
-   * the animation cannot leave an earlier run's stale target on screen.
-   */
-  let countGeneration = 0;
-  function animateCount(el, from, to) {
-    const gen = ++countGeneration;
-    el.dataset.gen = String(gen);
-    if (from === to || reducedMotion()) {
-      el.textContent = String(to);
+    try {
+      const [visaData, topoIndex] = await Promise.all([
+        loadJSON("data/visa-data.json"),
+        loadJSON("data/topo-index.json"),
+      ]);
+      state.data = visaData;
+      state.topoIndex = topoIndex;
+    } catch (err) {
+      $("heroLead").textContent = "The data could not load. Check your connection and refresh the page.";
       return;
     }
+    state.changelog = await loadJSON("data/changelog.json").catch(() => ({ entries: [] }));
+    state.world = await loadJSON("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").catch(() => null);
+    start();
+  }
+
+  function start() {
+    state.byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
+    restoreState();
+    buildSeg();
+    buildChips();
+    buildLegend();
+    buildQuick();
+    buildMap();
+    renderStatic();
+    update();
+    if (state.selected) select(state.selected, "restore");
+    $("toTop").hidden = false;
+  }
+
+  /** Central re-render after anything that changes what the data shows. */
+  function update() {
+    computeEff();
+    renderHero();
+    renderSeg();
+    paintMap();
+    renderList();
+    renderInspector(false);
+    renderReset();
+    syncUrl();
+  }
+
+  /* ================= state persistence and deep links ================= */
+
+  function restoreState() {
+    const valid = new Set(state.data.referenceVisas.map((v) => v.code));
+    const params = new URLSearchParams(location.search);
+    const fromUrl = (params.get("visa") || "").split(",").map((s) => s.trim().toUpperCase()).filter((c) => valid.has(c));
+    let stored = [];
+    try { stored = JSON.parse(lsGet(LS_VISAS) || "[]"); } catch { stored = []; }
+    const list = fromUrl.length ? fromUrl : Array.isArray(stored) ? stored.filter((c) => valid.has(c)) : [];
+    list.forEach((c) => state.visas.add(c));
+    const country = (params.get("country") || "").toUpperCase();
+    if (state.byIso.has(country)) state.selected = country;
+  }
+
+  function syncUrl() {
+    try {
+      const p = new URLSearchParams();
+      if (state.visas.size) p.set("visa", [...state.visas].join(","));
+      if (state.selected) p.set("country", state.selected);
+      const qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : "") + location.hash);
+    } catch { /* sandboxed frames may refuse */ }
+  }
+
+  /* ================= hero, legend, static copy ================= */
+
+  function renderHero() {
+    const c = counts();
+    const open = c.visa_free + c.voa_or_easy_evisa + c.eta;
+    const n = state.visas.size;
+    $("heroLead").textContent = n
+      ? `With your ${n === 1 ? "visa" : `${n} visas`}, ${open} of ${c.all} destinations need no embassy visa.`
+      : `${open} of ${c.all} destinations need no embassy visa. Add a visa you already hold to see what it unlocks.`;
+  }
+
+  function buildLegend() {
+    $("legend").innerHTML =
+      CATS.map((k) => `<li><span class="dot ${CLS[k]}"></span>${esc(catLabel(k))}</li>`).join("") +
+      `<li><span class="dot home"></span>Indonesia</li>`;
+  }
+
+  function renderStatic() {
+    const d = state.data;
+    const gov = d.countries.filter((c) => c.isOfficialGov).length;
+    $("govNote").textContent =
+      `${gov} of ${d.countries.length} destinations link to an immigration department, e-visa portal or foreign ministry. ` +
+      `The other ${d.countries.length - gov} link to the ${d.fallbackSource.name}, which airlines check at the desk.`;
+
+    $("defs").innerHTML = CATS.map(
+      (k) => `<div class="row"><dt><span class="dot ${CLS[k]}"></span>${esc(catLabel(k))}</dt><dd>${esc(TIER_DEF[k])}</dd></div>`
+    ).join("");
+
+    $("dataMeta").textContent = `Updated: ${when(d.generated, MONTH_YEAR)}. ${d.countries.length} destinations tracked.`;
+    renderChanges();
+  }
+
+  function renderChanges() {
+    const entries = (state.changelog && state.changelog.entries) || [];
+    if (!entries.length) return;
+    $("changeList").innerHTML = entries
+      .slice(0, 8)
+      .map((e) => {
+        const c = state.byIso.get(e.iso2);
+        const name = e.name || (c && c.name) || e.iso2;
+        let what;
+        if (e.type === "category") what = `${catLabel(e.from)} to ${catLabel(e.to)}`;
+        else if (e.type === "stay") what = `Allowed stay ${e.from} to ${e.to} days`;
+        else what = "Newly tracked";
+        return `<li class="change"><span class="change-flag">${flag(e.iso2)}</span><span class="change-body"><b>${esc(name)}</b><span>${esc(what)}</span></span><time datetime="${esc(e.date)}">${esc(when(e.date, DAY_MONTH_YEAR))}</time></li>`;
+      })
+      .join("");
+    $("changes").hidden = false;
+  }
+
+  /* ================= segmented control ================= */
+
+  let segCounts = {};
+  let countGen = 0;
+
+  function segDefs() {
+    return [{ key: "all", label: "All" }, ...CATS.map((k) => ({ key: k, label: catLabel(k) }))];
+  }
+
+  function buildSeg() {
+    const seg = $("seg");
+    seg.innerHTML =
+      `<span class="seg-thumb" aria-hidden="true"></span>` +
+      segDefs().map((d) => `<button type="button" role="radio" class="seg-btn" data-key="${d.key}" aria-checked="false" tabindex="-1"><span class="seg-n">0</span><span class="seg-l">${esc(d.label)}</span></button>`).join("");
+
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest(".seg-btn");
+      if (b) setFilter(b.dataset.key);
+    });
+
+    seg.addEventListener("keydown", (e) => {
+      const keys = segDefs().map((d) => d.key);
+      let i = keys.indexOf(state.filter);
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") i = (i + 1) % keys.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") i = (i - 1 + keys.length) % keys.length;
+      else if (e.key === "Home") i = 0;
+      else if (e.key === "End") i = keys.length - 1;
+      else return;
+      e.preventDefault();
+      setFilter(keys[i]);
+      seg.querySelector(`[data-key="${keys[i]}"]`).focus();
+    });
+
+    // Dragging: the lens follows the pointer and snaps to the nearest option on release.
+    let drag = null;
+    const geometry = () => {
+      const r = seg.getBoundingClientRect();
+      const n = segDefs().length;
+      return { r, n, w: (r.width - 6) / n };
+    };
+    seg.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, id: e.pointerId, moved: false, at: state.filter };
+    });
+    seg.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) < 6) return;
+        drag.moved = true;
+        seg.classList.add("dragging");
+        try { seg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      }
+      const { r, n, w } = geometry();
+      const x = Math.max(0, Math.min(e.clientX - r.left - 3 - w / 2, w * (n - 1)));
+      seg.querySelector(".seg-thumb").style.transform = `translateX(${x}px)`;
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      const { r, n, w } = geometry();
+      const x = Math.max(0, Math.min(e.clientX - r.left - 3 - w / 2, w * (n - 1)));
+      const idx = Math.round(x / w);
+      seg.classList.remove("dragging");
+      seg.querySelector(".seg-thumb").style.transform = "";
+      setFilter(segDefs()[idx].key);
+    };
+    seg.addEventListener("pointerup", endDrag);
+    seg.addEventListener("pointercancel", (e) => {
+      if (!drag) return;
+      drag = null;
+      seg.classList.remove("dragging");
+      seg.querySelector(".seg-thumb").style.transform = "";
+    });
+  }
+
+  function setFilter(key) {
+    if (state.filter === key) { renderSeg(); return; }
+    state.filter = key;
+    renderSeg();
+    paintMap();
+    renderList();
+    renderReset();
+  }
+
+  function renderSeg() {
+    const seg = $("seg");
+    const c = counts();
+    const defs = segDefs();
+    seg.style.setProperty("--n", defs.length);
+    seg.style.setProperty("--i", Math.max(0, defs.findIndex((d) => d.key === state.filter)));
+    seg.querySelectorAll(".seg-btn").forEach((b) => {
+      const on = b.dataset.key === state.filter;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+      const el = b.querySelector(".seg-n");
+      const to = c[b.dataset.key];
+      const from = segCounts[b.dataset.key];
+      if (from == null) el.textContent = String(to);
+      else animateCount(el, from, to);
+    });
+    segCounts = c;
+  }
+
+  /** Counts change when a visa is toggled; animating shows what moved. */
+  function animateCount(el, from, to) {
+    const gen = ++countGen;
+    el.dataset.gen = String(gen);
+    if (from === to || reduced()) { el.textContent = String(to); return; }
     const start = performance.now();
     const dur = 400;
     function step(now) {
-      if (el.dataset.gen !== String(gen)) return; // superseded
+      if (el.dataset.gen !== String(gen)) return; // superseded by a newer change
       const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(from + (to - from) * eased));
+      el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(step);
-      else el.textContent = String(to); // land exactly on the target
+      else el.textContent = String(to);
     }
     requestAnimationFrame(step);
   }
 
-  /* ================= second-visa chips ================= */
+  /* ================= chips and reset ================= */
 
-  function buildVisaChips() {
-    const wrap = $("visaChips");
+  function buildChips() {
+    const wrap = $("chips");
     wrap.innerHTML = state.data.referenceVisas
-      .map(
-        (v) => `
-      <button type="button" class="chip" data-visa="${v.code}"
-              aria-pressed="${state.bonusVisas.has(v.code)}">
-        <svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        <span class="chip-flag">${v.flag}</span>
-        <span>${v.label.replace(/ Visa$/, "")}</span>
-      </button>`
-      )
+      .map((v) => `<button type="button" class="chip" data-visa="${esc(v.code)}" aria-pressed="false"><span class="chip-flag">${v.flag}</span>${esc(refLabel(v.code))}</button>`)
       .join("");
-
-    wrap.querySelectorAll("[data-visa]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const code = btn.getAttribute("data-visa");
-        if (state.bonusVisas.has(code)) state.bonusVisas.delete(code);
-        else state.bonusVisas.add(code);
-        btn.setAttribute("aria-pressed", String(state.bonusVisas.has(code)));
-        persistBonusVisas();
-        renderAll();
-      });
+    wrap.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      const code = b.dataset.visa;
+      if (state.visas.has(code)) state.visas.delete(code);
+      else state.visas.add(code);
+      lsSet(LS_VISAS, JSON.stringify([...state.visas]));
+      update();
     });
   }
 
-  /* ================= legend ================= */
+  function renderReset() {
+    wrapChips();
+    const touched = state.filter !== "all" || state.visas.size > 0 || state.selected || state.zoomK > 1.001;
+    $("resetBtn").hidden = !touched;
+  }
+  function wrapChips() {
+    $("chips").querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(state.visas.has(b.dataset.visa))));
+  }
 
-  function buildLegend() {
-    const legend = $("legend");
-    const items = Object.entries(state.data.categories).map(
-      ([key, cat]) =>
-        `<span class="legend-item"><span class="legend-dot" style="background:var(${
-          { visa_free: "--c-free", voa_or_easy_evisa: "--c-voa", eta: "--c-eta", visa_required: "--c-req" }[key]
-        })"></span>${cat.label}</span>`
-    );
-    items.push(
-      '<span class="legend-item"><span class="legend-dot" style="background:var(--c-home)"></span>Indonesia</span>'
-    );
-    legend.innerHTML = items.join("");
+  function reset() {
+    state.filter = "all";
+    state.visas.clear();
+    lsSet(LS_VISAS, "[]");
+    state.zoomK = 1;
+    if (state.svg) state.svg.transition().duration(reduced() ? 0 : 320).call(state.zoom.transform, d3.zoomIdentity);
+    const had = state.selected;
+    state.selected = null;
+    if (had && state.layer === "sheet") closeSheet(() => renderInspector(false));
+    markSelected();
+    update();
   }
 
   /* ================= map ================= */
 
   function buildMap() {
+    const well = $("mapWell");
+    if (!state.world) {
+      well.innerHTML = `<p class="insp-empty">The map could not load. The destinations list below has everything the map shows.</p>`;
+      return;
+    }
     const svg = d3.select("#worldMap");
     state.svg = svg;
-    state.g = svg.append("g");
+    const g = svg.append("g");
 
-    const countries = topojson.feature(state.world, state.world.objects.countries);
-    state.projection = d3
-      .geoNaturalEarth1()
-      .fitExtent([[6, 6], [954, 494]], countries);
-    state.pathGen = d3.geoPath(state.projection);
+    // Antarctica takes a third of the height and has no entry rules, so it is left off.
+    const all = topojson.feature(state.world, state.world.objects.countries).features.filter((f) => String(f.id) !== "010");
+    const fc = { type: "FeatureCollection", features: all };
+    const projection = d3.geoNaturalEarth1().fitWidth(952, fc);
+    const t = projection.translate();
+    projection.translate([t[0] + 4, t[1] + 4]);
+    const path = d3.geoPath(projection);
+    const b = path.bounds(fc);
+    const H = Math.ceil(b[1][1] + 4);
+    svg.attr("viewBox", `0 0 960 ${H}`);
 
-    // topo feature id -> our iso2. Entries are {id, name}; ids are
-    // zero-padded strings ("004"), so compare them as strings.
     const idToIso = new Map();
     Object.entries(state.topoIndex).forEach(([iso2, entry]) => {
       const id = entry && typeof entry === "object" ? entry.id : entry;
       if (id != null) idToIso.set(String(id), iso2);
     });
-    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
 
-    state.g
-      .selectAll("path")
-      .data(countries.features)
+    // A few shapes (Kosovo) have no numeric id in the topology, so they are matched by name.
+    const byName = new Map(Object.entries(state.topoIndex).filter(([, e]) => e && /NOID/.test(e.id)).map(([iso2, e]) => [e.name, iso2]));
+    const isoOf = (d) => idToIso.get(String(d.id)) || (d.id == null ? byName.get(d.properties && d.properties.name) : undefined);
+
+    g.selectAll("path")
+      .data(all)
       .join("path")
-      .attr("d", state.pathGen)
-      .attr("stroke", "var(--map-stroke)")
-      .attr("stroke-width", 0.4)
-      .attr("data-iso2", (d) => idToIso.get(String(d.id)) || "")
-      .attr("class", (d) => (byIso.has(idToIso.get(String(d.id))) ? "clickable" : ""))
-      .on("click", (event, d) => {
-        const iso2 = idToIso.get(String(d.id));
-        if (iso2 && byIso.has(iso2)) selectCountry(iso2);
+      .attr("d", path)
+      .each(function (d) {
+        const iso = isoOf(d);
+        if (iso) { this.dataset.iso2 = iso; (state.paths.get(iso) || state.paths.set(iso, []).get(iso)).push(this); }
       })
-      // Hover tooltips are for pointing devices only. On touch there is no
-      // hover state to leave, so the tooltip would stick under the finger —
-      // and a tap already opens the detail sheet, which says strictly more.
+      .on("click", (event, d) => {
+        const iso = isoOf(d);
+        if (iso && state.byIso.has(iso)) select(iso, "map");
+      })
       .on("pointerenter", (event, d) => {
-        if (event.pointerType !== "mouse") return;
-        const iso2 = idToIso.get(String(d.id));
-        const country = byIso.get(iso2);
-        if (!country) return;
-        showTooltip(event, country);
+        if (event.pointerType !== "mouse") return; // there is no hover state to leave on touch
+        const iso = isoOf(d);
+        if (state.byIso.has(iso)) showTip(event, iso);
       })
       .on("pointermove", (event, d) => {
         if (event.pointerType !== "mouse") return;
-        const iso2 = idToIso.get(String(d.id));
-        if (byIso.has(iso2)) positionTooltip(event);
+        if (state.byIso.has(isoOf(d))) moveTip(event);
       })
-      .on("pointerleave", hideTooltip)
-      .on("pointercancel", hideTooltip);
+      .on("pointerleave", hideTip)
+      .on("pointercancel", hideTip);
 
-    state.zoom = d3
-      .zoom()
+    // Zoom: buttons, pinch, or Ctrl/Cmd and scroll. A plain scroll must still scroll the page.
+    state.zoom = d3.zoom()
       .scaleExtent([1, 8])
-      .on("zoom", (event) => state.g.attr("transform", event.transform));
-    svg.call(state.zoom);
+      .extent([[0, 0], [960, H]])
+      .translateExtent([[0, 0], [960, H]])
+      .filter((event) => {
+        if (event.type === "wheel") return event.ctrlKey || event.metaKey;
+        if (event.type.startsWith("touch")) return (event.touches && event.touches.length > 1) || state.zoomK > 1.001;
+        return !event.button && (!event.ctrlKey || event.type === "wheel");
+      })
+      .on("zoom", (event) => {
+        g.attr("transform", event.transform);
+        state.zoomK = event.transform.k;
+        svg.style("touch-action", state.zoomK > 1.001 ? "none" : "pan-y");
+        hideTip();
+        renderReset();
+      });
+    svg.call(state.zoom).on("dblclick.zoom", null).style("touch-action", "pan-y");
 
-    $("zoomIn").addEventListener("click", () => svg.transition().duration(260).call(state.zoom.scaleBy, 1.6));
-    $("zoomOut").addEventListener("click", () => svg.transition().duration(260).call(state.zoom.scaleBy, 1 / 1.6));
-    $("zoomReset").addEventListener("click", () =>
-      svg.transition().duration(320).call(state.zoom.transform, d3.zoomIdentity)
-    );
+    const dur = () => (reduced() ? 0 : 280);
+    $("zoomIn").addEventListener("click", () => svg.transition().duration(dur()).call(state.zoom.scaleBy, 1.6));
+    $("zoomOut").addEventListener("click", () => svg.transition().duration(dur()).call(state.zoom.scaleBy, 1 / 1.6));
+    $("zoomReset").addEventListener("click", () => svg.transition().duration(dur()).call(state.zoom.transform, d3.zoomIdentity));
+    state.mapReady = true;
   }
 
   function paintMap() {
-    if (!state.g) return;
-    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
-    const issuers = issuerIso2s();
-    const home = state.data.homeIso2;
-
-    state.g.selectAll("path").attr("fill", function () {
-      const iso2 = this.getAttribute("data-iso2");
-      if (!iso2) return landColor();
-      if (iso2 === home) return homeColor();
-      if (issuers.has(iso2)) return catColor("visa_free");
-      const country = byIso.get(iso2);
-      if (!country) return landColor();
-      return catColor(effectiveStatus(country).category);
+    if (!state.mapReady) return;
+    state.paths.forEach((nodes, iso) => {
+      const eff = state.eff.get(iso);
+      const cls = [];
+      if (iso === HOME) cls.push("is-home");
+      else if (eff) {
+        cls.push("pick", `c-${CLS[eff.category]}`);
+        if (state.filter !== "all" && eff.category !== state.filter) cls.push("dim");
+      }
+      if (iso === state.selected) cls.push("is-selected");
+      nodes.forEach((node) => node.setAttribute("class", cls.join(" ")));
     });
-
-    state.g
-      .selectAll("path")
-      .classed("is-selected", function () {
-        return this.getAttribute("data-iso2") === state.selectedIso2;
-      });
   }
 
-  function showTooltip(event, country) {
-    const tip = $("mapTooltip");
-    const eff = effectiveStatus(country);
-    tip.innerHTML =
-      `${flagEmoji(country.iso2)} <strong>${country.name}</strong> ` +
-      `<span class="tt-status">· ${catLabel(eff.category)}${
-        country.maxStay ? ` · ${country.maxStay}d` : ""
-      }</span>`;
+  function showTip(event, iso) {
+    const c = state.byIso.get(iso);
+    const eff = state.eff.get(iso);
+    const tip = $("tip");
+    tip.innerHTML = `<b>${esc(c.name)}</b> <span>${esc(catLabel(eff.category))}${c.maxStay ? `, ${c.maxStay} days` : ""}</span>`;
     tip.hidden = false;
-    positionTooltip(event);
+    moveTip(event);
   }
-  function positionTooltip(event) {
-    const tip = $("mapTooltip");
-    const wrap = tip.parentElement.getBoundingClientRect();
-    const x = event.clientX - wrap.left;
-    const y = event.clientY - wrap.top;
-    tip.style.left = Math.min(Math.max(8, x + 14), wrap.width - tip.offsetWidth - 8) + "px";
-    tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + "px";
+  function moveTip(event) {
+    const tip = $("tip");
+    const r = $("mapWell").getBoundingClientRect();
+    const x = Math.min(Math.max(8, event.clientX - r.left + 14), r.width - tip.offsetWidth - 8);
+    const y = Math.max(8, event.clientY - r.top - tip.offsetHeight - 12);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
   }
-  function hideTooltip() {
-    $("mapTooltip").hidden = true;
-  }
+  function hideTip() { $("tip").hidden = true; }
 
-  /* ================= country list ================= */
-
-  function visibleCountries() {
-    let list = state.data.countries.map((c) => ({ c, eff: effectiveStatus(c) }));
-    if (state.filter !== "all") list = list.filter((x) => x.eff.category === state.filter);
-    if (state.search) {
-      const q = state.search.toLowerCase();
-      list = list.filter(
-        (x) => x.c.name.toLowerCase().includes(q) || x.c.iso2.toLowerCase() === q
-      );
-    }
-    return list.sort((a, b) => a.c.name.localeCompare(b.c.name));
-  }
+  /* ================= destinations list and A to Z rail ================= */
 
   function renderList() {
-    const ul = $("countryList");
-    const list = visibleCountries();
+    const scroller = $("listScroll");
+    const keep = scroller.scrollTop;
+    const items = state.data.countries
+      .filter((c) => state.filter === "all" || state.eff.get(c.iso2).category === state.filter)
+      .sort((a, b) => a.name.localeCompare(b.name));
+
     const letters = new Set();
     let last = "";
+    const html = items.map((c) => {
+      const eff = state.eff.get(c.iso2);
+      const L = c.name[0].toUpperCase();
+      let head = "";
+      if (L !== last && /[A-Z]/.test(L)) { last = L; letters.add(L); head = `<li class="clist-letter" data-letter="${L}" aria-hidden="true">${L}</li>`; }
+      const meta = `${catLabel(eff.category)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
+      return head + `<li><button type="button" class="dest${eff.upgraded ? " up" : ""}" data-iso2="${c.iso2}" aria-current="${c.iso2 === state.selected}"><span class="dest-flag">${flag(c.iso2)}</span><span class="dest-main"><span class="dest-name">${esc(c.name)}</span><span class="dest-meta"><span class="dot ${CLS[eff.category]}"></span>${esc(meta)}</span></span></button></li>`;
+    }).join("");
 
-    const rows = list
-      .map(({ c, eff }) => {
-        const letter = c.name[0].toUpperCase();
-        let head = "";
-        if (letter !== last && /[A-Z]/.test(letter)) {
-          last = letter;
-          letters.add(letter);
-          head = `<li class="cl-letter" data-letter="${letter}">${letter}</li>`;
-        }
-        return (
-          head +
-          `<li class="cl-item ${eff.upgraded ? "is-upgraded" : ""} ${
-            c.iso2 === state.selectedIso2 ? "is-active" : ""
-          }" data-iso2="${c.iso2}" role="button" tabindex="0">
-            <span class="cl-dot" style="background:${catColor(eff.category)}"></span>
-            <span class="cl-flag">${flagEmoji(c.iso2)}</span>
-            <span class="cl-name">${c.name}</span>
-            <span class="cl-days">${c.maxStay ? c.maxStay + "d" : ""}</span>
-          </li>`
-        );
-      })
-      .join("");
+    $("countryList").innerHTML = html || `<li class="list-empty">No destinations in this group.</li>`;
+    scroller.scrollTop = keep;
 
-    ul.innerHTML = rows || `<li class="cl-empty">No destinations match.</li>`;
-    ul.querySelectorAll(".cl-item").forEach((li) => {
-      const pick = () => selectCountry(li.getAttribute("data-iso2"));
-      li.addEventListener("click", pick);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          pick();
-        }
-      });
-    });
-
-    buildAzRail(letters);
+    const total = state.data.countries.length;
+    $("listTitle").textContent = state.filter === "all" ? `All ${total} destinations` : `${items.length} destinations: ${catLabel(state.filter)}`;
+    $("listAll").hidden = state.filter === "all";
+    $("azRail").hidden = items.length < 16; // a short list does not need an index, and 26 letters would not fit
+    buildRail(letters);
   }
 
-  /* A-Z index, Contacts-style: tap or drag to jump. */
-  function buildAzRail(available) {
+  function buildRail(available) {
     const rail = $("azRail");
     const bubble = $("azBubble");
-    const list = $("countryList");
-    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
-    rail.innerHTML = letters
-      .map(
-        (l) =>
-          `<button type="button" tabindex="-1" data-letter="${l}" class="${
-            available.has(l) ? "has-matches" : ""
-          }" ${available.has(l) ? "" : "disabled"}>${l}</button>`
-      )
-      .join("");
-
-    function jumpTo(letter) {
-      const target = list.querySelector(`.cl-letter[data-letter="${letter}"]`);
-      if (!target) return;
-      // Rect deltas, not offsetTop: the offsetParent chain differs between
-      // the scroll container and its children.
-      const top =
-        list.scrollTop +
-        (target.getBoundingClientRect().top - list.getBoundingClientRect().top) -
-        2;
-      // The list is scroll-behavior:smooth for wheel use, but a rail tap must
-      // land immediately; "instant" overrides the CSS for this one scroll.
-      list.scrollTo({ top, behavior: "instant" });
-      bubble.textContent = letter;
-      bubble.classList.add("visible");
-    }
-
-    function letterAt(clientY, target) {
-      const direct = target && target.closest && target.closest("button[data-letter]");
-      if (direct) return direct.getAttribute("data-letter");
-      // Fall back to the vertically nearest button. Measuring real rects is
-      // robust to the rail being centred rather than stretched.
-      let best = null;
-      let bestDist = Infinity;
-      rail.querySelectorAll("button[data-letter]").forEach((b) => {
-        const r = b.getBoundingClientRect();
-        const dist = Math.abs(clientY - (r.top + r.bottom) / 2);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = b;
-        }
-      });
-      return best && best.getAttribute("data-letter");
-    }
-
-    // Listeners live on the rail, which persists across re-renders, so they
-    // are attached once and read the current letter set through the closure.
-    if (rail.dataset.bound !== "1") {
-      rail.dataset.bound = "1";
-      let dragging = false;
-      const handle = (e) => {
-        const l = letterAt(e.clientY, e.target);
-        if (l && rail.__available && rail.__available.has(l)) jumpTo(l);
-      };
-      rail.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        // Capture makes the drag continue outside the rail; it also
-        // suppresses the synthetic click, so taps are handled here too.
-        rail.setPointerCapture(e.pointerId);
-        handle(e);
-      });
-      rail.addEventListener("pointermove", (e) => {
-        if (dragging) handle(e);
-      });
-      ["pointerup", "pointercancel"].forEach((ev) =>
-        rail.addEventListener(ev, () => {
-          dragging = false;
-          bubble.classList.remove("visible");
-        })
-      );
-      rail.__jumpTo = jumpTo;
-    }
+    const scroller = $("listScroll");
+    rail.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) => `<button type="button" tabindex="-1" data-letter="${l}"${available.has(l) ? "" : " disabled"}>${l}</button>`).join("");
     rail.__available = available;
-  }
 
-  /* ================= detail ================= */
+    if (rail.dataset.bound === "1") return;
+    rail.dataset.bound = "1";
 
-  function selectCountry(iso2) {
-    state.selectedIso2 = iso2;
-    renderDetail();
-    paintMap();
-    renderList();
-    if (isMobile()) openSheet();
-  }
-
-  function deselectCountry() {
-    const wasSheet = $("countryDetail").classList.contains("as-sheet");
-    state.selectedIso2 = null;
-    paintMap();
-    renderList();
-    // Swapping in the empty state immediately would drop the sheet's
-    // positioning classes mid-animation and make it vanish rather than slide
-    // out, so on mobile the re-render waits for the transition to finish.
-    if (wasSheet) closeSheet(renderDetail);
-    else renderDetail();
-  }
-
-  // The close animation tears down its classes on a timer. Reopening before
-  // that timer fires must cancel it, or it strips `as-sheet` off the sheet
-  // that just opened and leaves the panel stranded mid-screen.
-  let sheetTeardown = null;
-
-  function openSheet() {
-    const el = $("countryDetail");
-    const backdrop = $("sheetBackdrop");
-    clearTimeout(sheetTeardown);
-    sheetTeardown = null;
-    el.classList.add("as-sheet");
-    backdrop.hidden = false;
-    document.body.classList.add("sheet-open");
-    requestAnimationFrame(() => {
-      el.classList.add("sheet-visible");
-      backdrop.classList.add("visible");
-    });
-  }
-
-  function closeSheet(onDone) {
-    const el = $("countryDetail");
-    const backdrop = $("sheetBackdrop");
-    if (!el.classList.contains("as-sheet")) {
-      if (onDone) onDone();
-      return;
-    }
-    el.classList.remove("sheet-visible");
-    backdrop.classList.remove("visible");
-    document.body.classList.remove("sheet-open");
-    clearTimeout(sheetTeardown);
-    const done = () => {
-      sheetTeardown = null;
-      el.classList.remove("as-sheet");
-      backdrop.hidden = true;
-      if (onDone) onDone();
+    const jump = (letter) => {
+      const target = scroller.querySelector(`.clist-letter[data-letter="${letter}"]`);
+      if (!target) return;
+      // Rect deltas, not offsetTop: the offsetParent chain differs between scroller and child.
+      const top = scroller.scrollTop + (target.getBoundingClientRect().top - scroller.getBoundingClientRect().top) - 4;
+      // A tap must land immediately, so this overrides any smooth scrolling.
+      scroller.scrollTo({ top, behavior: "instant" });
+      bubble.textContent = letter;
+      bubble.classList.add("on");
     };
-    if (reducedMotion()) done();
-    else sheetTeardown = setTimeout(done, 420);
+    const letterAt = (y, target) => {
+      const direct = target && target.closest && target.closest("button[data-letter]");
+      if (direct) return direct.dataset.letter;
+      let best = null, dist = Infinity;
+      rail.querySelectorAll("button").forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(y - (r.top + r.bottom) / 2);
+        if (d < dist) { dist = d; best = b; }
+      });
+      return best && best.dataset.letter;
+    };
+    let dragging = false;
+    const go = (e) => { const l = letterAt(e.clientY, e.target); if (l && rail.__available.has(l)) jump(l); };
+    rail.addEventListener("pointerdown", (e) => { dragging = true; rail.setPointerCapture(e.pointerId); go(e); });
+    rail.addEventListener("pointermove", (e) => { if (dragging) go(e); });
+    ["pointerup", "pointercancel"].forEach((ev) => rail.addEventListener(ev, () => { dragging = false; bubble.classList.remove("on"); }));
   }
 
-  function renderDetail() {
-    const el = $("countryDetail");
-    const country = state.data.countries.find((c) => c.iso2 === state.selectedIso2);
+  /* ================= selection and the inspector ================= */
 
-    if (!country) {
-      el.className = "detail is-empty";
-      el.innerHTML = `<div class="detail-empty"><p>Select a country to see its requirement, allowed stay, and official source.</p></div>`;
+  let lastTrigger = null;
+
+  function select(iso2, via) {
+    if (!state.byIso.has(iso2)) return;
+    state.selected = iso2;
+    if (via === "list" || via === "search") lastTrigger = document.activeElement;
+    markSelected();
+    renderInspector(true);
+    renderReset();
+    syncUrl();
+    if (isCompact()) openSheet();
+    else if (via === "list" || via === "search") bringMapIntoView();
+  }
+
+  function deselect() {
+    state.selected = null;
+    markSelected();
+    renderReset();
+    syncUrl();
+    // On phones the sheet must finish sliding out before its content is swapped for the empty state.
+    if (state.layer === "sheet") closeSheet(() => renderInspector(false));
+    else renderInspector(false);
+  }
+
+  function markSelected() {
+    state.paths.forEach((nodes, iso) => nodes.forEach((n) => n.classList.toggle("is-selected", iso === state.selected)));
+    (state.paths.get(state.selected) || []).forEach((n) => n.parentNode && n.parentNode.appendChild(n)); // draw the outline above its neighbours
+    $("countryList").querySelectorAll(".dest").forEach((b) => b.setAttribute("aria-current", String(b.dataset.iso2 === state.selected)));
+  }
+
+  function bringMapIntoView() {
+    const r = $("mapTile").getBoundingClientRect();
+    if (r.bottom < 140 || r.top > window.innerHeight - 200) {
+      $("mapTile").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function shareLink(c) {
+    if (!/^https?:$/.test(location.protocol)) return null;
+    const p = new URLSearchParams();
+    if (state.visas.size) p.set("visa", [...state.visas].join(","));
+    p.set("country", c.iso2);
+    return `${location.origin}${location.pathname}?${p.toString()}`;
+  }
+
+  function renderInspector(animate) {
+    const body = $("inspBody");
+    const c = state.byIso.get(state.selected);
+    if (!c) {
+      if (sheetTimer) return; // the sheet is still sliding out; its teardown renders the empty state
+      body.innerHTML = `<div class="insp-empty"><p>Select a country on the map, or in the list below, to see its requirement, allowed stay and official source.</p></div>`;
       return;
     }
+    const eff = state.eff.get(c.iso2);
+    const cat = eff.category;
+    const box = cat === "visa_free" ? "ok" : cat === "visa_required" ? "bad" : "";
+    const stay = stayText(c);
+    const gov = c.isOfficialGov;
 
-    const eff = effectiveStatus(country);
-    const wasSheet = el.classList.contains("as-sheet");
-    el.className = "detail" + (wasSheet ? " as-sheet sheet-visible" : "");
+    const unlocked = eff.upgraded
+      ? `<p>Unlocked by your ${esc(refLabel(eff.via))} visa.</p>${eff.rule && eff.rule.conditions ? `<p>${esc(eff.rule.conditions)}</p>` : ""}`
+      : "";
 
-    const stay = country.maxStay ? `${country.maxStay} days` : "See official source";
+    const facts = [["Allowed stay", stay || "See the official source"]];
+    if (eff.upgraded) facts.push(["Passport only", catLabel(c.baseline)]);
 
-    const viaLabel = eff.via
-      ? state.data.referenceVisas.find((v) => v.code === eff.via)?.label || eff.via
-      : null;
-
-    const rows = [
-      ["Requirement", catLabel(eff.category)],
-      ["Allowed stay", stay],
-    ];
-    if (eff.upgraded) rows.push(["Without that visa", catLabel(country.baseline)]);
-
-    el.innerHTML = `
-      <div class="detail-head">
-        <span class="detail-flag">${flagEmoji(country.iso2)}</span>
-        <div class="detail-title">
-          <h2>${country.name}</h2>
-          <span class="detail-sub">${country.iso2}</span>
-        </div>
-        <button class="icon-btn tiny detail-close" id="detailClose" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+    body.innerHTML = `
+      <div class="insp-main">
+      <div class="insp-head">
+        <span class="insp-flag">${flag(c.iso2)}</span>
+        <div class="insp-name"><h2 tabindex="-1" id="inspTitle">${esc(c.name)}</h2><span>${esc(c.iso2)}</span></div>
+        <button type="button" class="icon-btn" id="inspClose" aria-label="Close details"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
-
-      <span class="status-pill status-${eff.category}">
-        <span class="legend-dot" style="background:currentColor"></span>${catLabel(eff.category)}
-      </span>
-
-      ${
-        eff.upgraded
-          ? `<div class="upgrade-note">Unlocked by your ${viaLabel}${
-              eff.rule && eff.rule.conditions ? ` — ${eff.rule.conditions}` : ""
-            }</div>`
-          : ""
-      }
-
-      <dl class="detail-rows">
-        ${rows
-          .map((r) => `<div class="detail-row"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`)
-          .join("")}
-      </dl>
-
-      ${country.note ? `<p class="detail-note">${country.note}</p>` : ""}
-      ${
-        country.overrideReason
-          ? `<p class="detail-note">${country.overrideReason}</p>`
-          : ""
-      }
-
-      <div class="detail-actions">
-        <a class="btn btn-primary" href="${country.official.url}" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          Official requirements
-        </a>
-        <button class="btn" id="detailCopy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          Copy
-        </button>
+      <div class="result ${box}">
+        <h3>${box ? "" : `<span class="dot ${CLS[cat]}"></span>`}${esc(catLabel(cat))}</h3>
+        <p>${esc(TIER_TEXT[cat])}</p>
+        ${unlocked}
       </div>
-      <p class="source-line">${
-        country.isOfficialGov ? country.official.name : `Via ${country.official.name}`
-      }</p>
-    `;
+      <dl class="facts">${facts.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+      ${c.overrideReason ? `<p class="note"><span class="label">Why this is visa required</span>${esc(c.overrideReason)}</p>` : ""}
+      </div>
+      <div class="insp-foot">
+      <div class="insp-actions">
+        <a class="btn btn-primary" href="${esc(c.official.url)}" target="_blank" rel="noopener noreferrer">${gov ? "Check official source" : "Check IATA Travel Centre"}<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button type="button" class="btn btn-secondary btn-sm" id="inspCopy">Copy summary</button>
+      </div>
+      <p class="insp-src">Source: ${esc(c.official.name)}. Updated: ${esc(when(state.data.generated, MONTH_YEAR))}.</p>
+      </div>`;
 
-    $("detailClose").addEventListener("click", deselectCountry);
-    $("detailCopy").addEventListener("click", () => copyCountry(country, eff));
+    $("inspClose").addEventListener("click", deselect);
+    $("inspCopy").addEventListener("click", (e) => copySummary(c, eff, e.currentTarget));
+
+    if (animate && !reduced()) {
+      body.classList.remove("swap");
+      void body.offsetWidth;
+      body.classList.add("swap");
+    }
   }
 
-  function copyCountry(country, eff) {
-    const lines = [
-      `${country.name} — ${catLabel(eff.category)} for Indonesian passport holders`,
-      country.maxStay ? `Allowed stay: ${country.maxStay} days` : null,
-      eff.upgraded
-        ? `Unlocked by: ${
-            state.data.referenceVisas.find((v) => v.code === eff.via)?.label || eff.via
-          }`
-        : null,
-      country.note || null,
-      `Official source: ${country.official.url}`,
-      `Verify before booking — requirements change without notice.`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+  function copySummary(c, eff, btn) {
+    const stay = stayText(c);
+    const link = shareLink(c);
+    const text = [
+      `${c.name}: ${catLabel(eff.category)} for Indonesian passport holders.`,
+      stay ? `Allowed stay: ${stay}.` : null,
+      eff.upgraded ? `Unlocked by: ${refLabel(eff.via)} visa.` : null,
+      `Official source: ${c.official.url}`,
+      link ? `Link: ${link}` : null,
+      "Not legal advice. Confirm with the official source before you travel.",
+    ].filter(Boolean).join("\n");
 
-    const ok = () => showToast(`Copied ${country.name}`);
+    const done = (ok) => {
+      btn.textContent = ok ? "Copied" : "Copy failed, select the text instead";
+      setTimeout(() => { if (btn.isConnected) btn.textContent = "Copy summary"; }, 2000);
+    };
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(lines).then(ok, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
+      navigator.clipboard.writeText(text).then(() => done(true), () => fallbackCopy());
+    } else fallbackCopy();
+
     function fallbackCopy() {
       const ta = document.createElement("textarea");
-      ta.value = lines;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        ok();
-      } catch {
-        showToast("Couldn't copy — select the text manually");
-      }
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
       document.body.removeChild(ta);
+      done(ok);
     }
   }
 
-  let toastTimer = null;
-  function showToast(message) {
-    const toast = $("toast");
-    toast.textContent = message;
-    toast.classList.add("visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
+  /* ================= layers: flyouts, curtain, sheet ================= */
+
+  const FLY = { search: { btn: "searchBtn", panel: "searchPanel" }, menu: { btn: "menuBtn", panel: "menuPanel" } };
+  let curtainTimer = null;
+  let sheetTimer = null;
+
+  function showCurtain(asSheet) {
+    const c = $("curtain");
+    clearTimeout(curtainTimer);
+    c.hidden = false;
+    c.classList.toggle("sheet", asSheet);
+    requestAnimationFrame(() => c.classList.add("on"));
+  }
+  function hideCurtain() {
+    const c = $("curtain");
+    c.classList.remove("on");
+    clearTimeout(curtainTimer);
+    curtainTimer = setTimeout(() => { c.hidden = true; c.classList.remove("sheet"); }, 320);
+  }
+  function lock(on) {
+    document.body.classList.toggle("layer-open", on);
+    $("main").inert = on && state.layer !== "sheet";
+    $("foot").inert = on && state.layer !== "sheet";
   }
 
-  /* ================= recent changes ================= */
+  function openFly(name) {
+    if (state.layer === name) { closeLayer(); return; }
+    if (state.layer) closeLayer(true);
+    state.layer = name;
+    const { btn, panel } = { btn: $(FLY[name].btn), panel: $(FLY[name].panel) };
+    panel.inert = false;
+    panel.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    showCurtain(false);
+    lock(true);
+    if (name === "search") {
+      $("q").value = "";
+      runSearch("");
+      if (finePointer()) setTimeout(() => $("q").focus(), 80);
+    }
+  }
 
-  function renderChanges() {
-    const entries = (state.changelog && state.changelog.entries) || [];
-    if (!entries.length) return;
+  function closeFlyPanel(name, restoreFocus) {
+    const btn = $(FLY[name].btn);
+    const panel = $(FLY[name].panel);
+    const hadFocus = panel.contains(document.activeElement);
+    panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!panel.classList.contains("open")) panel.inert = true; }, 360);
+    if (hadFocus && restoreFocus) btn.focus();
+  }
 
-    const section = $("changes");
-    const list = $("changeList");
-    const byIso = new Map(state.data.countries.map((c) => [c.iso2, c]));
+  /** Close whatever layer is open. `keepCurtain` is used when another layer opens straight after. */
+  function closeLayer(keepCurtain) {
+    const l = state.layer;
+    if (!l) return;
+    if (l === "sheet") { closeSheet(null); return; }
+    state.layer = null;
+    closeFlyPanel(l, !keepCurtain);
+    if (!keepCurtain) { hideCurtain(); lock(false); }
+  }
 
-    const shown = entries.slice(0, 8);
-    list.innerHTML = shown
-      .map((e) => {
-        const country = byIso.get(e.iso2);
-        const name = e.name || (country && country.name) || e.iso2;
-        let detail;
-        if (e.type === "category") {
-          detail = `<span style="color:${catColor(e.from)}">${catLabel(e.from)}</span>
-                    <span class="change-arrow">→</span>
-                    <span style="color:${catColor(e.to)}">${catLabel(e.to)}</span>`;
-        } else if (e.type === "stay") {
-          detail = `Allowed stay ${e.from} → ${e.to} days`;
-        } else {
-          detail = "Newly tracked";
-        }
-        return `<li class="change-item">
-          <span class="change-flag">${flagEmoji(e.iso2)}</span>
-          <span class="change-body">
-            <span class="change-name">${name}</span>
-            <span class="change-detail">${detail}</span>
-          </span>
-          <span class="change-date">${e.date}</span>
-        </li>`;
+  function openSheet() {
+    if (state.layer && state.layer !== "sheet") closeLayer(true);
+    clearTimeout(sheetTimer);
+    sheetTimer = null;
+    state.layer = "sheet";
+    $("inspector").classList.add("open");
+    document.body.classList.add("sheet-open");
+    showCurtain(true);
+    lock(true);
+    const h = $("inspTitle");
+    if (h) setTimeout(() => h.focus({ preventScroll: true }), 60);
+  }
+
+  /** Slide the sheet out, then run `done`. Reopening before the timer fires cancels the teardown. */
+  function closeSheet(done) {
+    const insp = $("inspector");
+    if (state.layer !== "sheet") { if (done) done(); return; }
+    state.layer = null;
+    insp.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    hideCurtain();
+    lock(false);
+    clearTimeout(sheetTimer);
+    const finish = () => { sheetTimer = null; if (done) done(); };
+    if (reduced()) finish(); else sheetTimer = setTimeout(finish, 360);
+    if (lastTrigger && lastTrigger.isConnected && document.contains(lastTrigger)) { try { lastTrigger.focus({ preventScroll: true }); } catch { /* ignore */ } }
+    lastTrigger = null;
+  }
+
+  /* ================= search ================= */
+
+  function buildQuick() {
+    $("quickList").innerHTML = QUICK.filter((iso) => state.byIso.has(iso))
+      .map((iso) => `<li><a href="?country=${iso}" data-iso2="${iso}">${esc(state.byIso.get(iso).name)}<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></li>`).join("");
+  }
+
+  function runSearch(raw) {
+    if (!state.data) return;
+    const q = raw.trim().toLowerCase();
+    $("qClear").hidden = !q;
+    $("quick").hidden = !!q;
+    const list = $("results");
+    if (!q) { list.innerHTML = ""; $("qEmpty").hidden = true; return; }
+    const hits = state.data.countries
+      .filter((c) => c.name.toLowerCase().includes(q) || c.iso2.toLowerCase() === q)
+      .sort((a, b) => {
+        const A = a.name.toLowerCase().startsWith(q) ? 0 : 1;
+        const B = b.name.toLowerCase().startsWith(q) ? 0 : 1;
+        return A - B || a.name.localeCompare(b.name);
       })
-      .join("");
-
-    section.hidden = false;
+      .slice(0, 8);
+    $("qEmpty").hidden = hits.length > 0;
+    list.innerHTML = hits.map((c) => {
+      const eff = state.eff.get(c.iso2);
+      const meta = `${catLabel(eff.category)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
+      return `<li><button type="button" class="res" data-iso2="${c.iso2}"><span class="dest-flag">${flag(c.iso2)}</span><span class="res-name">${esc(c.name)}</span><span class="res-meta">${esc(meta)}</span><span class="dot ${CLS[eff.category]}"></span></button></li>`;
+    }).join("");
   }
 
-  /* ================= provenance ================= */
-
-  function renderProvenance() {
-    const d = state.data;
-    const meta = $("dataMeta");
-    const freshness = $("freshnessText");
-
-    // The dataset is a reviewed snapshot, so state its date plainly rather
-    // than implying a live feed.
-    freshness.textContent = d.generated ? `Reviewed ${d.generated}` : "Sources";
-
-    const govLinked = d.countries.filter((c) => c.isOfficialGov).length;
-    const parts = [
-      `${d.countries.length} destinations tracked, last reviewed ${d.generated}.`,
-      `${govLinked} link directly to a government immigration, e-visa, or foreign-ministry page;`,
-      `the remaining ${d.countries.length - govLinked} fall back to the`,
-      `<a href="${d.fallbackSource.url}" target="_blank" rel="noopener noreferrer">${d.fallbackSource.name}</a>.`,
-    ];
-    meta.innerHTML = parts.join(" ");
+  function pickFromSearch(iso) {
+    const trigger = $("searchBtn");
+    closeLayer();
+    lastTrigger = trigger;
+    select(iso, "search");
   }
 
-  /* ================= events ================= */
+  /* ================= chrome: navigation, keyboard, scroll ================= */
 
-  function bindEvents() {
-    const input = $("countrySearch");
-    const clear = $("searchClear");
+  function initDyslexia() {
+    const sw = $("dysSwitch");
+    const on = lsGet(LS_DYS) === "1";
+    document.documentElement.dataset.dyslexic = on ? "true" : "false";
+    sw.setAttribute("aria-checked", String(on));
+    const toggle = () => {
+      const next = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", String(next));
+      document.documentElement.dataset.dyslexic = next ? "true" : "false";
+      lsSet(LS_DYS, next ? "1" : "0");
+    };
+    sw.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+    sw.closest(".set-row").addEventListener("click", (e) => { if (!sw.contains(e.target)) toggle(); });
+  }
 
-    input.addEventListener("input", () => {
-      state.search = input.value.trim();
-      clear.hidden = !state.search;
-      renderList();
+  function bindChrome() {
+    $("searchBtn").addEventListener("click", () => openFly("search"));
+    $("menuBtn").addEventListener("click", () => openFly("menu"));
+    $("curtain").addEventListener("click", () => { if (state.layer === "sheet") deselect(); else closeLayer(); });
+    $("menuPanel").addEventListener("click", (e) => { if (e.target.closest("a")) closeLayer(); });
+    $("resetBtn").addEventListener("click", reset);
+    $("listAll").addEventListener("click", () => setFilter("all"));
+
+    const q = $("q");
+    q.addEventListener("input", () => runSearch(q.value));
+    $("qClear").addEventListener("click", () => { q.value = ""; runSearch(""); q.focus(); });
+    q.addEventListener("keydown", (e) => {
+      const first = $("results").querySelector(".res");
+      if (e.key === "Enter" && first) { e.preventDefault(); pickFromSearch(first.dataset.iso2); }
+      else if (e.key === "ArrowDown" && first) { e.preventDefault(); first.focus(); }
     });
-    clear.addEventListener("click", () => {
-      input.value = "";
-      state.search = "";
-      clear.hidden = true;
-      renderList();
-      input.focus();
+    $("results").addEventListener("click", (e) => { const b = e.target.closest(".res"); if (b) pickFromSearch(b.dataset.iso2); });
+    $("results").addEventListener("keydown", (e) => {
+      const all = [...$("results").querySelectorAll(".res")];
+      const i = all.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); (all[i + 1] || all[i]).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (i === 0) q.focus(); else all[i - 1].focus(); }
     });
+    $("quickList").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) { e.preventDefault(); pickFromSearch(a.dataset.iso2); } });
 
-    $("sheetBackdrop").addEventListener("click", deselectCountry);
-
-    // Sticky-header hairline appears only once content is behind it.
-    const topbar = $("topbar");
-    const onScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 4);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    $("countryList").addEventListener("click", (e) => { const b = e.target.closest(".dest"); if (b) select(b.dataset.iso2, "list"); });
 
     document.addEventListener("keydown", (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-      if (e.key === "/" && !typing) {
-        e.preventDefault();
-        input.focus();
-        input.select();
-      } else if (e.key === "Escape") {
-        if (state.search && typing) {
-          input.value = "";
-          state.search = "";
-          clear.hidden = true;
-          renderList();
-          input.blur();
-        } else if (state.selectedIso2) {
-          deselectCountry();
-        }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && state.data) { e.preventDefault(); openFly("search"); }
+      else if (e.key === "Escape") {
+        if (state.layer === "sheet") deselect();
+        else if (state.layer) closeLayer();
+        else if (state.selected) deselect();
       }
     });
 
-    // Leaving the mobile breakpoint must not strand the sheet classes.
-    let wasMobile = isMobile();
-    window.addEventListener("resize", () => {
-      const nowMobile = isMobile();
-      if (nowMobile !== wasMobile) {
-        wasMobile = nowMobile;
-        if (!nowMobile) {
-          $("countryDetail").classList.remove("as-sheet", "sheet-visible");
-          $("sheetBackdrop").classList.remove("visible");
-          $("sheetBackdrop").hidden = true;
-          document.body.classList.remove("sheet-open");
-        } else if (state.selectedIso2) {
-          openSheet();
-        }
+    const nav = $("gnav");
+    const top = $("toTop");
+    const onScroll = () => {
+      nav.classList.toggle("is-scrolled", window.scrollY > 4);
+      top.classList.toggle("show", window.scrollY > 700);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }));
+
+    // Crossing the breakpoint with the sheet open must not strand its curtain or scroll lock.
+    compactMQ.addEventListener("change", () => {
+      if (state.layer === "sheet" && !isCompact()) {
+        state.layer = null;
+        $("inspector").classList.remove("open");
+        document.body.classList.remove("sheet-open");
+        hideCurtain();
+        lock(false);
       }
     });
   }
