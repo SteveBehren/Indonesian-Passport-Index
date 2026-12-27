@@ -236,6 +236,7 @@ async function open(browser, opts, errs) {
   const box = (s) => p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; }, s);
   const [cover, mapB, list] = [await box(".cover"), await box("#mapTile"), await box("#destinations")];
   ok("passport left, map centre, list right, tops level", cover.r < mapB.l && mapB.r < list.l && Math.abs(cover.t - list.t) < 2 && Math.abs(mapB.t - list.t) < 2, JSON.stringify([cover, mapB, list]));
+  ok("the bar shows the flag and Passport Index", await p.evaluate(() => { const b = document.querySelector(".gnav-brand"); return b.textContent.trim() === "Passport Index" && b.querySelector("img").naturalWidth > 0; }));
   ok("passport cover image loads", await p.evaluate(() => document.querySelector(".cover").naturalWidth > 0));
   ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()) && !(await p.locator("#legendUp").isVisible()));
   await p.click('.chip[data-visa="US"]');

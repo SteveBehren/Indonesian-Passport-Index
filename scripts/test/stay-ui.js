@@ -130,6 +130,18 @@ const ok = (label, cond, extra = "") => {
     await p.close();
   }
 
+  // Both pages share one column, so nothing shifts sideways when moving between them.
+  for (const width of [1280, 1920, 2560]) {
+    const p = await browser.newPage({ viewport: { width, height: 900 } });
+    const edges = [];
+    for (const file of ["index.html", "stay-calculator.html"]) {
+      await p.goto(new URL(file, process.env.TEST_URL || "http://localhost:8791/index.html").href);
+      edges.push(await p.evaluate(() => { const r = document.querySelector(".explorer, .stay").getBoundingClientRect(); return [document.querySelector(".gnav-brand").getBoundingClientRect().left, r.left, r.right].join(); }));
+    }
+    ok(`${width}px: same margins as Explore`, edges[0] === edges[1], edges.join(" vs "));
+    await p.close();
+  }
+
   ok("no console or page errors", errs.length === 0, errs.slice(0, 3).join(" | "));
   await browser.close();
   console.log(`\n${pass} passed, ${fail} failed`);
