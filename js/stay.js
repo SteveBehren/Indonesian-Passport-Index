@@ -81,13 +81,27 @@
 
     rows.forEach((r, i) => {
       r.lines = [];
+      r.facts = [];
       const say = (text, bad) => r.lines.push({ text, bad: !!bad });
-      if (r.kind === "blank") { say("Add an entry date and an exit date."); return; }
+      if (r.kind === "blank") { say(full.length && !Number.isFinite(openFrom) ? entryText(M.afterTrips(full, visa)) : "Add an entry date and an exit date."); return; }
       if (r.kind === "reversed") { say("The exit date is before the entry date.", true); return; }
+      // Without the earlier exit date the days in between are unknown, so nothing is promised.
+      const a = r.kind === "open" ? r.a : r.trip.a;
+      if (a > openFrom) { r.waiting = true; say("Add the exit date of your earlier trip first. This one depends on it."); return; }
+      const before = full.filter((t) => t.a <= a);
       if (r.kind === "open") {
-        const s = M.longestStay(r.a, full, visa);
-        if (s.days) say(`Leave by ${date(r.a + s.days - 1)}, the last safe day. That is ${days(s.days)}. ${stopText(s.stop, visa)}`);
-        else { r.problem = noStay(r.a, s.stop, visa); say(r.problem, true); }
+        const s = M.longestStay(a, full, visa);
+        if (s.days) {
+          const leave = a + s.days - 1;
+          say(`Leave by ${date(leave)}, the last allowed day. That is ${days(s.days)}. ${stopText(s.stop, visa)}`);
+          r.after = M.afterTrips(before.concat({ a, b: leave }), visa);
+          r.facts = afterFacts(r.after, visa, "Next allowed entry after that");
+        } else {
+          r.problem = noStay(a, s.stop, visa);
+          say(r.problem, true);
+          const n = M.earliestStart(1, a, full, visa);
+          say(n == null ? "No later entry is possible on this visa." : `Next allowed entry: ${date(n)}.`);
+        }
         return;
       }
 
@@ -112,12 +126,27 @@
         }
       } else {
         say(`${days(c.length)}. At most ${c.peak} of 90 used on any day of this trip.`);
+        if (!early) {
+          r.after = M.afterTrips(before, visa);
+          r.facts = afterFacts(r.after, visa, "Next allowed entry");
+        }
       }
-      if (r.trip.a > openFrom) say("An earlier trip has no exit date, so its days are not counted here yet.");
       const j = rows.findIndex((o) => o !== r && o.kind === "full" && o.trip.a < r.trip.b && r.trip.a < o.trip.b);
       if (j >= 0) say(`Overlaps trip ${j + 1}. Shared days count once.`);
     });
     return { rows, full, open: Number.isFinite(openFrom), now };
+  }
+
+  function entryText(after) {
+    return after.next == null ? "No further entry is possible on this visa."
+      : `Next allowed entry: ${date(after.next)}, for up to ${days(after.days)}.`;
+  }
+  /** What a visitor needs after a trip: when they can come back, for how long, and when the full 90 are back. */
+  function afterFacts({ next, days: n, full }, visa, label) {
+    if (next == null) return [[label, "None on this visa"]];
+    const facts = [[label, date(next)], ["Longest stay from that date", days(n)]];
+    if (visa.days === M.LIMIT && n < M.LIMIT) facts.push(["Full 90 days again from", full == null ? "Not on this visa" : date(full)]);
+    return facts;
   }
 
   function stopText(stop, visa) {
@@ -154,6 +183,8 @@
     box.append(...children);
     if (box.innerHTML !== node.innerHTML) node.replaceChildren(...box.childNodes);
   }
+  const factRows = (facts) => facts.map(([k, v]) => { const d = el("div"); d.append(el("dt", "", k), el("dd", "tnum", v)); return d; });
+  function factList(facts) { const dl = el("dl", "facts"); dl.append(...factRows(facts)); return dl; }
   function resultBox(tone, title, lines) {
     const box = el("div", `result ${tone}`);
     box.append(el("h3", "", title), ...lines.filter(Boolean).map((t) => el("p", "", t)));
@@ -195,12 +226,11 @@
 
     res.rows.forEach((r, i) => {
       const li = $("trips").children[i];
-      fill(li.querySelector(".trip-out"), r.lines.map((l) => el("p", l.bad ? "is-bad" : "", l.text)));
+      fill(li.querySelector(".trip-out"), r.lines.map((l) => el("p", l.bad ? "is-bad" : "", l.text)).concat(r.facts.length ? [factList(r.facts)] : []));
       li.querySelector('[data-k="out"]').setAttribute("aria-invalid", String(r.kind === "reversed"));
     });
 
     renderVerdict(res, visa);
-    renderPlan(res, visa);
   }
 
   function renderVerdict({ rows, full, open, now }, visa) {
@@ -216,7 +246,7 @@
     } else if (!full.length && !open) {
       box = resultBox("", "No trips yet", ["Add your first trip to start the count."]);
     } else if (open) {
-      const r = rows.find((x) => x.kind === "open");
+      const r = rows.find((x) => x.kind === "open" && !x.waiting);
       box = resultBox("ok", "Within the limit", [r.lines[0].text]);
     } else {
       box = resultBox("ok", "No overstay", [visa.until == null && visa.days === M.LIMIT
@@ -235,52 +265,17 @@
       M.daySet(full.concat(soFar)).forEach((d) => { if ((visa.from == null || d >= visa.from) && (visa.until == null || d <= visa.until)) all++; });
       facts.push(["Visa days used or planned", `${all} of ${visa.days}`]);
     }
+    // The answer after the last trip on the list, repeated here so it is always in view.
+    const last = rows.filter((r) => r.after).sort((x, y) => (y.trip ? y.trip.a : y.a) - (x.trip ? x.trip.a : x.a))[0];
+    if (last && !bad.length && reversed < 0 && !rows.some((r) => r.waiting)) facts.unshift(...last.facts);
     const meter = el("div", `meter${n > M.LIMIT ? " is-over" : ""}`);
     meter.setAttribute("aria-hidden", "true");
     const bar = el("i");
     bar.style.width = `${Math.min(100, (n / M.LIMIT) * 100)}%`;
     meter.append(bar);
-    fill($("facts"), facts.map(([k, v]) => { const d = el("div"); d.append(el("dt", "", k), el("dd", "tnum", v)); return d; }));
+    fill($("facts"), factRows(facts));
     const old = $("facts").parentNode.querySelector(".meter");
     if (old) old.replaceWith(meter); else $("facts").before(meter);
-  }
-
-  let planned = null; // the trip the button adds
-
-  /** Plans start after the last trip on the list, or today when that is later. */
-  function defaultPlanEntry() {
-    const ends = state.trips.map((t) => M.toDay(t.out)).filter((d) => d != null);
-    $("planEntry").value = M.toISO(Math.max(today(), ...ends.map((d) => d + 1)));
-  }
-
-  function renderPlan({ full, open }, visa) {
-    planned = null;
-    const start = M.toDay($("planEntry").value);
-    const cap = Math.min(M.LIMIT, visa.days);
-    const want = wholeNumber($("planDays").value, cap);
-    let out;
-    if (open) out = [el("p", "hint", "Add an exit date to every trip first. The plan depends on when you leave.")];
-    else if (start == null) out = [el("p", "hint", "Choose an entry date.")];
-    else {
-      const s = M.longestStay(start, full, visa);
-      const lines = s.days
-        ? [`You can stay until ${date(start + s.days - 1)}. ${stopText(s.stop, visa)}`]
-        : [noStay(start, s.stop, visa)];
-      if (want == null) lines.push(`Enter a number of days from 1 to ${cap}.`);
-      else {
-        const at = s.days >= want ? start : M.earliestStart(want, start, full, visa);
-        if (at === start) lines.push(`Your ${days(want)} fit. Leave by ${date(start + want - 1)}.`);
-        else if (at != null) lines.push(`Your ${days(want)} do not fit on this date. The earliest start is ${date(at)}.`);
-        else lines.push(`Your ${days(want)} do not fit before your visa runs out.`);
-        if (at != null) planned = { a: at, b: at + want - 1 };
-      }
-      const fits = planned && planned.a === start;
-      out = [resultBox(fits ? "ok" : "", s.days ? `Up to ${days(s.days)}` : "No stay on this date", lines)];
-    }
-    fill($("plan"), out);
-    const btn = $("planAdd");
-    btn.hidden = !planned;
-    if (planned) btn.textContent = planned.a === start ? "Add this trip" : `Add trip from ${date(planned.a)}`;
   }
 
   /* ================= events ================= */
@@ -316,21 +311,6 @@
       $(id).addEventListener("input", (e) => { state.visa[k] = e.target.value; changed(); });
     });
 
-    $("planEntry").addEventListener("input", render);
-    $("planDays").addEventListener("input", render);
-    $("planAdd").addEventListener("click", () => {
-      if (!planned) return;
-      const t = { in: M.toISO(planned.a), out: M.toISO(planned.b) };
-      state.trips = state.trips.filter((x) => x.in || x.out).concat(t);
-      sortTrips();
-      buildTrips();
-      $("planEntry").value = M.toISO(planned.b + 1);
-      changed();
-      const i = state.trips.indexOf(t);
-      $(`in${i}`).focus({ preventScroll: true });
-      $("trips").children[i].scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
-    });
-
     // Clearing cannot be undone, so the button asks once, in place.
     const clear = $("clearBtn");
     const calm = () => { delete clear.dataset.sure; clear.textContent = "Clear all"; };
@@ -341,7 +321,6 @@
       state.trips = [{ in: "", out: "" }];
       state.visa = blankVisa();
       ["From", "Until", "Days"].forEach((k) => { $(`visa${k}`).value = state.visa[k.toLowerCase()]; });
-      defaultPlanEntry();
       buildTrips();
       changed();
     });
@@ -408,7 +387,6 @@
 
   bindChrome();
   load();
-  defaultPlanEntry();
   bindCalculator();
   start();
   $("stay").hidden = false;

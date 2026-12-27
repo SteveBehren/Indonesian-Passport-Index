@@ -51,11 +51,12 @@ appears in the site's **Recent policy changes** section automatically.
 
 ## Stay Calculator
 
-`stay-calculator.html` counts Schengen days for a type C, multiple-entry visa. Visitors add past and planned trips and see any overstay, the last safe exit date, and when a stay of a given length fits. Visa dates and a sticker with fewer than 90 days are optional.
+`stay-calculator.html` counts Schengen days for a type C, multiple-entry visa. Visitors add past and planned trips in one list and see any overstay, the last allowed exit date, and after each trip the next allowed entry, how long that stay can be, and when the full 90 days are available again. Visa dates and a sticker with fewer than 90 days are optional.
 
-The arithmetic is in `js/stay-math.js`, separate from the page (`js/stay.js`), and follows three rules:
+The arithmetic is in `js/stay-math.js`, separate from the page (`js/stay.js`), and follows these rules:
 
 - At most 90 days in the 180 days ending on each day of stay, with the entry and exit days both counted (Regulation (EU) 2016/399, Article 6).
+- It follows that 90 days outside always restores the full 90. Fewer days outside can be enough when older trips drop out of the 180 days.
 - A duration of stay below 90 is a total for the whole visa and does not renew (Regulation (EC) 810/2009, Annex VII).
 - The holder leaves by the last valid date.
 

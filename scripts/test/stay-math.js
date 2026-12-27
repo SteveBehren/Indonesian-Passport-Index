@@ -52,6 +52,13 @@ eq("a fresh traveller gets 90 days", M.longestStay(D("2027-05-01"), [], FULL), {
   eq("a stay ends where the next trip starts", M.longestStay(D("2027-06-20"), [later], FULL), { days: 11, stop: "next" });
 }
 
+{
+  const show = (r) => [iso(r.next), r.days, iso(r.full)];
+  eq("90 days in, then 90 full days out, then 90 again", show(M.afterTrips([T("2027-01-01", "2027-03-31")], FULL)), ["2027-06-30", 90, "2027-06-30"]);
+  eq("50 days in: 40 left from the next day, all 90 after 90 days out", show(M.afterTrips([T("2027-01-01", "2027-02-19")], FULL)), ["2027-02-20", 40, "2027-05-21"]);
+  eq("60 in, a week out, 60 in is an overstay", iso(M.checkTrip(T("2027-03-09", "2027-05-07"), [T("2027-01-01", "2027-03-01"), T("2027-03-09", "2027-05-07")], FULL).firstBad), "2027-04-08");
+}
+
 console.log("\n[3] the visa sticker");
 {
   const visa = { days: 90, from: D("2027-01-01"), until: D("2027-06-30") };
@@ -88,11 +95,14 @@ console.log("\n[4] random trips against a naive reading of the regulation");
   };
   const expand = (ts) => ts.flatMap((t) => Array.from({ length: t.b - t.a + 1 }, (_, i) => t.a + i));
   const base = D("2027-01-01");
+  let reset = null; // 90 days outside must restore the full 90, whatever came before
   let mismatch = null, checked = 0, overs = 0;
   for (let i = 0; i < 400 && !mismatch; i++) {
     const trips = Array.from({ length: 1 + rnd(4) }, () => { const a = base + rnd(380); return { a, b: a + rnd(70) }; });
     const visa = { days: rnd(3) ? 90 : 10 + rnd(79), from: rnd(2) ? base + rnd(40) : null, until: rnd(2) ? base + 200 + rnd(300) : null };
     const days = expand(trips);
+    const back = Math.max(...trips.map((t) => t.b)) + 91;
+    if (M.longestStay(back, trips, FULL).days !== 90) reset = { trips, back };
     for (const t of trips) {
       const got = M.checkTrip(t, trips, visa).firstBad;
       let want = null;
@@ -122,6 +132,7 @@ console.log("\n[4] random trips against a naive reading of the regulation");
       if (got !== want) mismatch = { kind: "longestStay", s, trips, visa, got, want };
     }
   }
+  eq("90 days outside always restores the full 90 (400 random histories)", reset, null);
   eq(`${checked} comparisons agree, ${overs} of them overstays`, mismatch, null);
 }
 

@@ -120,5 +120,20 @@
     return null;
   }
 
-  return { LIMIT, WINDOW, toDay, toISO, daySet, used, checkTrip, longestStay, earliestStart };
+  /**
+   * After the last of `trips`: the next allowed entry and how long that stay can be,
+   * and the first date the full 90 days are available again. Null when the visa rules it out.
+   * 90 days outside always restores the full 90; it comes sooner when older trips drop out first.
+   */
+  function afterTrips(trips, visa) {
+    const from = Math.max(...trips.map((t) => t.b)) + 1;
+    const next = earliestStart(1, from, trips, visa);
+    return {
+      next,
+      days: next == null ? 0 : longestStay(next, trips, visa).days,
+      full: visa.days < LIMIT ? null : earliestStart(LIMIT, from, trips, visa),
+    };
+  }
+
+  return { afterTrips, LIMIT, WINDOW, toDay, toISO, daySet, used, checkTrip, longestStay, earliestStart };
 });

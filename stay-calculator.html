@@ -76,7 +76,7 @@
       <header class="intro">
         <p class="label">Schengen visa, type C</p>
         <h1>Know when you have to leave</h1>
-        <p class="lead">A multiple-entry visa allows 90 days in any 180-day period, whether it is valid for three months or five years. Add your trips to see where you stand.</p>
+        <p class="lead">Plan your Schengen trips, with the day you have to leave and the day you can come back. Use all 90 days and you wait 90 days outside before you can return.</p>
       </header>
 
       <noscript><p class="noscript">The calculator needs JavaScript. Turn it on, or use the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">European Commission calculator</a>.</p></noscript>
@@ -88,20 +88,9 @@
               <h2 id="tripsTitle">Your trips</h2>
               <button type="button" class="pill" id="clearBtn">Clear all</button>
             </div>
-            <p>Include every Schengen trip from the last 180 days, then the ones you are planning. In Schengen now? Leave the exit date empty.</p>
+            <p>Add past and planned trips together, starting with any from the last 180 days. Enter only an entry date to see how long you can stay.</p>
             <ol class="trips" id="trips"></ol>
             <button type="button" class="btn btn-secondary btn-sm" id="addBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add trip</button>
-          </section>
-
-          <section class="tile" aria-labelledby="visaTitle">
-            <h2 id="visaTitle">Your visa</h2>
-            <p>Optional. Copy these from the visa sticker to check its dates and days as well.</p>
-            <div class="fields fields-3">
-              <div class="field"><label for="visaFrom">Valid from</label><input type="date" id="visaFrom" min="2000-01-01" max="2099-12-31" /></div>
-              <div class="field"><label for="visaUntil">Valid until</label><input type="date" id="visaUntil" min="2000-01-01" max="2099-12-31" /></div>
-              <div class="field"><label for="visaDays">Duration of stay, days</label><input type="number" id="visaDays" min="1" max="90" step="1" inputmode="numeric" value="90" /></div>
-            </div>
-            <p class="hint" id="visaHint" role="status"></p>
           </section>
         </div>
 
@@ -112,14 +101,15 @@
             <dl class="facts" id="facts"></dl>
           </section>
 
-          <section class="tile" aria-labelledby="planTitle">
-            <h2 id="planTitle">Plan a stay</h2>
-            <div class="fields">
-              <div class="field"><label for="planEntry">Entry date</label><input type="date" id="planEntry" min="2000-01-01" max="2099-12-31" /></div>
-              <div class="field"><label for="planDays">Days you want</label><input type="number" id="planDays" min="1" max="90" step="1" inputmode="numeric" value="14" /></div>
+          <section class="tile" aria-labelledby="visaTitle">
+            <h2 id="visaTitle">Your visa</h2>
+            <p>Optional. Copy these from the visa sticker to check its dates and days as well.</p>
+            <div class="fields fields-visa">
+              <div class="field"><label for="visaFrom">Valid from</label><input type="date" id="visaFrom" min="2000-01-01" max="2099-12-31" /></div>
+              <div class="field"><label for="visaUntil">Valid until</label><input type="date" id="visaUntil" min="2000-01-01" max="2099-12-31" /></div>
+              <div class="field"><label for="visaDays">Duration of stay, days</label><input type="number" id="visaDays" min="1" max="90" step="1" inputmode="numeric" value="90" /></div>
             </div>
-            <div id="plan" role="status"></div>
-            <button type="button" class="btn btn-primary btn-sm" id="planAdd" hidden></button>
+            <p class="hint" id="visaHint" role="status"></p>
           </section>
           <p class="caption">Your entries are saved in this browser only and never leave this device.</p>
         </div>
@@ -131,12 +121,16 @@
     <div class="wrap">
       <p class="label">The rule</p>
       <h2>How the days are counted</h2>
-      <p class="lead">The window moves with you. There is no reset on 1 January or when you leave.</p>
+      <p class="lead">Leaving does not reset the count. Time outside does.</p>
 
-      <div class="grid3">
+      <div class="grid3 grid2">
         <div class="tile tile-alt">
-          <h3>Look back 180 days</h3>
-          <p>On each day of your stay, count the days you spent in Schengen over the 180 days ending that day. The total can never pass 90. Your entry day and your exit day both count.</p>
+          <h3>90 days in, 90 days out</h3>
+          <p>Stay 90 days in one visit and you spend the next 90 days outside. After 90 days outside, the full 90 are always available again. Your entry day and your exit day both count as days inside.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>Shorter trips add up</h3>
+          <p>The 90 days are not a fresh allowance for each visit. On every day of a stay, all your days in Schengen over the 180 days ending that day are added together, and the total can never pass 90.</p>
         </div>
         <div class="tile tile-alt">
           <h3>One count, 29 countries</h3>

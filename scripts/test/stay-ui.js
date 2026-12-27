@@ -34,7 +34,9 @@ const ok = (label, cond, extra = "") => {
   await trip(p, 0, "2026-11-01", "2026-12-20"); // 50 days
   await has("a trip inside the limit", p, "#verdict", /No overstay/);
   await has("days used up to today", p, "#facts", /50 of 90/);
+  await has("next allowed entry and the days left", p, "#out-text0", /Next allowed entry\s+21 December 2026\s+Longest stay from that date\s+40 days\s+Full 90 days again from\s+21 March 2027/);
   await p.click("#addBtn");
+  await has("an empty row says when you can come back", p, "#out-text1", /Next allowed entry: 21 December 2026, for up to 40 days/);
   ok("the new row takes focus", await p.evaluate(() => document.activeElement.id === "in1"));
   await trip(p, 1, "2027-01-10", "2027-02-28"); // 50 more
   await has("the overstay is named", p, "#verdict", /Trip 2 breaks a limit/);
@@ -77,17 +79,21 @@ const ok = (label, cond, extra = "") => {
   await has("rejects crossed dates", p, "#visaHint", /before the valid from/);
   await p.close();
 
-  console.log("\n[5] planning");
-  p = await open({ viewport: { width: 1440, height: 900 } }, JSON.stringify({ trips: [{ in: "2026-10-01", out: "2026-12-09" }], visa: {} })); // 70 days
-  ok("starts from today when every trip is in the past", (await p.inputValue("#planEntry")) === "2026-12-27");
-  await p.fill("#planEntry", "2027-01-05");
-  await p.fill("#planDays", "14");
-  await has("20 days left", p, "#plan", /Up to 20 days[\s\S]*until 24 January 2027[\s\S]*14 days fit/);
-  await p.fill("#planDays", "60");
-  await has("a longer stay gets its earliest date", p, "#plan", /earliest start is \d+ \w+ 2027/);
-  await p.click("#planAdd");
-  await has("adding it produces a trip with no overstay", p, "#verdict", /No overstay/);
-  ok("as trip 2", (await p.locator(".trip").count()) === 2 && (await p.inputValue("#in1")) !== "");
+  console.log("\n[5] planning several trips in the same box");
+  p = await open({ viewport: { width: 1440, height: 900 } });
+  ok("one box, no separate planner", (await p.locator("#planEntry").count()) === 0);
+  await trip(p, 0, "2027-01-01");
+  await has("an entry date alone gives the last day and the way back", p, "#out-text0", /Leave by 31 March 2027[\s\S]*30 June 2027[\s\S]*90 days/);
+  await p.fill("#out0", "2027-03-31");
+  await has("90 days in, 90 out: next entry in the result", p, "#facts", /Next allowed entry\s+30 June 2027\s+Longest stay from that date\s+90 days/);
+  await p.click("#addBtn");
+  await trip(p, 1, "2027-04-07");
+  await has("returning a week later is refused, with the right date", p, "#out-text1", /no days left on 7 April 2027[\s\S]*Next allowed entry: 30 June 2027/);
+  await trip(p, 1, "2027-06-30", "2027-09-27");
+  await has("returning after 90 days outside is fine", p, "#verdict", /No overstay/);
+  await has("and the chain continues", p, "#out-text1", /Next allowed entry\s+27 December 2027/);
+  await p.fill("#out0", "");
+  await has("a later trip waits for the earlier exit date", p, "#out-text1", /exit date of your earlier trip/);
   await p.close();
 
   console.log("\n[6] navigation and damaged data");
@@ -108,6 +114,11 @@ const ok = (label, cond, extra = "") => {
       const b = [".gnav-brand", ".gnav-links", ".gnav-tools"].map((s) => document.querySelector(s).getBoundingClientRect()).filter((r) => r.width);
       return b.every((r, i) => !i || r.left >= b[i - 1].right + 12);
     }));
+    await trip(p, 0, "2027-06-01");
+    ok(`${name}: results stay on one line inside their box`, await p.evaluate(() => [...document.querySelectorAll(".facts dd")].every((d) => {
+      const r = d.getBoundingClientRect(), box = d.closest(".facts").getBoundingClientRect();
+      return r.height < 30 && r.right <= box.right + 1;
+    })));
     if (name === "phone") {
       await p.tap("#menuBtn");
       await p.waitForTimeout(500);
