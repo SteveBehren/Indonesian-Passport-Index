@@ -16,13 +16,14 @@ const runs = [
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   let total = 0;
   for (const [name, o] of runs) {
-    for (const state of ['page', 'selected', 'search', 'menu', 'stay', 'stay menu']) {
+    for (const state of ['page', 'selected', 'full', 'search', 'menu', 'stay', 'stay menu']) {
       const q = state === 'selected' ? '?country=JP&visa=US' : '?visa=US';
       const p = await b.newPage(o);
       const stay = state.startsWith('stay');
       if (stay) await p.addInitScript(() => localStorage.setItem('ipi-stay', JSON.stringify({ trips: [{ in: '2027-01-01', out: '2027-02-28' }, { in: '2027-03-10', out: '2027-05-01' }], visa: { days: '80' } })));
       await p.goto(stay ? new URL('stay-calculator.html', SITE).href : SITE + q, { waitUntil: 'load' });
       await p.waitForTimeout(1200);
+      if (state === 'full') { await p.click('#fullBtn'); await p.waitForTimeout(500); }
       if (state === 'search') { await p.click('#searchBtn'); await p.waitForTimeout(700); await p.fill('#q', 'ja'); await p.waitForTimeout(300); }
       if (state.endsWith('menu')) { await p.click('#menuBtn'); await p.waitForTimeout(700); }
       await p.addScriptTag({ content: axeSrc });

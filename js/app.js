@@ -46,6 +46,9 @@
     eff: new Map(),
     visas: new Set(),
     filter: "all",
+    onlyUp: false, // show only destinations a second visa improves
+    listQ: "",
+    full: false, // map open full screen
     selected: null,
     layer: null, // "search" | "menu" | "sheet" | null
     zoomK: 1,
@@ -112,6 +115,8 @@
     state.eff.forEach((e) => c[e.category]++);
     return c;
   }
+  const upgrades = () => [...state.eff.values()].filter((e) => e.upgraded).length;
+  const shown = (eff) => (state.filter === "all" || eff.category === state.filter) && (!state.onlyUp || eff.upgraded);
   const stayText = (c) => (c.maxStay ? `${c.maxStay} days` : null);
 
   /* ================= init ================= */
@@ -153,7 +158,9 @@
   /** Central re-render after anything that changes what the data shows. */
   function update() {
     computeEff();
+    if (!upgrades()) state.onlyUp = false;
     renderHero();
+    renderGlance();
     renderSeg();
     paintMap();
     renderList();
@@ -197,10 +204,28 @@
       : `${open} of ${c.all} destinations need no embassy visa. Add a visa you already hold to see what it unlocks.`;
   }
 
+  /** The panel beside the passport, the share bar, and every "upgraded" count. */
+  function renderGlance() {
+    const c = counts();
+    const up = upgrades();
+    const open = c.all - c.visa_required;
+    const rows = [["No embassy visa", `${open} of ${c.all}`], ["Share of destinations", `${Math.round((open / c.all) * 100)}%`]];
+    if (state.visas.size) rows.push(["Upgraded by your visas", String(up)]);
+    rows.push(["Updated", when(state.data.generated, MONTH_YEAR)]);
+    $("glance").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="tnum">${esc(v)}</dd></div>`).join("");
+    $("split").innerHTML = CATS.map((k) => `<i class="${CLS[k]}" style="flex-grow:${c[k]}"></i>`).join("");
+    $("legendUp").hidden = !up;
+    $("legendUpN").textContent = `Upgraded: ${up}`;
+    $("upBtn").hidden = !up;
+    $("upBtn").textContent = `Upgraded ${up}`;
+    $("upBtn").setAttribute("aria-pressed", String(state.onlyUp));
+  }
+
   function buildLegend() {
     $("legend").innerHTML =
       CATS.map((k) => `<li><span class="dot ${CLS[k]}"></span>${esc(catLabel(k))}</li>`).join("") +
-      `<li><span class="dot home"></span>Indonesia</li>`;
+      `<li><span class="dot home"></span>Indonesia</li>` +
+      `<li id="legendUp" hidden><span class="dot ring"></span><span id="legendUpN"></span></li>`;
   }
 
   function renderStatic() {
@@ -378,7 +403,7 @@
 
   function renderReset() {
     wrapChips();
-    const touched = state.filter !== "all" || state.visas.size > 0 || state.selected || state.zoomK > 1.001;
+    const touched = state.filter !== "all" || state.onlyUp || state.listQ || state.visas.size > 0 || state.selected || state.zoomK > 1.001;
     $("resetBtn").hidden = !touched;
   }
   function wrapChips() {
@@ -387,6 +412,8 @@
 
   function reset() {
     state.filter = "all";
+    state.onlyUp = false;
+    state.listQ = $("listQ").value = "";
     state.visas.clear();
     lsSet(LS_VISAS, "[]");
     state.zoomK = 1;
@@ -403,7 +430,7 @@
   function buildMap() {
     const well = $("mapWell");
     if (!state.world) {
-      well.innerHTML = `<p class="insp-empty">The map could not load. The destinations list below has everything the map shows.</p>`;
+      well.innerHTML = `<p class="insp-empty">The map could not load. The destinations list has everything the map shows.</p>`;
       return;
     }
     const svg = d3.select("#worldMap");
@@ -489,18 +516,23 @@
       if (iso === HOME) cls.push("is-home");
       else if (eff) {
         cls.push("pick", `c-${CLS[eff.category]}`);
-        if (state.filter !== "all" && eff.category !== state.filter) cls.push("dim");
+        if (eff.upgraded) cls.push("up");
+        if (!shown(eff)) cls.push("dim");
       }
       if (iso === state.selected) cls.push("is-selected");
-      nodes.forEach((node) => node.setAttribute("class", cls.join(" ")));
+      nodes.forEach((node) => {
+        node.setAttribute("class", cls.join(" "));
+        if (eff && eff.upgraded) node.parentNode.appendChild(node); // its outline sits above the neighbours
+      });
     });
+    raiseSelected();
   }
 
   function showTip(event, iso) {
     const c = state.byIso.get(iso);
     const eff = state.eff.get(iso);
     const tip = $("tip");
-    tip.innerHTML = `<b>${esc(c.name)}</b> <span>${esc(catLabel(eff.category))}${c.maxStay ? `, ${c.maxStay} days` : ""}</span>`;
+    tip.innerHTML = `<b>${esc(c.name)}</b> <span>${esc(catLabel(eff.category))}${c.maxStay ? `, ${c.maxStay} days` : ""}${eff.upgraded ? `. Upgraded by your ${esc(refLabel(eff.via))} visa` : ""}</span>`;
     tip.hidden = false;
     moveTip(event);
   }
@@ -519,8 +551,9 @@
   function renderList() {
     const scroller = $("listScroll");
     const keep = scroller.scrollTop;
+    const q = state.listQ.trim().toLowerCase();
     const items = state.data.countries
-      .filter((c) => state.filter === "all" || state.eff.get(c.iso2).category === state.filter)
+      .filter((c) => shown(state.eff.get(c.iso2)) && (!q || c.name.toLowerCase().includes(q) || c.iso2.toLowerCase() === q))
       .sort((a, b) => a.name.localeCompare(b.name));
 
     const letters = new Set();
@@ -531,15 +564,16 @@
       let head = "";
       if (L !== last && /[A-Z]/.test(L)) { last = L; letters.add(L); head = `<li class="clist-letter" data-letter="${L}" aria-hidden="true">${L}</li>`; }
       const meta = `${catLabel(eff.category)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
-      return head + `<li><button type="button" class="dest${eff.upgraded ? " up" : ""}" data-iso2="${c.iso2}" aria-current="${c.iso2 === state.selected}"><span class="dest-flag">${flag(c.iso2)}</span><span class="dest-main"><span class="dest-name">${esc(c.name)}</span><span class="dest-meta"><span class="dot ${CLS[eff.category]}"></span>${esc(meta)}</span></span></button></li>`;
+      return head + `<li><button type="button" class="dest${eff.upgraded ? " up" : ""}" data-iso2="${c.iso2}" aria-current="${c.iso2 === state.selected}"><span class="dest-flag">${flag(c.iso2)}</span><span class="dest-main"><span class="dest-name">${esc(c.name)}</span><span class="dest-meta"><span class="dot ${CLS[eff.category]}"></span>${esc(meta)}</span>${eff.upgraded ? `<span class="dest-meta">With your ${esc(refLabel(eff.via))} visa</span>` : ""}</span>${eff.upgraded ? `<span class="up-tag">Upgraded</span>` : ""}</button></li>`;
     }).join("");
 
-    $("countryList").innerHTML = html || `<li class="list-empty">No destinations in this group.</li>`;
+    $("countryList").innerHTML = html || `<li class="list-empty">No destination matches.</li>`;
     scroller.scrollTop = keep;
 
-    const total = state.data.countries.length;
-    $("listTitle").textContent = state.filter === "all" ? `All ${total} destinations` : `${items.length} destinations: ${catLabel(state.filter)}`;
-    $("listAll").hidden = state.filter === "all";
+    const plain = state.filter === "all" && !state.onlyUp && !q;
+    $("listTitle").textContent = plain ? `All ${items.length} destinations`
+      : `${items.length} ${items.length === 1 ? "destination" : "destinations"}${state.filter === "all" ? "" : `: ${catLabel(state.filter)}`}`;
+    $("listAll").hidden = plain;
     $("azRail").hidden = items.length < 16; // a short list does not need an index, and 26 letters would not fit
     buildRail(letters);
   }
@@ -595,23 +629,43 @@
     renderReset();
     syncUrl();
     if (isCompact()) openSheet();
-    else if (via === "list" || via === "search") bringMapIntoView();
+    else if (via === "list" || via === "search") { const h = $("inspTitle"); if (h) h.focus({ preventScroll: true }); }
+    if (!isCompact() && !state.full && (via === "list" || via === "search")) bringMapIntoView();
   }
 
   function deselect() {
+    const was = state.selected;
     state.selected = null;
     markSelected();
     renderReset();
     syncUrl();
     // On phones the sheet must finish sliding out before its content is swapped for the empty state.
     if (state.layer === "sheet") closeSheet(() => renderInspector(false));
-    else renderInspector(false);
+    else {
+      const hadFocus = $("inspector").contains(document.activeElement);
+      renderInspector(false);
+      // The list takes its place back, so focus returns to the row it was opened from.
+      if (hadFocus && !state.full) {
+        const row = $("countryList").querySelector(`.dest[data-iso2="${was}"]`);
+        if (row) row.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  /** On large screens the details cover the list, so the list must leave the tab order. */
+  function syncSide() {
+    $("inspector").classList.toggle("has-sel", !!state.selected);
+    $("destinations").inert = state.full || (!!state.selected && !isCompact());
   }
 
   function markSelected() {
     state.paths.forEach((nodes, iso) => nodes.forEach((n) => n.classList.toggle("is-selected", iso === state.selected)));
-    (state.paths.get(state.selected) || []).forEach((n) => n.parentNode && n.parentNode.appendChild(n)); // draw the outline above its neighbours
+    raiseSelected();
     $("countryList").querySelectorAll(".dest").forEach((b) => b.setAttribute("aria-current", String(b.dataset.iso2 === state.selected)));
+  }
+
+  function raiseSelected() {
+    (state.paths.get(state.selected) || []).forEach((n) => n.parentNode && n.parentNode.appendChild(n)); // draw the outline above its neighbours
   }
 
   function bringMapIntoView() {
@@ -632,9 +686,10 @@
   function renderInspector(animate) {
     const body = $("inspBody");
     const c = state.byIso.get(state.selected);
+    syncSide();
     if (!c) {
       if (sheetTimer) return; // the sheet is still sliding out; its teardown renders the empty state
-      body.innerHTML = `<div class="insp-empty"><p>Select a country on the map, or in the list below, to see its requirement, allowed stay and official source.</p></div>`;
+      body.innerHTML = `<div class="insp-empty"><p>Select a country on the map, or in the list, to see its requirement, allowed stay and official source.</p></div>`;
       return;
     }
     const eff = state.eff.get(c.iso2);
@@ -740,7 +795,7 @@
   function lock(on) {
     document.body.classList.toggle("layer-open", on);
     $("main").inert = on && state.layer !== "sheet";
-    $("foot").inert = on && state.layer !== "sheet";
+    $("foot").inert = state.full || (on && state.layer !== "sheet");
   }
 
   function openFly(name) {
@@ -809,6 +864,40 @@
     lastTrigger = null;
   }
 
+  /* ================= full-screen map ================= */
+
+  // The page fills the window through CSS, so this works where browsers have no
+  // full-screen mode for page elements (iPhone). Where they do, the browser's bars go too.
+  // The visa chips move into the map tile, so a visa can be switched on while looking at the map.
+  function setFull(on) {
+    if (state.full === on) return;
+    state.full = on;
+    document.body.classList.toggle("map-full", on);
+    [$("gnav"), $("passport"), $("sources"), $("foot"), $("split"), $("seg"), document.querySelector(".intro"), $("toTop")].forEach((n) => { n.inert = on; });
+    if (on) $("mapTile").insertBefore($("visaRow"), $("mapWell"));
+    else $("explore").before($("visaRow"));
+    syncSide();
+    const btn = $("fullBtn");
+    btn.setAttribute("aria-label", on ? "Close the full-screen map" : "Open the map full screen");
+    btn.title = on ? "Close full screen" : "Full screen";
+    btn.querySelector("use").setAttribute("href", on ? "#i-close" : "#i-full");
+    hideTip();
+    if (state.mapReady) {
+      // On an upright phone the whole world is a thin strip, so the map opens closer in, on Indonesia.
+      const r = $("mapWell").getBoundingClientRect();
+      const home = state.paths.get(HOME);
+      if (on && home && r.height > r.width) {
+        const b = home[0].getBBox();
+        state.svg.call(state.zoom.transform, d3.zoomIdentity);
+        state.svg.call(state.zoom.scaleTo, 2.4);
+        state.svg.call(state.zoom.translateTo, b.x + b.width / 2, b.y + b.height / 2);
+      } else if (!on) state.svg.call(state.zoom.transform, d3.zoomIdentity);
+    }
+    const root = document.documentElement;
+    if (on && root.requestFullscreen) root.requestFullscreen().then(() => { if (!state.full && document.fullscreenElement) document.exitFullscreen(); }, () => { /* the CSS version is already showing */ });
+    else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
   /* ================= search ================= */
 
   function buildQuick() {
@@ -869,7 +958,16 @@
     $("curtain").addEventListener("click", () => { if (state.layer === "sheet") deselect(); else closeLayer(); });
     $("menuPanel").addEventListener("click", (e) => { if (e.target.closest("a")) closeLayer(); });
     $("resetBtn").addEventListener("click", reset);
-    $("listAll").addEventListener("click", () => setFilter("all"));
+    $("listAll").addEventListener("click", () => {
+      state.onlyUp = false;
+      state.listQ = $("listQ").value = "";
+      state.filter = "all";
+      update();
+    });
+    $("upBtn").addEventListener("click", () => { state.onlyUp = !state.onlyUp; update(); $("listScroll").scrollTop = 0; });
+    $("listQ").addEventListener("input", (e) => { if (!state.data) return; state.listQ = e.target.value; renderList(); renderReset(); $("listScroll").scrollTop = 0; });
+    $("fullBtn").addEventListener("click", () => setFull(!state.full));
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
 
     const q = $("q");
     q.addEventListener("input", () => runSearch(q.value));
@@ -893,11 +991,12 @@
 
     document.addEventListener("keydown", (e) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
-      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && state.data) { e.preventDefault(); openFly("search"); }
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && state.data) { e.preventDefault(); setFull(false); openFly("search"); }
       else if (e.key === "Escape") {
         if (state.layer === "sheet") deselect();
         else if (state.layer) closeLayer();
         else if (state.selected) deselect();
+        else if (state.full) setFull(false);
       }
     });
 
@@ -913,6 +1012,7 @@
 
     // Crossing the breakpoint with the sheet open must not strand its curtain or scroll lock.
     compactMQ.addEventListener("change", () => {
+      syncSide();
       if (state.layer === "sheet" && !isCompact()) {
         state.layer = null;
         $("inspector").classList.remove("open");

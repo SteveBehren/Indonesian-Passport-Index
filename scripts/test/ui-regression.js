@@ -229,6 +229,67 @@ async function open(browser, opts, errs) {
   ok("keyboard: Enter on a list row opens its details", (await p.textContent("#inspBody")).includes(firstRow), firstRow);
   await p.close();
 
+  /* ---------------- Explore dashboard ---------------- */
+  console.log("\n[8] Explore: passport, list beside the map, upgrades, full screen");
+  p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  ok("Destinations is gone from the bar and the menu", !(await p.evaluate(() => [...document.querySelectorAll("nav a, .gnav-links a, .menu-links a")].some((a) => a.textContent.trim() === "Destinations"))));
+  const box = (s) => p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; }, s);
+  const [cover, mapB, list] = [await box(".cover"), await box("#mapTile"), await box("#destinations")];
+  ok("passport left, map centre, list right, tops level", cover.r < mapB.l && mapB.r < list.l && Math.abs(cover.t - list.t) < 2 && Math.abs(mapB.t - list.t) < 2, JSON.stringify([cover, mapB, list]));
+  ok("passport cover image loads", await p.evaluate(() => document.querySelector(".cover").naturalWidth > 0));
+  ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()) && !(await p.locator("#legendUp").isVisible()));
+  await p.click('.chip[data-visa="US"]');
+  await wait(p, 600);
+  const upN = await p.locator(".up-tag").count();
+  const onMap = await p.evaluate(() => new Set([...document.querySelectorAll("#worldMap path.up")].map((n) => n.dataset.iso2)).size);
+  ok("a visa marks its upgraded destinations in the list, legend and panel alike", upN > 0 && (await p.textContent("#upBtn")) === `Upgraded ${upN}` && (await p.textContent("#legendUpN")) === `Upgraded: ${upN}` && (await p.textContent("#glance")).includes(`Upgraded by your visas${upN}`), String(upN));
+  ok("upgraded destinations are outlined on the map", onMap > 0 && onMap <= upN, `${onMap} of ${upN}`);
+  await p.click("#upBtn");
+  ok("the Upgraded button lists only those", (await p.locator(".dest").count()) === upN && (await p.locator(".up-tag").count()) === upN);
+  await p.click('.chip[data-visa="US"]');
+  ok("removing the visa drops the filter with it", (await p.locator(".dest").count()) === 198 && (await p.locator(".up-tag").count()) === 0);
+  await p.fill("#listQ", "japan");
+  ok("the list search narrows the list", (await p.locator(".dest").count()) === 1);
+  await p.locator(".dest").click();
+  await wait(p, 300);
+  ok("details take the place of the list and focus", await p.evaluate(() => document.getElementById("destinations").inert && document.activeElement.id === "inspTitle"));
+  await p.click("#inspClose");
+  ok("closing gives the list and focus back", await p.evaluate(() => !document.getElementById("destinations").inert && document.activeElement.dataset.iso2 === "JP"));
+  await p.click("#listAll");
+  ok("Show all clears the search", (await p.locator(".dest").count()) === 198 && (await p.inputValue("#listQ")) === "");
+
+  await p.click("#fullBtn");
+  await wait(p, 500);
+  let full = await box("#mapTile");
+  ok("the map fills the screen", full.l === 0 && full.t === 0 && Math.abs(full.r - (await p.evaluate(() => innerWidth))) < 20 && full.b >= 899, JSON.stringify(full));
+  ok("everything behind it is out of reach", await p.evaluate(() => ["gnav", "destinations", "sources", "foot", "seg"].every((id) => document.getElementById(id).inert)));
+  await p.click('.chip[data-visa="US"]');
+  ok("a visa can be switched on in full screen", (await p.locator("#worldMap path.up").count()) > 0);
+  await p.locator('#worldMap path[data-iso2="MX"]').first().dispatchEvent("click");
+  await wait(p, 300);
+  ok("a country opens beside the map, not over it", (await box("#mapWell")).r <= (await box("#inspector")).l && /Mexico/.test(await p.textContent("#inspBody")));
+  await p.click("#inspClose");
+  await p.click("#fullBtn");
+  await wait(p, 500);
+  ok("closing full screen restores the page", await p.evaluate(() => !document.body.classList.contains("map-full") && !document.fullscreenElement && !["gnav", "destinations", "sources", "foot", "seg"].some((id) => document.getElementById(id).inert) && document.getElementById("visaRow").nextElementSibling.id === "explore"));
+  await p.close();
+
+  p = await open(browser, { ...devices["iPhone 14 Pro"] }, errs);
+  await p.evaluate(() => { document.documentElement.requestFullscreen = undefined; }); // as on iPhone
+  await p.locator("#fullBtn").tap();
+  await wait(p, 400);
+  full = await box("#mapTile");
+  ok("phone without a full-screen mode still gets a full-window map", full.t === 0 && full.b >= (await p.evaluate(() => innerHeight)) - 1 && (await box("#mapWell")).h > 250, JSON.stringify(full));
+  await p.locator('#worldMap path[data-iso2="AU"]').first().dispatchEvent("click");
+  await wait(p, 600);
+  ok("the sheet opens above the full-screen map", await p.evaluate(() => { const r = document.getElementById("inspector").getBoundingClientRect(); return !!document.elementFromPoint(r.left + r.width / 2, r.top + 40).closest("#inspector"); }));
+  await p.locator("#inspClose").tap();
+  await wait(p, 700);
+  await p.keyboard.press("Escape");
+  await wait(p, 200);
+  ok("Escape leaves the full-screen map", !(await p.evaluate(() => document.body.classList.contains("map-full"))));
+  await p.close();
+
   console.log(`\nconsole and page errors: ${JSON.stringify(errs)}`);
   console.log(`${pass} passed, ${fail} failed`);
   await browser.close();
