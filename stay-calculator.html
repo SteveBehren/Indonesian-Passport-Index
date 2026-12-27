@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Stay Calculator | Indonesian Passport Index</title>
+<meta name="description" content="Count your Schengen days under the 90/180 rule. Check past and planned trips, see the last safe exit date and find when your next stay fits." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Schengen Stay Calculator" />
+<meta property="og:description" content="Count your Schengen days under the 90/180 rule. Check past and planned trips, see the last safe exit date and find when your next stay fits." />
+<meta name="twitter:card" content="summary" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' font-size='27' font-weight='700' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3EID%3C/text%3E%3C/svg%3E" />
+<script>try{if(localStorage.getItem("ipi-dyslexic")==="1")document.documentElement.dataset.dyslexic="true"}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Icon sprite. Interface icons are drawn in code: 1.5px strokes, round caps, current text colour. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR ============ -->
+<header class="gnav" id="gnav">
+  <div class="gnav-in">
+    <a class="gnav-brand" href="index.html">Indonesian Passport Index</a>
+    <nav class="gnav-links" aria-label="Pages">
+      <a href="index.html#explore">Explore</a>
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#sources">Sources</a>
+      <a href="stay-calculator.html" aria-current="page">Stay Calculator</a>
+    </nav>
+    <div class="gnav-tools">
+      <button type="button" class="gnav-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENU ============ -->
+<div class="fly" id="menuPanel" role="region" aria-label="Menu" inert>
+  <div class="fly-clip">
+    <div class="fly-body">
+      <nav class="menu-links" aria-label="Menu">
+        <a class="stag" style="--i:0" href="index.html#explore">Explore</a>
+        <a class="stag" style="--i:1" href="index.html#destinations">Destinations</a>
+        <a class="stag" style="--i:2" href="index.html#sources">Sources</a>
+        <a class="stag" style="--i:3" href="stay-calculator.html" aria-current="page">Stay Calculator</a>
+      </nav>
+      <div class="menu-set stag" style="--i:4">
+        <p class="label">Accessibility</p>
+        <div class="set-row">
+          <span id="dysLabel">Dyslexia-friendly font</span>
+          <button type="button" class="switch" id="dysSwitch" role="switch" aria-checked="false" aria-labelledby="dysLabel"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="curtain" id="curtain" hidden></div>
+
+<!-- ============ PAGE ============ -->
+<main id="main">
+
+  <section class="sec" id="top">
+    <div class="wrap">
+      <header class="intro">
+        <p class="label">Schengen visa, type C</p>
+        <h1>Know when you have to leave</h1>
+        <p class="lead">A multiple-entry visa allows 90 days in any 180-day period, whether it is valid for three months or five years. Add your trips to see where you stand.</p>
+      </header>
+
+      <noscript><p class="noscript">The calculator needs JavaScript. Turn it on, or use the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">European Commission calculator</a>.</p></noscript>
+
+      <div class="stay" id="stay" hidden>
+        <div class="stay-col">
+          <section class="tile" aria-labelledby="tripsTitle">
+            <div class="stay-head">
+              <h2 id="tripsTitle">Your trips</h2>
+              <button type="button" class="pill" id="clearBtn">Clear all</button>
+            </div>
+            <p>Include every Schengen trip from the last 180 days, then the ones you are planning. In Schengen now? Leave the exit date empty.</p>
+            <ol class="trips" id="trips"></ol>
+            <button type="button" class="btn btn-secondary btn-sm" id="addBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add trip</button>
+          </section>
+
+          <section class="tile" aria-labelledby="visaTitle">
+            <h2 id="visaTitle">Your visa</h2>
+            <p>Optional. Copy these from the visa sticker to check its dates and days as well.</p>
+            <div class="fields fields-3">
+              <div class="field"><label for="visaFrom">Valid from</label><input type="date" id="visaFrom" min="2000-01-01" max="2099-12-31" /></div>
+              <div class="field"><label for="visaUntil">Valid until</label><input type="date" id="visaUntil" min="2000-01-01" max="2099-12-31" /></div>
+              <div class="field"><label for="visaDays">Duration of stay, days</label><input type="number" id="visaDays" min="1" max="90" step="1" inputmode="numeric" value="90" /></div>
+            </div>
+            <p class="hint" id="visaHint" role="status"></p>
+          </section>
+        </div>
+
+        <div class="stay-col stay-side">
+          <section class="tile" aria-labelledby="resultTitle">
+            <h2 id="resultTitle">Result</h2>
+            <div id="verdict" role="status"></div>
+            <dl class="facts" id="facts"></dl>
+          </section>
+
+          <section class="tile" aria-labelledby="planTitle">
+            <h2 id="planTitle">Plan a stay</h2>
+            <div class="fields">
+              <div class="field"><label for="planEntry">Entry date</label><input type="date" id="planEntry" min="2000-01-01" max="2099-12-31" /></div>
+              <div class="field"><label for="planDays">Days you want</label><input type="number" id="planDays" min="1" max="90" step="1" inputmode="numeric" value="14" /></div>
+            </div>
+            <div id="plan" role="status"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="planAdd" hidden></button>
+          </section>
+          <p class="caption">Your entries are saved in this browser only and never leave this device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-grey" id="rules">
+    <div class="wrap">
+      <p class="label">The rule</p>
+      <h2>How the days are counted</h2>
+      <p class="lead">The window moves with you. There is no reset on 1 January or when you leave.</p>
+
+      <div class="grid3">
+        <div class="tile tile-alt">
+          <h3>Look back 180 days</h3>
+          <p>On each day of your stay, count the days you spent in Schengen over the 180 days ending that day. The total can never pass 90. Your entry day and your exit day both count.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>One count, 29 countries</h3>
+          <p>Moving between Schengen countries does not pause the count. Ireland and Cyprus are outside Schengen, so days there are not counted. Days on a residence permit or long-stay visa (type D) are not counted either.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>Fewer than 90 days granted</h3>
+          <p>A smaller number on the sticker is the total for the whole visa, across all your trips. It does not renew after 180 days. You also have to leave by the last valid date, even with days left.</p>
+        </div>
+      </div>
+
+      <div class="tile tile-alt countries">
+        <h3>Countries that count</h3>
+        <p>Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden and Switzerland.</p>
+      </div>
+
+      <p class="meta">Checked 27 December 2026 against the <a href="https://eur-lex.europa.eu/eli/reg/2016/399/oj" target="_blank" rel="noopener noreferrer">Schengen Borders Code, Article 6</a>, the <a href="https://eur-lex.europa.eu/eli/reg/2009/810/oj" target="_blank" rel="noopener noreferrer">Visa Code, Annex VII</a> and the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" target="_blank" rel="noopener noreferrer">European Commission short-stay calculator</a>. This is a planning tool, not legal advice. Border officers make the final decision.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <p>Indonesian Passport Index is an open dataset of visa requirements for Indonesian passport holders. It is not legal or immigration advice.</p>
+    <p><a href="https://github.com/SteveBehren/Indonesian-Passport-Index" target="_blank" rel="noopener noreferrer">Data and code on GitHub</a></p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>
+</button>
+
+<script src="js/stay-math.js"></script>
+<script src="js/stay.js"></script>
+</body>
+</html>

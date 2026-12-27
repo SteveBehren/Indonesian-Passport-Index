@@ -9,6 +9,7 @@
     "validate": "node scripts/validate-data.js",
     "rebuild": "npm run build:data && npm run validate",
     "test:ui": "node scripts/test/ui-regression.js",
+    "test:stay": "node scripts/test/stay-math.js && node scripts/test/stay-ui.js",
     "test:a11y": "node scripts/test/a11y.js",
     "build:topo-index": "node scripts/build-topo-index.js"
   },

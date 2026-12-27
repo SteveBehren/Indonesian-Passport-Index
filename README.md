@@ -49,6 +49,18 @@ appears in the site's **Recent policy changes** section automatically.
   link is worse than an honest fallback, so countries are left out of the link table
   rather than guessed at.
 
+## Stay Calculator
+
+`stay-calculator.html` counts Schengen days for a type C, multiple-entry visa. Visitors add past and planned trips and see any overstay, the last safe exit date, and when a stay of a given length fits. Visa dates and a sticker with fewer than 90 days are optional.
+
+The arithmetic is in `js/stay-math.js`, separate from the page (`js/stay.js`), and follows three rules:
+
+- At most 90 days in the 180 days ending on each day of stay, with the entry and exit days both counted (Regulation (EU) 2016/399, Article 6).
+- A duration of stay below 90 is a total for the whole visa and does not renew (Regulation (EC) 810/2009, Annex VII).
+- The holder leaves by the last valid date.
+
+**When Schengen membership changes, update the country list, the "29 countries" heading and the checked date in `stay-calculator.html`.** On 1 December 2026 the European Commission concluded that Cyprus is ready to join. The Council has not decided yet.
+
 ## Not legal or immigration advice
 
 This is a planning tool. Requirements depend on your purpose of travel, passport type, and
@@ -59,13 +71,13 @@ website or your airline before you travel.
 
 The interface follows the Stephen Behren brand and web style guide (v1.0): the Appendix A tokens, the Appendix B component snippets, the motion spec, and the voice rules. In short: solid tiles, one blue accent, SF Pro (Inter elsewhere), squircle corners, capsule buttons, one segmented-control design, frosted bar and flyouts only where a layer floats above content, and no glow, gradient controls or toasts.
 
-**The theme follows the system setting, and there is no toggle.** Light and dark are two token sets switched by `prefers-color-scheme`, and the map recolours through the same CSS variables. The only stored preferences are the second visas a visitor selects and the dyslexia-friendly font.
+**The theme follows the system setting, and there is no toggle.** Light and dark are two token sets switched by `prefers-color-scheme`, and the map recolours through the same CSS variables. The only things stored, always in the visitor's own browser, are the second visas they select, the dyslexia-friendly font, and the trips and visa details they enter in the Stay Calculator.
 
 Where the build departs from the guide, and why (the guide asks for departures to be logged):
 
 | Departure | Reason |
 |---|---|
-| One page with anchored sections, not one page per menu item | The map, filter and visa selection must keep their state while a visitor moves between sections |
+| The map page uses anchored sections, not one page per menu item. The Stay Calculator is its own page | The map, filter and visa selection must keep their state while a visitor moves between sections |
 | Inline text links are underlined | WCAG 1.4.1: colour alone cannot mark a link. The guide targets AA |
 | Inactive segment text is `#636366`, not `#767680` | `#767680` fails AA on the segment track (3.9 to 1) |
 | Tertiary text is `#6e6e73` | The guide's own proposed fix for its known contrast gap |
@@ -85,10 +97,11 @@ npm start               # serve on http://localhost:8765
 
 npm run rebuild         # rebuild data/visa-data.json, then validate it
 npm run test:ui         # Playwright regression suite (needs the site served)
+npm run test:stay       # Stay Calculator: day arithmetic, then the page (needs the site served)
 npm run test:a11y       # axe-core audit: WCAG 2.2 AA, light, dark and phone
 ```
 
-Both browser tests read `TEST_URL` (default `http://localhost:8791/index.html`), for example `TEST_URL=http://localhost:8765/index.html npm run test:ui`. The site loads D3 and the world topology from jsDelivr, so the machine running them needs internet access. Every race-condition check in the suite corresponds to a bug that actually shipped and was confirmed to fail before its fix.
+The browser tests read `TEST_URL` (default `http://localhost:8791/index.html`), for example `TEST_URL=http://localhost:8765/index.html npm run test:ui`. The site loads D3 and the world topology from jsDelivr, so the machine running them needs internet access. Every race-condition check in the suite corresponds to a bug that actually shipped and was confirmed to fail before its fix.
 
 `data/topo-index.json` (ISO 3166-1 alpha-2 to topojson numeric id, matched against Natural Earth 1:50m via the `world-atlas` package) is a build artifact; regenerate with `npm run build:topo-index` only if the upstream topology's ids change.
 
