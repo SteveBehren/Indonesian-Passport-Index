@@ -3,6 +3,7 @@
 //   scripts/raw/baseline.psv        canonical name, tier, allowed stay, note
 //   scripts/raw/tier-overrides.psv  countries reclassified, with a reason
 //   scripts/raw/bonus.psv           second-visa unlock rules
+//   scripts/raw/notices.psv         own label and notice for a country, where needed
 //   scripts/raw/official-links.psv  authoritative government link per country
 //
 // Precedence for the displayed category: tier override > baseline.
@@ -66,6 +67,7 @@ function main() {
   const bonusRows = readPSV("bonus.psv");
   const overrideRows = readPSV("tier-overrides.psv");
   const linkRows = readPSV("official-links.psv");
+  const notices = new Map(readPSV("notices.psv").map(([iso2, label, text]) => [iso2, { label, text }]));
 
   const overrides = new Map();
   for (const [iso2raw, category, reason] of overrideRows) {
@@ -115,6 +117,7 @@ function main() {
       overrideReason: override ? override.reason : "",
       official: link,
       isOfficialGov: links.has(iso2),
+      ...(notices.has(iso2) ? { notice: notices.get(iso2) } : {}),
       bonus: {},
     });
   }

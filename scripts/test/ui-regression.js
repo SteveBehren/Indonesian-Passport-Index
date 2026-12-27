@@ -238,13 +238,14 @@ async function open(browser, opts, errs) {
   ok("passport left, map centre, list right, tops level", cover.r < mapB.l && mapB.r < list.l && Math.abs(cover.t - list.t) < 2 && Math.abs(mapB.t - list.t) < 2, JSON.stringify([cover, mapB, list]));
   ok("the bar shows the flag and Passport Index", await p.evaluate(() => { const b = document.querySelector(".gnav-brand"); return b.textContent.trim() === "Passport Index" && b.querySelector("img").naturalWidth > 0; }));
   ok("passport cover image loads", await p.evaluate(() => document.querySelector(".cover").naturalWidth > 0));
-  ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()) && !(await p.locator("#legendUp").isVisible()));
+  ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()));
   await p.click('.chip[data-visa="US"]');
   await wait(p, 600);
   const upN = await p.locator(".up-tag").count();
-  const onMap = await p.evaluate(() => new Set([...document.querySelectorAll("#worldMap path.up")].map((n) => n.dataset.iso2)).size);
-  ok("a visa marks its upgraded destinations in the list, legend and panel alike", upN > 0 && (await p.textContent("#upBtn")) === `Upgraded ${upN}` && (await p.textContent("#legendUpN")) === `Upgraded: ${upN}` && (await p.textContent("#glance")).includes(`Upgraded by your visas${upN}`), String(upN));
-  ok("upgraded destinations are outlined on the map", onMap > 0 && onMap <= upN, `${onMap} of ${upN}`);
+  ok("a visa marks its upgraded destinations in the list, button and panel alike", upN > 0 && (await p.textContent("#upBtn")) === `Upgraded ${upN}` && (await p.textContent("#glance")).includes(`Upgraded by your visas${upN}`), String(upN));
+  const look = (iso) => p.evaluate((i) => { const s = getComputedStyle(document.querySelector(`#worldMap path[data-iso2="${i}"]`)); return [s.fill, s.stroke, s.strokeWidth].join("|"); }, iso);
+  ok("an upgrade changes the map colour and draws no outline: Mexico looks like visa-free Thailand", (await look("MX")) === (await look("TH")));
+  ok("a US visa turns Argentina blue, like any eVisa country", /VoA \/ eVisa/.test(await p.textContent('.dest[data-iso2="AR"]')) && (await p.evaluate(() => document.querySelector('#worldMap path[data-iso2="AR"]').classList.contains("c-voa"))));
   await p.click("#upBtn");
   ok("the Upgraded button lists only those", (await p.locator(".dest").count()) === upN && (await p.locator(".up-tag").count()) === upN);
   await p.click('.chip[data-visa="US"]');
@@ -254,6 +255,7 @@ async function open(browser, opts, errs) {
   await p.locator(".dest").click();
   await wait(p, 300);
   ok("details take the place of the list and focus", await p.evaluate(() => document.getElementById("destinations").inert && document.activeElement.id === "inspTitle"));
+  ok("Japan says the waiver is for e-passports only", /Visa waiver \(e-passport\)[\s\S]*e-passport holders only[\s\S]*sticker visa from the Japanese embassy[\s\S]*15 days/.test(await p.innerText("#inspBody")));
   await p.click("#inspClose");
   ok("closing gives the list and focus back", await p.evaluate(() => !document.getElementById("destinations").inert && document.activeElement.dataset.iso2 === "JP"));
   await p.click("#listAll");
@@ -265,7 +267,7 @@ async function open(browser, opts, errs) {
   ok("the map fills the screen", full.l === 0 && full.t === 0 && Math.abs(full.r - (await p.evaluate(() => innerWidth))) < 20 && full.b >= 899, JSON.stringify(full));
   ok("everything behind it is out of reach", await p.evaluate(() => ["gnav", "destinations", "sources", "foot", "seg"].every((id) => document.getElementById(id).inert)));
   await p.click('.chip[data-visa="US"]');
-  ok("a visa can be switched on in full screen", (await p.locator("#worldMap path.up").count()) > 0);
+  ok("a visa can be switched on in full screen", (await p.locator(".chip[aria-pressed=\"true\"]").count()) === 1 && (await p.locator('#worldMap path.c-free[data-iso2="MX"]').count()) > 0);
   await p.locator('#worldMap path[data-iso2="MX"]').first().dispatchEvent("click");
   await wait(p, 300);
   ok("a country opens beside the map, not over it", (await box("#mapWell")).r <= (await box("#inspector")).l && /Mexico/.test(await p.textContent("#inspBody")));

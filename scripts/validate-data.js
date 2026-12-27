@@ -77,6 +77,8 @@ for (const c of countries) {
     checkProse(`${where}: bonus[${ref}]`, bonus.conditions);
   }
 
+  if (c.notice && !(c.notice.label && c.notice.text)) fail(`${where}: notice needs a label and a text`);
+  checkProse(`${where}: notice`, c.notice && `${c.notice.label} ${c.notice.text}`);
   checkProse(`${where}: note`, c.note);
   checkProse(`${where}: overrideReason`, c.overrideReason);
   checkProse(`${where}: official.name`, c.official && c.official.name);

@@ -24,7 +24,7 @@ BN|Brunei Immigration Department|http://www.immigration.gov.bn/
 TL|Timor-Leste Migration Service|https://migracao.gov.tl/
 
 # ---- East & South Asia ----
-JP|Ministry of Foreign Affairs of Japan|https://www.mofa.go.jp/j_info/visit/visa/
+JP|Ministry of Foreign Affairs of Japan|https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html
 KR|K-ETA (Korea Immigration Service)|https://www.k-eta.go.kr/
 CN|China Visa Application Service Centre|https://www.visaforchina.cn/
 HK|Hong Kong Immigration Department|https://www.immd.gov.hk/
@@ -157,7 +157,7 @@ SD|Sudan Ministry of Foreign Affairs|https://www.mofa.gov.sd/
 SS|South Sudan Directorate of Nationality|https://www.moi.gov.ss/
 SO|Somalia Immigration and Naturalization|https://immigration.gov.so/
 DJ|Djibouti e-Visa|https://www.evisa.gouv.dj/
-LS|Lesotho e-Visa|https://www.evisalesotho.com/
+LS|Lesotho Ministry of Home Affairs|https://www.homeaffairs.gov.ls/e-visa/
 SL|Sierra Leone Immigration|https://www.immigration.gov.sl/
 LR|Liberia Immigration Service|https://lis.gov.lr/
 TG|Togo e-Visa|https://voyage.gouv.tg/
@@ -180,7 +180,7 @@ SZ|Eswatini Ministry of Home Affairs|https://www.gov.sz/
 
 # ---- Latin America & Caribbean ----
 BR|Brazil Ministry of Foreign Affairs|https://www.gov.br/mre/pt-br
-AR|Direccion Nacional de Migraciones|https://www.migraciones.gov.ar/
+AR|Direccion Nacional de Migraciones|https://www.migraciones.gob.ar/ave/
 CL|Servicio Nacional de Migraciones|https://serviciomigraciones.cl/
 PE|Superintendencia Nacional de Migraciones|https://www.gob.pe/migraciones
 CO|Colombia Ministry of Foreign Affairs|https://www.cancilleria.gov.co/

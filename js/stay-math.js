@@ -1,4 +1,4 @@
-/* Schengen short-stay arithmetic. No DOM, so it runs in the browser and in Node tests.
+/* Stay arithmetic: Schengen first, then the United States. No DOM, so it runs in the browser and in Node tests.
  * ---------------------------------------------------------------------------
  * The rule, from Regulation (EU) 2016/399 (Schengen Borders Code), Article 6:
  *   - At most 90 days in any 180-day period, looking at the 180 days that end
@@ -135,5 +135,26 @@
     };
   }
 
-  return { afterTrips, LIMIT, WINDOW, toDay, toISO, daySet, used, checkTrip, longestStay, earliestStart };
+  /* ---- United States, B1/B2 ----
+   * Each visit stands alone: no rolling count and no fixed wait between visits.
+   *   - The border officer sets the last day, on the stamp and in the I-94 record.
+   *   - Staying past it voids the visa (8 U.S.C. 1202(g)).
+   *   - The visa's expiry date limits when someone may arrive, not how long they stay.
+   * B-2 visitors are normally admitted for six months (8 CFR 214.2(b)(2)). Before the real
+   * date is known, 180 days with the arrival day counted is always inside six calendar months.
+   */
+  const US_PLAN = 180;
+
+  /** `trip` is { a, b, by }: arrival, departure and the officer's date, the last two null when not known. */
+  function checkVisit({ a, b, by }, until) {
+    const limit = by == null ? a + US_PLAN - 1 : by;
+    return {
+      limit,
+      length: b == null ? null : b - a + 1,
+      over: b == null ? 0 : Math.max(0, b - limit),
+      expired: until != null && a > until,
+    };
+  }
+
+  return { US_PLAN, checkVisit, afterTrips, LIMIT, WINDOW, toDay, toISO, daySet, used, checkTrip, longestStay, earliestStart };
 });

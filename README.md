@@ -53,13 +53,17 @@ appears in the site's **Recent policy changes** section automatically.
 
 One screen holds the passport, the map and the country list. Details take the place of the list on large screens and open as a sheet below 1000px. Both pages share a 1480px column, so their edges line up.
 
-- **Upgraded:** when a visitor picks a visa they hold, every destination it improves gets a written label in the list and an outline on the map. The Upgraded button filters both.
+- **Upgraded:** when a visitor picks a visa they hold, every destination it improves gets its new colour on the map and a written label in the list. The Upgraded button filters both.
 - **Full screen:** the map fills the window through CSS and also asks the browser for full screen where that exists. iPhone browsers do not offer it for page elements.
 - **Images:** `img/passport-cover.webp` and `img/flag-id.png` were supplied by the site owner. See `THIRD_PARTY_NOTICES.md`.
 
 ## Stay Calculator
 
-`stay-calculator.html` counts Schengen days for a type C, multiple-entry visa. Visitors add past and planned trips in one list and see any overstay, the last allowed exit date, and after each trip the next allowed entry, how long that stay can be, and when the full 90 days are available again. Visa dates and a sticker with fewer than 90 days are optional.
+`stay-calculator.html` has a visa selector. Each visa keeps its own trips, saved on the visitor's device.
+
+**United States, B1/B2.** Each visit stands alone. The border officer's date (stamp or I-94) is the last day, and one day past it voids the visa. Until that date is known the page plans on 180 days. It warns from 91 days and more strongly from 150. US law sets no such number, so both lines are this site's own.
+
+**Schengen, type C** counts days for a multiple-entry visa. Visitors add past and planned trips in one list and see any overstay, the last allowed exit date, and after each trip the next allowed entry, how long that stay can be, and when the full 90 days are available again. Visa dates and a sticker with fewer than 90 days are optional.
 
 The arithmetic is in `js/stay-math.js`, separate from the page (`js/stay.js`), and follows these rules:
 
@@ -120,6 +124,7 @@ The browser tests read `TEST_URL` (default `http://localhost:8791/index.html`), 
 |---|---|
 | `scripts/raw/baseline.psv` | Canonical country name per ISO2, tier, allowed stay, display note |
 | `scripts/raw/tier-overrides.psv` | Countries deliberately reclassified, with reasons |
+| `scripts/raw/notices.psv` | Own label and notice for a country, such as Japan's e-passport waiver |
 | `scripts/raw/bonus.psv` | Second-visa unlock rules and their conditions |
 | `scripts/raw/official-links.psv` | Authoritative government URL per destination |
 

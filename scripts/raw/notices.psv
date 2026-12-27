@@ -1,0 +1,6 @@
+# ISO2|Label|Notice
+#
+# For a country whose rule does not fit its colour group's usual wording. The label replaces the
+# group's name for that country, and the notice replaces the group's general sentence. The colour
+# and the filter still follow the category in baseline.psv.
+JP|Visa waiver (e-passport)|For e-passport holders only. Register the passport with Japan before you fly. If your passport is not an e-passport, you still need a sticker visa from the Japanese embassy.

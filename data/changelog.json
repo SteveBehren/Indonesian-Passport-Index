@@ -1,4 +1,29 @@
 {
-  "updated": "2026-09-06T22:20:19.090Z",
-  "entries": []
+  "updated": "2026-12-27T23:53:38.804Z",
+  "entries": [
+    {
+      "date": "2026-12-27",
+      "iso2": "JP",
+      "name": "Japan",
+      "type": "category",
+      "from": "visa_required",
+      "to": "eta"
+    },
+    {
+      "date": "2026-12-27",
+      "iso2": "LS",
+      "name": "Lesotho",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-27",
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "eta"
+    }
+  ]
 }

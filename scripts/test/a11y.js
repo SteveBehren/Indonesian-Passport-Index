@@ -16,7 +16,7 @@ const runs = [
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   let total = 0;
   for (const [name, o] of runs) {
-    for (const state of ['page', 'selected', 'full', 'search', 'menu', 'stay', 'stay menu']) {
+    for (const state of ['page', 'selected', 'full', 'search', 'menu', 'stay', 'stay us', 'stay menu']) {
       const q = state === 'selected' ? '?country=JP&visa=US' : '?visa=US';
       const p = await b.newPage(o);
       const stay = state.startsWith('stay');
@@ -25,6 +25,7 @@ const runs = [
       await p.waitForTimeout(1200);
       if (state === 'full') { await p.click('#fullBtn'); await p.waitForTimeout(500); }
       if (state === 'search') { await p.click('#searchBtn'); await p.waitForTimeout(700); await p.fill('#q', 'ja'); await p.waitForTimeout(300); }
+      if (state === 'stay us') { await p.click('[data-kind="us"]'); await p.fill('#in0', '2027-02-01'); await p.fill('#out0', '2027-07-15'); await p.waitForTimeout(700); }
       if (state.endsWith('menu')) { await p.click('#menuBtn'); await p.waitForTimeout(700); }
       await p.addScriptTag({ content: axeSrc });
       const res = await p.evaluate(() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] } }));

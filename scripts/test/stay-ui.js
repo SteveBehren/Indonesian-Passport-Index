@@ -106,6 +106,45 @@ const ok = (label, cond, extra = "") => {
   ok("and forward again", p.url() === PAGE, p.url());
   await p.close();
 
+  console.log("\n[US] B1/B2");
+  p = await open({ viewport: { width: 1440, height: 900 } }, '{"trips":[{"in":"2026-11-01","out":"2026-12-20"}],"visa":{"days":"90"}}');
+  await p.click('#kind [data-kind="us"]');
+  await has("the selector switches the page", p, "#main", /Plan your US trips[\s\S]*Miss the date, lose the visa/);
+  ok("Schengen content is hidden", !(await p.locator("#rules").isVisible()) && !(await p.locator("#visaFrom").isVisible()) && (await p.inputValue("#in0")) === "");
+  await trip(p, 0, "2027-02-01", "2027-02-20");
+  await has("a short trip is fine, with the planning limit", p, "#verdict", /No overstay\s+Plan to leave by 30 July 2027/);
+  await p.fill("#out0", "2027-05-15");
+  await has("from 91 days the visitor is warned", p, "#verdict", /long stay for a visitor[\s\S]*104 days/);
+  await p.fill("#out0", "2027-07-30");
+  await has("180 days gets the strong warning", p, "#verdict", /look like living there[\s\S]*180 days[\s\S]*refused at your next entry or visa application/);
+  await p.fill("#out0", "2027-07-31");
+  await has("181 days is not a plan", p, "#verdict", /has a problem[\s\S]*leave by 30 July 2027/);
+  await p.fill("#out0", "2027-03-02");
+  await p.fill("#by0", "2027-03-01");
+  await has("one day past the officer's date voids the visa", p, "#verdict", /overstays by 1 day, which voids your visa/);
+  await p.click("#addBtn");
+  await trip(p, 1, "2027-09-01", "2027-09-10");
+  await has("a later trip then needs a new visa", p, "#out-text1", /You need a new visa for this trip/);
+  await p.fill("#by0", "2027-07-30");
+  await p.fill("#out0", "2027-07-20");
+  await has("returning soon after a long stay is flagged", p, "#out-text1", /Only 42 days outside after a stay of 170 days/);
+  await p.fill("#usUntil", "2027-08-31");
+  await has("arriving after the visa expires is refused", p, "#verdict", /Trip 2 has a problem[\s\S]*cannot arrive on 1 September 2027/);
+  await p.fill("#by0", "2027-01-30");
+  await has("an officer's date before arrival is caught", p, "#verdict", /Check the dates of trip 1/);
+  await p.reload();
+  ok("the visa choice and US trips survive a reload", (await p.getAttribute('[data-kind="us"]', "aria-checked")) === "true" && (await p.inputValue("#by0")) === "2027-01-30" && (await p.inputValue("#usUntil")) === "2027-08-31");
+  await p.click("#clearBtn"); await p.click("#clearBtn");
+  await p.focus('[data-kind="us"]');
+  await p.keyboard.press("ArrowLeft");
+  ok("arrow keys switch back, and clearing US left Schengen alone", (await p.inputValue("#in0")) === "2026-11-01" && (await p.evaluate(() => document.activeElement.dataset.kind)) === "eu");
+  await has("the Schengen result is back", p, "#facts", /50 of 90/);
+  await p.click('#kind [data-kind="us"]');
+  await trip(p, 0, "2026-09-01");
+  await p.fill("#by0", "2026-12-26");
+  await has("still there a day after the officer's date", p, "#verdict", /last day to leave was 26 December 2026/);
+  await p.close();
+
   console.log("\n[7] layout");
   for (const [name, o] of [["701px", { viewport: { width: 701, height: 900 } }], ["1000px", { viewport: { width: 1000, height: 800 } }], ["phone", { ...devices["iPhone 14 Pro"] }], ["320px", { viewport: { width: 320, height: 640 } }]]) {
     p = await open(o);
@@ -119,6 +158,9 @@ const ok = (label, cond, extra = "") => {
       const r = d.getBoundingClientRect(), box = d.closest(".facts").getBoundingClientRect();
       return r.height < 30 && r.right <= box.right + 1;
     })));
+    await p.click('#kind [data-kind="us"]');
+    await trip(p, 0, "2027-02-01", "2027-07-01");
+    ok(`${name}: the US view fits too`, await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth && [...document.querySelectorAll(".facts dd")].every((d) => d.getBoundingClientRect().height < 30)));
     if (name === "phone") {
       await p.tap("#menuBtn");
       await p.waitForTimeout(500);

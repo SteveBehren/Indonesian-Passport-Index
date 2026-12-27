@@ -15,7 +15,7 @@ Algeria|DZ|visa_required|30|Embassy visa required. Apply in advance.
 Andorra|AD|visa_required|90|No own border control; entered via a Schengen (France/Spain) visa.
 Angola|AO|visa_free|30|Visa-free 30 days per trip, max 90 days per calendar year.
 Antigua and Barbuda|AG|visa_free|30|Bilateral exemption.
-Argentina|AR|visa_required|90|Standard tourist visa via embassy/consulate.
+Argentina|AR|visa_required|90|Standard tourist visa from an Argentine embassy or consulate. Holders of a valid US visa can apply online for the AVE instead.
 Armenia|AM|visa_free|180|Unilateral exemption since 2013; VOA also available as an alternative.
 Australia|AU|visa_required|90|Subclass 600 online application, biometrics, financial proof, 10-29 day processing. Digitally issued (Australia has no visa sticker/stamp), but it is a full visa application, not a simplified e-visa.
 Austria|AT|visa_required|90|Schengen short-stay visa required.
@@ -94,7 +94,7 @@ Ireland|IE|visa_required|90|Own national short-stay visa (non-Schengen).
 Israel|IL|visa_required|90|Embassy visa required.
 Italy|IT|visa_required|90|Schengen visa required.
 Jamaica|JM|visa_required|30|Embassy visa required.
-Japan|JP|visa_required|-|Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver, 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.
+Japan|JP|eta|15|Stays of up to 15 days, as often as you like, for 3 years or until the passport expires, whichever comes first. Register online through JAVES or at a Japanese embassy or consulate in Indonesia. For a longer stay, or to work, apply for a visa.
 Jordan|JO|voa_or_easy_evisa|30|Visa on arrival.
 Kazakhstan|KZ|visa_free|30|Visa-free.
 Kenya|KE|eta|90|Mandatory eTA since January 2024, about 3-day processing, paid.
@@ -105,7 +105,7 @@ Kyrgyzstan|KG|voa_or_easy_evisa|60|Visa on arrival / e-visa.
 Laos|LA|visa_free|30|ASEAN exemption.
 Latvia|LV|visa_required|90|Schengen visa required.
 Lebanon|LB|visa_required|30|Embassy visa required. On-arrival entry is limited to specific nationalities that do not include Indonesia.
-Lesotho|LS|visa_free|30|Visa-free.
+Lesotho|LS|visa_required|-|Indonesia is not on Lesotho's visa-free list, and the online visa system is suspended. Lesotho's immigration office takes applications by email.
 Liberia|LR|visa_required|30|Embassy visa required. Apply in advance.
 Libya|LY|visa_required|30|Embassy visa, very restrictive given ongoing instability.
 Liechtenstein|LI|visa_required|90|Schengen visa required.
@@ -128,7 +128,7 @@ Monaco|MC|visa_required|90|No own border control; entered via a Schengen (France
 Mongolia|MN|visa_required|30|Visa required; an e-visa option exists but is a full digital embassy visa (documentation, processing time) rather than a simplified/fast approval.
 Montenegro|ME|visa_free|30|Visa-free.
 Morocco|MA|visa_free|90|Visa-free.
-Mozambique|MZ|voa_or_easy_evisa|30|Visa on arrival, available to most nationalities.
+Mozambique|MZ|eta|30|Visa-exempt for tourism and business. Apply for the ETA on the official portal at least 48 hours before you travel, and pay the processing fee.
 Myanmar|MM|visa_free|30|ASEAN exemption, confirmed active in 2026.
 Namibia|NA|visa_free|90|Visa-free.
 Nauru|NR|visa_required|30|Advance visa application required.

@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Stay Calculator | Indonesian Passport Index</title>
-<meta name="description" content="Count your Schengen days under the 90/180 rule. Check past and planned trips, see the last safe exit date and find when your next stay fits." />
+<meta name="description" content="Plan stays on a Schengen type C visa or a US B1/B2 visa. Check past and planned trips and see the last day you can leave." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Schengen Stay Calculator" />
-<meta property="og:description" content="Count your Schengen days under the 90/180 rule. Check past and planned trips, see the last safe exit date and find when your next stay fits." />
+<meta property="og:title" content="Stay Calculator" />
+<meta property="og:description" content="Plan stays on a Schengen type C visa or a US B1/B2 visa. Check past and planned trips and see the last day you can leave." />
 <meta name="twitter:card" content="summary" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -72,10 +72,17 @@
   <section class="sec" id="top">
     <div class="wrap">
       <header class="intro intro-dash">
-        <p class="label">Schengen visa, type C</p>
+        <p class="label">For Indonesian passport holders</p>
         <h1>Know when you have to leave</h1>
-        <p class="lead">Plan your Schengen trips, with the day you have to leave and the day you can come back. Use all 90 days and you wait 90 days outside before you can return.</p>
+        <p class="lead" data-for="eu">Plan your Schengen trips, with the day you have to leave and the day you can come back. Use all 90 days and you wait 90 days outside before you can return.</p>
+        <p class="lead" data-for="us" hidden>Plan your US trips, with the last day to leave each time. The border officer sets that date when you arrive.</p>
       </header>
+
+      <div class="seg visa-seg" id="kind" role="radiogroup" aria-label="Your visa" style="--n:2; --i:0" hidden>
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" class="seg-btn" data-kind="eu" aria-checked="true"><span class="seg-n">Schengen</span><span class="seg-l">Type C</span></button>
+        <button type="button" role="radio" class="seg-btn" data-kind="us" aria-checked="false" tabindex="-1"><span class="seg-n">United States</span><span class="seg-l">B1/B2</span></button>
+      </div>
 
       <noscript><p class="noscript">The calculator needs JavaScript. Turn it on, or use the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">European Commission calculator</a>.</p></noscript>
 
@@ -86,7 +93,8 @@
               <h2 id="tripsTitle">Your trips</h2>
               <button type="button" class="pill" id="clearBtn">Clear all</button>
             </div>
-            <p>Add past and planned trips together, starting with any from the last 180 days. Enter only an entry date to see how long you can stay.</p>
+            <p data-for="eu">Add past and planned trips together, starting with any from the last 180 days. Enter only an entry date to see how long you can stay.</p>
+            <p data-for="us" hidden>Add past and planned trips. Once you have arrived, enter the date the officer gave you.</p>
             <ol class="trips" id="trips"></ol>
             <button type="button" class="btn btn-secondary btn-sm" id="addBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add trip</button>
           </section>
@@ -99,7 +107,7 @@
             <dl class="facts" id="facts"></dl>
           </section>
 
-          <section class="tile" aria-labelledby="visaTitle">
+          <section class="tile" aria-labelledby="visaTitle" data-for="eu">
             <h2 id="visaTitle">Your visa</h2>
             <p>Optional. Copy these from the visa sticker to check its dates and days as well.</p>
             <div class="fields fields-visa">
@@ -109,13 +117,21 @@
             </div>
             <p class="hint" id="visaHint" role="status"></p>
           </section>
+
+          <section class="tile" aria-labelledby="usTitle" data-for="us" hidden>
+            <h2 id="usTitle">Your visa</h2>
+            <p>Optional. You can arrive up to and including this date. It does not say how long you can stay.</p>
+            <div class="fields fields-visa">
+              <div class="field"><label for="usUntil">Visa expiration date</label><input type="date" id="usUntil" min="2000-01-01" max="2099-12-31" /></div>
+            </div>
+          </section>
           <p class="caption">Your entries are saved in this browser only and never leave this device.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec sec-grey" id="rules">
+  <section class="sec sec-grey" id="rules" data-for="eu">
     <div class="wrap">
       <p class="label">The rule</p>
       <h2>How the days are counted</h2>
@@ -146,6 +162,40 @@
       </div>
 
       <p class="meta">Checked 27 December 2026 against the <a href="https://eur-lex.europa.eu/eli/reg/2016/399/oj" target="_blank" rel="noopener noreferrer">Schengen Borders Code, Article 6</a>, the <a href="https://eur-lex.europa.eu/eli/reg/2009/810/oj" target="_blank" rel="noopener noreferrer">Visa Code, Annex VII</a> and the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" target="_blank" rel="noopener noreferrer">European Commission short-stay calculator</a>. This is a planning tool, not legal advice. Border officers make the final decision.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-grey" id="usRules" data-for="us" hidden>
+    <div class="wrap">
+      <p class="label">The rule</p>
+      <h2>The officer sets your last day</h2>
+      <p class="lead">Your visa lets you travel to the border. The officer there decides if you enter and for how long.</p>
+
+      <div class="grid3 grid2">
+        <div class="tile tile-alt">
+          <h3>Approved or refused</h3>
+          <p>An application ends one way or the other. When approved, the standard B1/B2 visa for Indonesians is valid for 5 years with multiple entries. That is how long you can arrive, not how long you can stay.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>Six months is not guaranteed</h3>
+          <p>Tourists are normally given six months per visit. The officer can give less, and a business visit is often shorter. The date you are given always replaces the 180 days used for planning here.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>No stamp, still a date</h3>
+          <p>Many travellers no longer get a stamp with a date. Your last day is then in your online record. After every arrival, look up your <a href="https://i94.cbp.dhs.gov/" target="_blank" rel="noopener noreferrer">I-94 record</a> and check the Admit Until Date.</p>
+        </div>
+        <div class="tile tile-alt">
+          <h3>Miss the date, lose the visa</h3>
+          <p>Staying even one day past it voids the visa, whatever years are left. You then need a new one, normally from a US consulate in Indonesia. The exception is an extension you applied for in time.</p>
+        </div>
+      </div>
+
+      <div class="tile tile-alt countries">
+        <h3>Do not plan to use all six months</h3>
+        <p>A visitor visa is for a short trip by someone who lives elsewhere. A stay of months raises questions: how you paid for it, whether you worked, and whether you still live in Indonesia. An officer can ask them at your next entry, and a consulate at your next application. Either can refuse you, even if you left on time. This calculator warns you from 91 days. That line is ours, as US law sets no such number.</p>
+      </div>
+
+      <p class="meta">Checked 27 December 2026 against the <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Indonesia.html" target="_blank" rel="noopener noreferrer">US reciprocity schedule for Indonesia</a>, the State Department on <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html" target="_blank" rel="noopener noreferrer">visa expiration dates</a>, <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer">8 CFR 214.2(b)</a> and <a href="https://www.law.cornell.edu/uscode/text/8/1202" target="_blank" rel="noopener noreferrer">8 U.S.C. 1202(g)</a>. This is a planning tool, not legal advice. Border officers make the final decision.</p>
     </div>
   </section>
 </main>

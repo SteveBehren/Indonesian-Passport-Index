@@ -29,23 +29,37 @@
   /* ================= state: raw input values, exactly as typed ================= */
 
   const blankVisa = () => ({ from: "", until: "", days: "90" });
-  const state = { trips: [], visa: blankVisa() };
+  const state = {
+    kind: "eu", // the visa being planned: "eu" for Schengen type C, "us" for B1/B2
+    lists: { eu: [], us: [] },
+    get trips() { return this.lists[this.kind]; },
+    set trips(v) { this.lists[this.kind] = v; },
+    visa: blankVisa(),
+    usUntil: "",
+  };
+  const blankTrip = () => ({ in: "", out: "", by: "" });
+  const filled = (t) => t.in || t.out || t.by;
 
   function load() {
     let saved = null;
     try { saved = JSON.parse(lsGet(LS_STAY)); } catch { /* damaged entry: start empty */ }
     const iso = (v) => (M.toDay(v) == null ? "" : v);
-    if (saved && Array.isArray(saved.trips)) {
-      state.trips = saved.trips.filter(Boolean).map((t) => ({ in: iso(t.in), out: iso(t.out) })).filter((t) => t.in || t.out);
-      sortTrips();
-    }
-    if (saved && saved.visa) {
-      state.visa = { from: iso(saved.visa.from), until: iso(saved.visa.until), days: /^\d{1,2}$/.test(saved.visa.days) ? saved.visa.days : "90" };
-    }
-    if (!state.trips.length) state.trips.push({ in: "", out: "" });
+    saved = saved || {};
+    const us = saved.us || {};
+    const read = (list) => (Array.isArray(list) ? list : []).filter(Boolean).map((t) => ({ in: iso(t.in), out: iso(t.out), by: iso(t.by) })).filter(filled);
+    state.kind = saved.kind === "us" ? "us" : "eu";
+    state.lists = { eu: read(saved.trips), us: read(us.trips) };
+    state.usUntil = iso(us.until);
+    state.visa = saved.visa
+      ? { from: iso(saved.visa.from), until: iso(saved.visa.until), days: /^\d{1,2}$/.test(saved.visa.days) ? saved.visa.days : "90" }
+      : blankVisa();
+    Object.values(state.lists).forEach((l) => { sortTrips(l); if (!l.length) l.push(blankTrip()); });
   }
-  function save() { lsSet(LS_STAY, JSON.stringify({ trips: state.trips.filter((t) => t.in || t.out), visa: state.visa })); }
-  function sortTrips() { state.trips.sort((x, y) => (x.in || "9") < (y.in || "9") ? -1 : 1); }
+  function save() {
+    const { eu, us } = state.lists;
+    lsSet(LS_STAY, JSON.stringify({ kind: state.kind, trips: eu.filter(filled), visa: state.visa, us: { trips: us.filter(filled), until: state.usUntil } }));
+  }
+  function sortTrips(list) { list.sort((x, y) => (x.in || "9") < (y.in || "9") ? -1 : 1); }
 
   function wholeNumber(raw, max) {
     const n = Number(raw);
@@ -169,6 +183,106 @@
     }[stop];
   }
 
+  /* ================= checking a US B1/B2 visit ================= */
+
+  // US law gives no number at which a visit becomes suspicious. These two lines are this site's own.
+  const US_LONG = 90;
+  const US_VERY_LONG = 150;
+
+  /** Same row shape as evaluate(), plus caution: { title, text } for a stay that is allowed but costly. */
+  function evaluateUS() {
+    const now = today();
+    const until = M.toDay(state.usUntil);
+    const rows = state.trips.map((t) => {
+      const a = M.toDay(t.in), b = M.toDay(t.out), by = M.toDay(t.by);
+      const r = { kind: a == null ? "blank" : b == null ? "open" : "full", a, b, by, lines: [], facts: [] };
+      if (a != null && ((b != null && b < a) || (by != null && (by < a || by > a + 366)))) r.kind = "reversed";
+      return r;
+    });
+    const valid = rows.filter((r) => r.kind === "open" || r.kind === "full");
+
+    rows.forEach((r) => {
+      const { a, b, by } = r;
+      const say = (text, cls) => r.lines.push({ text, bad: cls === "bad", warn: cls === "warn" });
+      const fail = (text) => { if (!r.problem) r.problem = text; say(text, "bad"); };
+      const warn = (title, text) => { if (!r.caution) r.caution = { title, text }; say(text, "warn"); };
+      if (r.kind === "blank") { say("Add an entry date."); return; }
+      if (r.kind === "reversed") {
+        say(b != null && b < a ? "The exit date is before the entry date."
+          : by < a ? "The officer's date is before the entry date." : "The officer's date is more than a year after the entry date.", "bad");
+        return;
+      }
+
+      const v = M.checkVisit(r, until);
+      r.limit = v.limit;
+      if (v.expired) fail(`Your visa expires on ${date(until)}, so you cannot arrive on ${date(a)}.`);
+      const other = valid.findIndex((o) => o !== r && o.a < (b == null ? a + 1 : b) && a < (o.b == null ? o.a + 1 : o.b));
+      if (other >= 0) fail(`Overlaps trip ${rows.indexOf(valid[other]) + 1}. Check the dates.`);
+
+      const here = a <= now && (b == null || b >= now);
+      if (v.over) {
+        fail(by != null
+          ? `Your last day to leave is ${date(by)}. This trip overstays by ${days(v.over)}, which voids your visa.`
+          : `This trip is ${days(v.length)} long. Plan to leave by ${date(v.limit)}, because visitors are normally given six months at most.`);
+      } else if (b == null && here && now > v.limit) {
+        fail(by != null
+          ? `Your last day to leave was ${date(by)}. Staying past it voids your visa. If you have left, add the exit date.`
+          : `180 days passed on ${date(v.limit)}. Add the exit date, or check your I-94 record today.`);
+      } else if (b != null) say(`${days(v.length)}.`);
+
+      const length = b != null ? v.length : here ? now - a + 1 : 0;
+      if (length > US_LONG) {
+        warn(length >= US_VERY_LONG ? "This stay will look like living there" : "This is a long stay for a visitor",
+          length >= US_VERY_LONG
+            ? `${days(length)} is far longer than a normal holiday. Expect hard questions about money, work and your home in Indonesia. You can be refused at your next entry or visa application, even if you leave on time.`
+            : `${days(length)} can be allowed, but officers may ask how you paid for it, whether you worked and where you live. That can count against your next entry or visa application.`);
+      }
+
+      const before = rows.filter((o) => o.kind === "full" && o.b <= a && o !== r).sort((x, y) => y.b - x.b);
+      const voided = before.find((o) => o.by != null && o.b > o.by);
+      if (voided) warn("You need a new visa", `Trip ${rows.indexOf(voided) + 1} overstayed, which voided the visa used then. You need a new visa for this trip.`);
+      const last = before[0];
+      const gap = last ? a - last.b - 1 : 0;
+      if (last && last.b - last.a + 1 > US_LONG && gap < last.b - last.a + 1) {
+        warn("You are returning soon after a long stay", `Only ${days(Math.max(0, gap))} outside after a stay of ${days(last.b - last.a + 1)}. An officer may think you live in the US and refuse entry.`);
+      }
+
+      if (by == null && !v.over && (b == null || b >= now)) say("Planned on 180 days. The officer sets the real date when you arrive. Check your stamp and your I-94 record.");
+      r.facts = [[by == null ? "Latest exit to plan for" : "Last day to leave", date(v.limit)]];
+    });
+    return { rows, now, until };
+  }
+
+  function renderVerdictUS({ rows, now, until }) {
+    const nth = (test) => rows.findIndex(test);
+    const reversed = nth((r) => r.kind === "reversed");
+    const bad = nth((r) => r.problem);
+    // The trip that matters now: the one under way, else the next one, else the last one.
+    const dated = rows.filter((r) => r.limit != null).sort((x, y) => x.a - y.a);
+    const current = dated.find((r) => r.b == null || r.b >= now) || dated[dated.length - 1];
+    const careful = current && current.caution ? current : rows.find((r) => r.caution);
+    let box;
+    if (reversed >= 0) box = resultBox("bad", `Check the dates of trip ${reversed + 1}`, [rows[reversed].lines[0].text]);
+    else if (bad >= 0) box = resultBox("bad", `Trip ${bad + 1} has a problem`, [rows[bad].problem, rows[bad].caution && rows[bad].caution.text]);
+    else if (careful) box = resultBox("warn", careful.caution.title, [`Trip ${rows.indexOf(careful) + 1}: ${careful.caution.text}`]);
+    else if (!current) box = resultBox("", "No trips yet", ["Add your first trip to see the last day to leave."]);
+    else {
+      box = resultBox("ok", "No overstay", [current.by == null && (current.b == null || current.b >= now)
+        ? `Plan to leave by ${date(current.limit)} at the latest. The officer can give you less time.`
+        : "Every trip ends by its last day to leave."]);
+    }
+    fill($("verdict"), [box]);
+
+    const facts = [];
+    if (current) {
+      facts.push(...current.facts, ["Waiting time between trips", "None fixed"]);
+      if (until != null) facts.push(["Last day to arrive", date(until)]);
+    }
+    fill($("facts"), factRows(facts));
+    const old = $("facts").parentNode.querySelector(".meter");
+    if (old) old.remove();
+  }
+
   /* ================= rendering ================= */
 
   function el(tag, cls, text) {
@@ -187,7 +301,9 @@
   function factList(facts) { const dl = el("dl", "facts"); dl.append(...factRows(facts)); return dl; }
   function resultBox(tone, title, lines) {
     const box = el("div", `result ${tone}`);
-    box.append(el("h3", "", title), ...lines.filter(Boolean).map((t) => el("p", "", t)));
+    const h = el("h3", "", title);
+    if (tone === "warn") h.prepend(el("span", "dot eta"));
+    box.append(h, ...lines.filter(Boolean).map((t) => el("p", "", t)));
     return box;
   }
 
@@ -205,16 +321,22 @@
           <div class="fields">
             <div class="field"><label for="in${i}">Entry date</label><input type="date" id="in${i}" data-k="in" min="2000-01-01" max="2099-12-31" aria-describedby="out-text${i}" /></div>
             <div class="field"><label for="out${i}">Exit date</label><input type="date" id="out${i}" data-k="out" min="2000-01-01" max="2099-12-31" aria-describedby="out-text${i}" /></div>
+            ${state.kind === "us" ? `<div class="field field-wide"><label for="by${i}">Date from the officer, on your stamp or I-94 (after you arrive)</label><input type="date" id="by${i}" data-k="by" min="2000-01-01" max="2099-12-31" aria-describedby="out-text${i}" /></div>` : ""}
           </div>
           <div class="trip-out" id="out-text${i}"></div>
         </div>`;
-      li.querySelector('[data-k="in"]').value = t.in;
-      li.querySelector('[data-k="out"]').value = t.out;
+      li.querySelectorAll("[data-k]").forEach((f) => { f.value = t[f.dataset.k]; });
       return li;
     }));
   }
 
   function render() {
+    if (state.kind === "us") {
+      const res = evaluateUS();
+      renderRows(res.rows);
+      renderVerdictUS(res);
+      return;
+    }
     const { visa, error, badDays, crossed } = readVisa();
     const res = evaluate(visa);
 
@@ -224,13 +346,35 @@
     $("visaDays").setAttribute("aria-invalid", String(badDays));
     $("visaUntil").setAttribute("aria-invalid", String(crossed));
 
-    res.rows.forEach((r, i) => {
+    renderRows(res.rows);
+    renderVerdict(res, visa);
+  }
+
+  function renderRows(rows) {
+    rows.forEach((r, i) => {
       const li = $("trips").children[i];
-      fill(li.querySelector(".trip-out"), r.lines.map((l) => el("p", l.bad ? "is-bad" : "", l.text)).concat(r.facts.length ? [factList(r.facts)] : []));
+      fill(li.querySelector(".trip-out"), r.lines.map((l) => el("p", l.bad ? "is-bad" : l.warn ? "is-warn" : "", l.text)).concat(r.facts.length ? [factList(r.facts)] : []));
       li.querySelector('[data-k="out"]').setAttribute("aria-invalid", String(r.kind === "reversed"));
     });
+  }
 
-    renderVerdict(res, visa);
+  /** Shows the text, fields and trips that belong to the chosen visa. */
+  function paintKind() {
+    const kinds = [...$("kind").querySelectorAll("[data-kind]")];
+    $("kind").style.setProperty("--i", kinds.findIndex((b) => b.dataset.kind === state.kind));
+    kinds.forEach((b) => {
+      const on = b.dataset.kind === state.kind;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll("[data-for]").forEach((n) => { n.hidden = n.dataset.for !== state.kind; });
+  }
+  function setKind(kind) {
+    if (kind === state.kind) return;
+    state.kind = kind;
+    paintKind();
+    buildTrips();
+    changed();
   }
 
   function renderVerdict({ rows, full, open, now }, visa) {
@@ -283,6 +427,13 @@
   function changed() { save(); render(); }
 
   function bindCalculator() {
+    $("kind").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (b) setKind(b.dataset.kind); });
+    $("kind").addEventListener("keydown", (e) => {
+      if (!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) return;
+      e.preventDefault();
+      setKind(e.key === "Home" ? "eu" : e.key === "End" ? "us" : state.kind === "eu" ? "us" : "eu");
+      $("kind").querySelector('[aria-checked="true"]').focus();
+    });
     $("trips").addEventListener("input", (e) => {
       const k = e.target.dataset.k;
       if (!k) return;
@@ -294,18 +445,19 @@
       if (!b) return;
       const i = +b.closest(".trip").dataset.i;
       state.trips.splice(i, 1);
-      if (!state.trips.length) state.trips.push({ in: "", out: "" });
+      if (!state.trips.length) state.trips.push(blankTrip());
       buildTrips();
       changed();
       $(`in${Math.min(i, state.trips.length - 1)}`).focus();
     });
     $("addBtn").addEventListener("click", () => {
-      state.trips.push({ in: "", out: "" });
+      state.trips.push(blankTrip());
       buildTrips();
       changed();
       $(`in${state.trips.length - 1}`).focus();
     });
 
+    $("usUntil").addEventListener("input", (e) => { state.usUntil = e.target.value; changed(); });
     [["visaFrom", "from"], ["visaUntil", "until"], ["visaDays", "days"]].forEach(([id, k]) => {
       $(id).value = state.visa[k];
       $(id).addEventListener("input", (e) => { state.visa[k] = e.target.value; changed(); });
@@ -318,9 +470,9 @@
     clear.addEventListener("click", () => {
       if (!clear.dataset.sure) { clear.dataset.sure = "1"; clear.textContent = "Clear trips and visa?"; clear.focus(); return; }
       calm();
-      state.trips = [{ in: "", out: "" }];
-      state.visa = blankVisa();
-      ["From", "Until", "Days"].forEach((k) => { $(`visa${k}`).value = state.visa[k.toLowerCase()]; });
+      state.trips = [blankTrip()];
+      if (state.kind === "us") state.usUntil = ""; else state.visa = blankVisa();
+      fillVisa();
       buildTrips();
       changed();
     });
@@ -330,8 +482,14 @@
     window.addEventListener("storage", (e) => { if (e.key === LS_STAY) { load(); start(); } });
   }
 
-  function start() {
+  function fillVisa() {
     ["From", "Until", "Days"].forEach((k) => { $(`visa${k}`).value = state.visa[k.toLowerCase()]; });
+    $("usUntil").value = state.usUntil;
+  }
+
+  function start() {
+    fillVisa();
+    paintKind();
     buildTrips();
     render();
   }
@@ -389,5 +547,5 @@
   load();
   bindCalculator();
   start();
-  $("stay").hidden = false;
+  $("stay").hidden = $("kind").hidden = false;
 })();

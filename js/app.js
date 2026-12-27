@@ -84,6 +84,9 @@
     return String.fromCodePoint(...iso2.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
   }
   const catLabel = (k) => (state.data.categories[k] && state.data.categories[k].label) || k;
+  /** What a country asks for in words. A notice replaces the group's name until a second visa changes the rule. */
+  const noticeOf = (c, eff) => (c.notice && !eff.upgraded ? c.notice : null);
+  const statusLabel = (c, eff) => (noticeOf(c, eff) || { label: catLabel(eff.category) }).label;
   const refLabel = (code) => {
     const v = state.data.referenceVisas.find((r) => r.code === code);
     return v ? v.label.replace(/ Visa$/, "") : code;
@@ -214,8 +217,6 @@
     rows.push(["Updated", when(state.data.generated, MONTH_YEAR)]);
     $("glance").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="tnum">${esc(v)}</dd></div>`).join("");
     $("split").innerHTML = CATS.map((k) => `<i class="${CLS[k]}" style="flex-grow:${c[k]}"></i>`).join("");
-    $("legendUp").hidden = !up;
-    $("legendUpN").textContent = `Upgraded: ${up}`;
     $("upBtn").hidden = !up;
     $("upBtn").textContent = `Upgraded ${up}`;
     $("upBtn").setAttribute("aria-pressed", String(state.onlyUp));
@@ -224,8 +225,7 @@
   function buildLegend() {
     $("legend").innerHTML =
       CATS.map((k) => `<li><span class="dot ${CLS[k]}"></span>${esc(catLabel(k))}</li>`).join("") +
-      `<li><span class="dot home"></span>Indonesia</li>` +
-      `<li id="legendUp" hidden><span class="dot ring"></span><span id="legendUpN"></span></li>`;
+      `<li><span class="dot home"></span>Indonesia</li>`;
   }
 
   function renderStatic() {
@@ -516,14 +516,10 @@
       if (iso === HOME) cls.push("is-home");
       else if (eff) {
         cls.push("pick", `c-${CLS[eff.category]}`);
-        if (eff.upgraded) cls.push("up");
         if (!shown(eff)) cls.push("dim");
       }
       if (iso === state.selected) cls.push("is-selected");
-      nodes.forEach((node) => {
-        node.setAttribute("class", cls.join(" "));
-        if (eff && eff.upgraded) node.parentNode.appendChild(node); // its outline sits above the neighbours
-      });
+      nodes.forEach((node) => node.setAttribute("class", cls.join(" ")));
     });
     raiseSelected();
   }
@@ -532,7 +528,7 @@
     const c = state.byIso.get(iso);
     const eff = state.eff.get(iso);
     const tip = $("tip");
-    tip.innerHTML = `<b>${esc(c.name)}</b> <span>${esc(catLabel(eff.category))}${c.maxStay ? `, ${c.maxStay} days` : ""}${eff.upgraded ? `. Upgraded by your ${esc(refLabel(eff.via))} visa` : ""}</span>`;
+    tip.innerHTML = `<b>${esc(c.name)}</b> <span>${esc(statusLabel(c, eff))}${c.maxStay ? `, ${c.maxStay} days` : ""}${eff.upgraded ? `. Upgraded by your ${esc(refLabel(eff.via))} visa` : ""}</span>`;
     tip.hidden = false;
     moveTip(event);
   }
@@ -563,7 +559,7 @@
       const L = c.name[0].toUpperCase();
       let head = "";
       if (L !== last && /[A-Z]/.test(L)) { last = L; letters.add(L); head = `<li class="clist-letter" data-letter="${L}" aria-hidden="true">${L}</li>`; }
-      const meta = `${catLabel(eff.category)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
+      const meta = `${statusLabel(c, eff)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
       return head + `<li><button type="button" class="dest${eff.upgraded ? " up" : ""}" data-iso2="${c.iso2}" aria-current="${c.iso2 === state.selected}"><span class="dest-flag">${flag(c.iso2)}</span><span class="dest-main"><span class="dest-name">${esc(c.name)}</span><span class="dest-meta"><span class="dot ${CLS[eff.category]}"></span>${esc(meta)}</span>${eff.upgraded ? `<span class="dest-meta">With your ${esc(refLabel(eff.via))} visa</span>` : ""}</span>${eff.upgraded ? `<span class="up-tag">Upgraded</span>` : ""}</button></li>`;
     }).join("");
 
@@ -694,6 +690,7 @@
     }
     const eff = state.eff.get(c.iso2);
     const cat = eff.category;
+    const notice = noticeOf(c, eff);
     const box = cat === "visa_free" ? "ok" : cat === "visa_required" ? "bad" : "";
     const stay = stayText(c);
     const gov = c.isOfficialGov;
@@ -703,7 +700,7 @@
       : "";
 
     const facts = [["Allowed stay", stay || "See the official source"]];
-    if (eff.upgraded) facts.push(["Passport only", catLabel(c.baseline)]);
+    if (eff.upgraded) facts.push(["Passport only", c.notice ? c.notice.label : catLabel(c.baseline)]);
 
     body.innerHTML = `
       <div class="insp-main">
@@ -713,8 +710,8 @@
         <button type="button" class="icon-btn" id="inspClose" aria-label="Close details"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="result ${box}">
-        <h3>${box ? "" : `<span class="dot ${CLS[cat]}"></span>`}${esc(catLabel(cat))}</h3>
-        <p>${esc(TIER_TEXT[cat])}</p>
+        <h3>${box ? "" : `<span class="dot ${CLS[cat]}"></span>`}${esc(statusLabel(c, eff))}</h3>
+        <p>${esc(notice ? notice.text : TIER_TEXT[cat])}</p>
         ${unlocked}
       </div>
       <dl class="facts">${facts.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
@@ -743,7 +740,8 @@
     const stay = stayText(c);
     const link = shareLink(c);
     const text = [
-      `${c.name}: ${catLabel(eff.category)} for Indonesian passport holders.`,
+      `${c.name}: ${statusLabel(c, eff)} for Indonesian passport holders.`,
+      noticeOf(c, eff) ? noticeOf(c, eff).text : null,
       stay ? `Allowed stay: ${stay}.` : null,
       eff.upgraded ? `Unlocked by: ${refLabel(eff.via)} visa.` : null,
       `Official source: ${c.official.url}`,
@@ -923,7 +921,7 @@
     $("qEmpty").hidden = hits.length > 0;
     list.innerHTML = hits.map((c) => {
       const eff = state.eff.get(c.iso2);
-      const meta = `${catLabel(eff.category)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
+      const meta = `${statusLabel(c, eff)}${c.maxStay ? `, ${c.maxStay} days` : ""}`;
       return `<li><button type="button" class="res" data-iso2="${c.iso2}"><span class="dest-flag">${flag(c.iso2)}</span><span class="res-name">${esc(c.name)}</span><span class="res-meta">${esc(meta)}</span><span class="dot ${CLS[eff.category]}"></span></button></li>`;
     }).join("");
   }

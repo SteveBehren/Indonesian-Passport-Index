@@ -136,5 +136,24 @@ console.log("\n[4] random trips against a naive reading of the regulation");
   eq(`${checked} comparisons agree, ${overs} of them overstays`, mismatch, null);
 }
 
+console.log("\n[US] B1/B2 visits");
+{
+  const V = (a, b, by) => ({ a: D(a), b: b ? D(b) : null, by: by ? D(by) : null });
+  const plan = M.checkVisit(V("2027-01-01"), null);
+  eq("without the officer's date, plan on 180 days, arrival day included", iso(plan.limit), "2027-06-29");
+  eq("leaving on the officer's date is on time", M.checkVisit(V("2027-01-01", "2027-03-01", "2027-03-01"), null).over, 0);
+  eq("one day later is an overstay", M.checkVisit(V("2027-01-01", "2027-03-02", "2027-03-01"), null).over, 1);
+  eq("arriving on the expiry date is allowed, the day after is not", [D("2027-01-01"), D("2026-12-31")].map((u) => M.checkVisit(V("2027-01-01"), u).expired), [false, true]);
+  // CBP's own example: arrive 10 July, leave by 10 January. The planning limit must never pass that.
+  let late = 0;
+  for (let d = D("2027-01-01"); d < D("2031-01-01"); d++) {
+    const [y, m, day] = M.toISO(d).split("-").map(Number);
+    const end = new Date(Date.UTC(y, m - 1 + 6, 1));
+    const lastOfMonth = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+    if (M.checkVisit({ a: d, b: null, by: null }, null).limit > Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), Math.min(day, lastOfMonth)) / 864e5) late++;
+  }
+  eq("180 days never passes six calendar months, for every arrival day in four years", late, 0);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

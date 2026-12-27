@@ -186,7 +186,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 /* Links inside a sentence are underlined: colour alone cannot carry the difference (WCAG 1.4.1). */
-.caption a, .meta a { text-decoration: underline; text-underline-offset: 2px; }
+.caption a, .meta a, .tile p a { text-decoration: underline; text-underline-offset: 2px; }
 svg.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -536,7 +536,6 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.012
 .dot.eta { background: var(--c-eta); }
 .dot.req { background: var(--c-req); }
 .dot.home { background: var(--c-home); }
-.dot.ring { background: transparent; border: 2px solid var(--text); }
 .map-tools { display: flex; gap: 6px; flex: none; }
 
 .map-well { position: relative; flex: 1; display: flex; align-items: center; border-radius: 16px; background: var(--well); overflow: hidden; }
@@ -550,8 +549,6 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.012
 #worldMap path.c-eta { fill: var(--c-eta); }
 #worldMap path.c-req { fill: var(--c-req); }
 #worldMap path.is-home { fill: var(--c-home); }
-/* Upgraded by a second visa: outlined, so it does not rely on noticing a colour change. */
-#worldMap path.up { stroke: var(--text); stroke-width: 1px; }
 #worldMap path.is-selected { stroke: var(--text); stroke-width: 2.4px; }
 .map-tile .caption { padding: 12px 4px 0; }
 
@@ -613,6 +610,8 @@ body.map-full .to-top { display: none; }
 .result.ok h3 { color: var(--ok-title); }
 .result.bad { background: var(--bad-bg); border-color: var(--bad-border); }
 .result.bad h3 { color: var(--bad-title); }
+/* Allowed, but with a cost: amber fill, normal text colour, so contrast holds in both themes. */
+.result.warn { background: color-mix(in srgb, var(--c-eta) 14%, var(--tile-alt)); border-color: color-mix(in srgb, var(--c-eta) 50%, transparent); }
 .result .dot { width: 10px; height: 10px; }
 
 .facts { margin-top: 16px; }
@@ -682,7 +681,7 @@ body.map-full .to-top { display: none; }
 
 /* ---------- Sources ---------- */
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 48px; }
-@media (min-width: 1240px) { #rules .grid3 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { #rules .grid3, #usRules .grid3 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .defs { margin-top: 16px; }
 .defs h3 { margin-bottom: 8px; }
 .defs dl { display: grid; }
@@ -704,6 +703,8 @@ body.map-full .to-top { display: none; }
 .noscript { padding: 24px; border-radius: 20px; background: var(--tile); }
 
 /* ---------- Stay Calculator (stay-calculator.html) ---------- */
+.visa-seg { width: min(100%, 420px); margin-bottom: 24px; }
+.visa-seg .seg-n { font-size: 15px; }
 .stay { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; align-items: start; }
 .stay-col { display: grid; gap: 24px; min-width: 0; }
 .stay-side { position: sticky; top: calc(var(--nav-h) + 16px); }
@@ -723,9 +724,11 @@ body.map-full .to-top { display: none; }
 .trip-out { margin-top: 12px; }
 .tile .trip-out p { font-size: 14px; color: var(--text2); }
 .tile .trip-out p + p { margin-top: 4px; }
+.tile .trip-out .is-warn { color: var(--text); font-weight: 600; }
 .tile .trip-out .is-bad { color: var(--bad-title); font-weight: 600; }
 
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.field-wide { grid-column: 1 / -1; }
 .fields-visa { margin-top: 16px; }
 .fields-visa .field:last-child { grid-column: 1 / -1; }
 .grid2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }

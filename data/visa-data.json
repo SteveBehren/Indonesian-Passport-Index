@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-27",
   "passport": "Indonesia",
   "homeIso2": "ID",
   "fallbackSource": {
@@ -175,14 +175,20 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Standard tourist visa via embassy/consulate.",
+      "note": "Standard tourist visa from an Argentine embassy or consulate. Holders of a valid US visa can apply online for the AVE instead.",
       "overrideReason": "",
       "official": {
         "name": "Direccion Nacional de Migraciones",
-        "url": "https://www.migraciones.gov.ar/"
+        "url": "https://www.migraciones.gob.ar/ave/"
       },
       "isOfficialGov": true,
-      "bonus": {}
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Apply online for the AVE, Argentina's electronic authorisation for tourists. Needs a valid US visa in category B1, B2, J, O, P, E or H-1B. A green card does not count.",
+          "source": "Direccion Nacional de Migraciones, AVE country list"
+        }
+      }
     },
     {
       "iso2": "AM",
@@ -1589,16 +1595,20 @@
     {
       "iso2": "JP",
       "name": "Japan",
-      "baseline": "visa_required",
+      "baseline": "eta",
       "basis": "curated",
-      "maxStay": null,
-      "note": "Biometric e-passport (chip) holders can register once, in person, at a Japanese embassy/consulate for the JAVES visa waiver, 15-day visa-free stays, multiple entries once registered, no physical sticker. Holders of an ordinary (non-biometric) passport must instead apply for a standard embassy sticker visa; approved stays range 30-90 days depending on visa type and embassy discretion.",
+      "maxStay": 15,
+      "note": "Stays of up to 15 days, as often as you like, for 3 years or until the passport expires, whichever comes first. Register online through JAVES or at a Japanese embassy or consulate in Indonesia. For a longer stay, or to work, apply for a visa.",
       "overrideReason": "",
       "official": {
         "name": "Ministry of Foreign Affairs of Japan",
-        "url": "https://www.mofa.go.jp/j_info/visit/visa/"
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
       },
       "isOfficialGov": true,
+      "notice": {
+        "label": "Visa waiver (e-passport)",
+        "text": "For e-passport holders only. Register the passport with Japan before you fly. If your passport is not an e-passport, you still need a sticker visa from the Japanese embassy."
+      },
       "bonus": {
         "JP": {
           "status": "visa_free",
@@ -1772,14 +1782,14 @@
     {
       "iso2": "LS",
       "name": "Lesotho",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa-free.",
+      "maxStay": null,
+      "note": "Indonesia is not on Lesotho's visa-free list, and the online visa system is suspended. Lesotho's immigration office takes applications by email.",
       "overrideReason": "",
       "official": {
-        "name": "Lesotho e-Visa",
-        "url": "https://www.evisalesotho.com/"
+        "name": "Lesotho Ministry of Home Affairs",
+        "url": "https://www.homeaffairs.gov.ls/e-visa/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2214,10 +2224,10 @@
     {
       "iso2": "MZ",
       "name": "Mozambique",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "eta",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival, available to most nationalities.",
+      "note": "Visa-exempt for tourism and business. Apply for the ETA on the official portal at least 48 hours before you travel, and pay the processing fee.",
       "overrideReason": "",
       "official": {
         "name": "Mozambique e-Visa",
