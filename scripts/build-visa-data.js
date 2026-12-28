@@ -3,6 +3,7 @@
 //   scripts/raw/baseline.psv        canonical name, tier, allowed stay, note
 //   scripts/raw/tier-overrides.psv  countries reclassified, with a reason
 //   scripts/raw/bonus.psv           second-visa unlock rules
+//   scripts/raw/notices.psv         own label and notice for a country, where needed
 //   scripts/raw/official-links.psv  authoritative government link per country
 //
 // Precedence for the displayed category: tier override > baseline.
@@ -66,6 +67,7 @@ function main() {
   const bonusRows = readPSV("bonus.psv");
   const overrideRows = readPSV("tier-overrides.psv");
   const linkRows = readPSV("official-links.psv");
+  const notices = new Map(readPSV("notices.psv").map(([iso2, label, text]) => [iso2, { label, text }]));
 
   const overrides = new Map();
   for (const [iso2raw, category, reason] of overrideRows) {
@@ -115,6 +117,7 @@ function main() {
       overrideReason: override ? override.reason : "",
       official: link,
       isOfficialGov: links.has(iso2),
+      ...(notices.has(iso2) ? { notice: notices.get(iso2) } : {}),
       bonus: {},
     });
   }
@@ -122,7 +125,7 @@ function main() {
   let skippedBonus = 0;
   let appliedBonus = 0;
   for (const row of bonusRows) {
-    const [refRaw, , iso2raw, status, conditions, sourceNote] = row;
+    const [refRaw, , iso2raw, status, conditions, sourceNote, until] = row;
     const ref = (refRaw || "").toUpperCase().replace("NEWZEALAND", "NZ").replace("IRELAND", "IE");
     const iso2 = (iso2raw || "").toUpperCase();
     if (!VALID_REF.has(ref) || !VALID_CATS.has(status) || iso2.length !== 2) {
@@ -134,7 +137,7 @@ function main() {
       skippedBonus++;
       continue;
     }
-    country.bonus[ref] = { status, conditions: conditions || "", source: sourceNote || "" };
+    country.bonus[ref] = { status, conditions: conditions || "", source: sourceNote || "", ...(until ? { until } : {}) };
     appliedBonus++;
   }
 

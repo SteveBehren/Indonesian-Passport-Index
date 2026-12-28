@@ -16,7 +16,7 @@
 <script>try{if(localStorage.getItem("ipi-dyslexic")==="1")document.documentElement.dataset.dyslexic="true"}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="page-wide">
 
 <!-- Icon sprite. Interface icons are drawn in code: 1.5px strokes, round caps, current text colour. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -25,6 +25,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5h10v10M19 5 6 18"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -36,11 +37,11 @@
 <!-- ============ NAVIGATION BAR ============ -->
 <header class="gnav" id="gnav">
   <div class="gnav-in">
-    <a class="gnav-brand" href="#top">Indonesian Passport Index</a>
+    <a class="gnav-brand" href="#top"><img src="img/flag-id.png" width="21" height="14" alt="Indonesian" />Passport Index</a>
     <nav class="gnav-links" aria-label="Sections">
-      <a href="#explore">Explore</a>
-      <a href="#destinations">Destinations</a>
+      <a href="#top">Explore</a>
       <a href="#sources">Sources</a>
+      <a href="stay-calculator.html">Stay Calculator</a>
     </nav>
     <div class="gnav-tools">
       <button type="button" class="gnav-btn" id="searchBtn" aria-label="Search destinations" aria-expanded="false" aria-controls="searchPanel">
@@ -78,9 +79,9 @@
   <div class="fly-clip">
     <div class="fly-body">
       <nav class="menu-links" aria-label="Menu">
-        <a class="stag" style="--i:0" href="#explore">Explore</a>
-        <a class="stag" style="--i:1" href="#destinations">Destinations</a>
-        <a class="stag" style="--i:2" href="#sources">Sources</a>
+        <a class="stag" style="--i:0" href="#top">Explore</a>
+        <a class="stag" style="--i:1" href="#sources">Sources</a>
+        <a class="stag" style="--i:2" href="stay-calculator.html">Stay Calculator</a>
       </nav>
       <div class="menu-set stag" style="--i:3">
         <p class="label">Accessibility</p>
@@ -98,70 +99,75 @@
 <!-- ============ PAGE ============ -->
 <main id="main">
 
-  <!-- Explore: title, controls, map and detail -->
+  <!-- Explore: passport, map, and the list whose place the details take on large screens -->
   <section class="sec" id="top">
     <div class="wrap">
-      <header class="intro">
+      <header class="intro intro-dash">
         <p class="label">Indonesian passport</p>
         <h1>Where your passport can take you</h1>
         <p class="lead" id="heroLead">Visa requirements for every destination, with the official source one tap away.</p>
       </header>
 
-      <div class="controls" id="explore">
-        <div class="seg" id="seg" role="radiogroup" aria-label="Show destinations by requirement" style="--n:5; --i:0"></div>
-
-        <div class="visa-row">
-          <p class="label" id="visaLabel">I also hold a visa or permit from</p>
-          <button type="button" class="pill" id="resetBtn" hidden>Reset</button>
-          <div class="chips" id="chips" role="group" aria-labelledby="visaLabel"></div>
-        </div>
+      <div class="visa-row" id="visaRow">
+        <p class="label" id="visaLabel">I also hold a visa or permit from</p>
+        <button type="button" class="pill" id="resetBtn" hidden>Reset</button>
+        <div class="chips" id="chips" role="group" aria-labelledby="visaLabel"></div>
       </div>
 
-      <div class="explorer">
-        <section class="tile map-tile" id="mapTile" aria-label="World map of visa requirements">
-          <div class="map-head">
-            <ul class="legend" id="legend"></ul>
-            <div class="map-tools">
-              <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
-              <button type="button" class="icon-btn" id="zoomReset" aria-label="Reset the map view" title="Reset the map view"><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg></button>
-            </div>
-          </div>
-          <div class="map-well" id="mapWell">
-            <svg id="worldMap" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map coloured by visa requirement. The destinations list below is a text version."></svg>
-            <div class="tip" id="tip" hidden></div>
-          </div>
-          <p class="caption">Pinch, or hold Ctrl and scroll, to zoom. Prefer text? <a href="#destinations">Browse the list</a>.</p>
+      <div class="explorer" id="explore">
+        <section class="passport" id="passport" aria-label="Indonesian passport at a glance">
+          <img class="cover" src="img/passport-cover.webp" width="660" height="938" alt="Indonesian passport cover" />
+          <dl class="facts" id="glance"></dl>
         </section>
 
-        <aside class="tile inspector" id="inspector" aria-label="Destination details">
-          <div class="grab" aria-hidden="true"></div>
-          <div class="insp-scroll" id="inspBody"></div>
-        </aside>
+        <div class="map-col">
+          <section class="tile map-tile" id="mapTile" aria-label="World map of visa requirements">
+            <div class="map-head">
+              <ul class="legend" id="legend"></ul>
+              <div class="map-tools">
+                <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <button type="button" class="icon-btn" id="zoomReset" aria-label="Reset the map view" title="Reset the map view"><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg></button>
+                <button type="button" class="icon-btn" id="fullBtn" aria-label="Open the map full screen" title="Full screen"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg></button>
+              </div>
+            </div>
+            <div class="map-well" id="mapWell">
+              <svg id="worldMap" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map coloured by visa requirement. The destinations list is a text version."></svg>
+              <div class="tip" id="tip" hidden></div>
+            </div>
+            <p class="caption">Pinch, or hold Ctrl and scroll, to zoom.</p>
+          </section>
+
+          <div class="split" id="split" aria-hidden="true"></div>
+          <div class="seg" id="seg" role="radiogroup" aria-label="Show destinations by requirement" style="--n:5; --i:0"></div>
+        </div>
+
+        <div class="side">
+          <section class="tile list-tile" id="destinations" aria-labelledby="listTitle">
+            <div class="list-head">
+              <h2 id="listTitle" class="list-title"></h2>
+              <button type="button" class="pill up-pill" id="upBtn" aria-pressed="false" hidden></button>
+              <button type="button" class="link-btn" id="listAll" hidden>Show all</button>
+            </div>
+            <div class="search-field list-search">
+              <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="listQ" placeholder="Find a country" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Find a country in the list" />
+            </div>
+            <div class="list-body">
+              <div class="list-scroll" id="listScroll"><ul class="clist" id="countryList"></ul></div>
+              <div class="az" id="azRail" aria-hidden="true"></div>
+              <div class="az-bubble" id="azBubble" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <aside class="tile inspector" id="inspector" aria-label="Destination details">
+            <div class="grab" aria-hidden="true"></div>
+            <div class="insp-scroll" id="inspBody"></div>
+          </aside>
+        </div>
       </div>
 
       <noscript><p class="noscript">This dashboard draws its map with JavaScript. Turn it on to explore the destinations.</p></noscript>
-    </div>
-  </section>
-
-  <!-- Destinations: the text version of the map -->
-  <section class="sec sec-grey" id="destinations">
-    <div class="wrap">
-      <p class="label">Destinations</p>
-      <h2>Every destination, A to Z</h2>
-      <p class="lead">Select one to see its requirement, allowed stay and official source.</p>
-
-      <div class="tile tile-alt list-tile">
-        <div class="list-head">
-          <p id="listTitle" class="list-title"></p>
-          <button type="button" class="link-btn" id="listAll" hidden>Show all</button>
-        </div>
-        <div class="list-body">
-          <div class="list-scroll" id="listScroll"><ul class="clist" id="countryList"></ul></div>
-          <div class="az" id="azRail" aria-hidden="true"></div>
-          <div class="az-bubble" id="azBubble" aria-hidden="true"></div>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -24,3 +24,7 @@ Both typefaces are licensed under the SIL Open Font License 1.1 (https://openfon
 - **Atkinson Hyperlegible** (400 and 700, latin subset), `fonts/atkinson-latin-400.woff2` and `fonts/atkinson-latin-700.woff2`. Copyright 2020 Braille Institute of America, Inc. (https://brailleinstitute.org/freefont). Loaded only when a visitor switches on dyslexia-friendly mode.
 
 SF Pro is never bundled or hosted. Apple devices render it natively through the system font stack.
+
+## Images (`img/`)
+
+`passport-cover.webp` and `flag-id.png` were supplied by the site owner and resized for this site. The original source and licence of the passport cover drawing are not recorded here. Add them when known.

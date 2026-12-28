@@ -74,9 +74,12 @@ for (const c of countries) {
     if (!VALID_CATS.has(bonus.status)) {
       fail(`${where}: bonus[${ref}] has invalid status "${bonus.status}"`);
     }
+    if (bonus.until && !/^\d{4}-\d{2}-\d{2}$/.test(bonus.until)) fail(`${where}: bonus[${ref}] has a malformed until date "${bonus.until}"`);
     checkProse(`${where}: bonus[${ref}]`, bonus.conditions);
   }
 
+  if (c.notice && !(c.notice.label && c.notice.text)) fail(`${where}: notice needs a label and a text`);
+  checkProse(`${where}: notice`, c.notice && `${c.notice.label} ${c.notice.text}`);
   checkProse(`${where}: note`, c.note);
   checkProse(`${where}: overrideReason`, c.overrideReason);
   checkProse(`${where}: official.name`, c.official && c.official.name);

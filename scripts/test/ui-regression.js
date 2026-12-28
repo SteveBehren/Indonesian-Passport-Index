@@ -183,7 +183,7 @@ async function open(browser, opts, errs) {
   ok("no claim of live updating", !/updated daily|every day|refreshed automatically|real.time/i.test(text));
   ok("no beta or accuracy-warning wording", !/\bbeta\b|may not be accurate|unconfirmed|inferred/i.test(text));
   ok("keeps the not-legal-advice disclaimer", /not legal advice/i.test(text));
-  ok("states an updated date", /Updated: [A-Z][a-z]+ \d{4}/.test(text));
+  ok("states an updated date", /Updated: \d{1,2} [A-Z][a-z]+ \d{4}/.test(text));
   ok("exactly one H1", (await p.locator("h1").count()) === 1);
   await p.close();
 
@@ -227,6 +227,87 @@ async function open(browser, opts, errs) {
   await p.keyboard.press("Enter");
   await wait(p, 600);
   ok("keyboard: Enter on a list row opens its details", (await p.textContent("#inspBody")).includes(firstRow), firstRow);
+  await p.close();
+
+  /* ---------------- Explore dashboard ---------------- */
+  console.log("\n[8] Explore: passport, list beside the map, upgrades, full screen");
+  p = await open(browser, { viewport: { width: 1440, height: 900 } }, errs);
+  ok("Destinations is gone from the bar and the menu", !(await p.evaluate(() => [...document.querySelectorAll("nav a, .gnav-links a, .menu-links a")].some((a) => a.textContent.trim() === "Destinations"))));
+  const box = (s) => p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; }, s);
+  const [cover, mapB, list] = [await box(".cover"), await box("#mapTile"), await box("#destinations")];
+  ok("passport left, map centre, list right, tops level", cover.r < mapB.l && mapB.r < list.l && Math.abs(cover.t - list.t) < 2 && Math.abs(mapB.t - list.t) < 2, JSON.stringify([cover, mapB, list]));
+  ok("the bar shows the flag and Passport Index", await p.evaluate(() => { const b = document.querySelector(".gnav-brand"); return b.textContent.trim() === "Passport Index" && b.querySelector("img").naturalWidth > 0; }));
+  ok("the panel under the cover gives the full update date", /Updated\d{1,2} [A-Z][a-z]+ 20\d\d/.test(await p.textContent("#glance")), await p.textContent("#glance"));
+  ok("passport cover image loads", await p.evaluate(() => document.querySelector(".cover").naturalWidth > 0));
+  ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()));
+  await p.click('.chip[data-visa="US"]');
+  await wait(p, 600);
+  const upN = await p.locator(".up-tag").count();
+  ok("a visa marks its upgraded destinations in the list, button and panel alike", upN > 0 && (await p.textContent("#upBtn")) === `Upgraded ${upN}` && (await p.textContent("#glance")).includes(`Upgraded by your visas${upN}`), String(upN));
+  const look = (iso) => p.evaluate((i) => { const s = getComputedStyle(document.querySelector(`#worldMap path[data-iso2="${i}"]`)); return [s.fill, s.stroke, s.strokeWidth].join("|"); }, iso);
+  ok("an upgrade changes the map colour and draws no outline: Mexico looks like visa-free Thailand", (await look("MX")) === (await look("TH")));
+  ok("a US visa turns Argentina blue, like any eVisa country", /VoA \/ eVisa/.test(await p.textContent('.dest[data-iso2="AR"]')) && (await p.evaluate(() => document.querySelector('#worldMap path[data-iso2="AR"]').classList.contains("c-voa"))));
+  await p.click("#upBtn");
+  ok("the Upgraded button lists only those", (await p.locator(".dest").count()) === upN && (await p.locator(".up-tag").count()) === upN);
+  await p.click('.chip[data-visa="US"]');
+  ok("removing the visa drops the filter with it", (await p.locator(".dest").count()) === 198 && (await p.locator(".up-tag").count()) === 0);
+  {
+    // North Macedonia accepts a US visa until 31 December 2026, then the upgrade has to stop by itself.
+    const at = async (iso) => {
+      const q = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await q.clock.setFixedTime(new Date(iso));
+      await q.goto(URL, { waitUntil: "load" });
+      await wait(q, 1300);
+      await q.click('.chip[data-visa="US"]');
+      await wait(q, 400);
+      const on = await q.evaluate(() => !!document.querySelector('.dest[data-iso2="MK"] .up-tag'));
+      await q.close();
+      return on;
+    };
+    const [last, after] = await Promise.all([at("2026-12-31T12:00:00"), at("2027-01-01T12:00:00")]);
+    ok("a rule with an end date counts on its last day and stops the day after", last && !after, JSON.stringify({ last, after }));
+  }
+  await p.fill("#listQ", "japan");
+  ok("the list search narrows the list", (await p.locator(".dest").count()) === 1);
+  await p.locator(".dest").click();
+  await wait(p, 300);
+  ok("details take the place of the list and focus", await p.evaluate(() => document.getElementById("destinations").inert && document.activeElement.id === "inspTitle"));
+  ok("Japan says the waiver is for e-passports only", /Visa waiver \(e-passport\)[\s\S]*e-passport holders only[\s\S]*sticker visa from the Japanese embassy[\s\S]*15 days/.test(await p.innerText("#inspBody")));
+  await p.click("#inspClose");
+  ok("closing gives the list and focus back", await p.evaluate(() => !document.getElementById("destinations").inert && document.activeElement.dataset.iso2 === "JP"));
+  await p.click("#listAll");
+  ok("Show all clears the search", (await p.locator(".dest").count()) === 198 && (await p.inputValue("#listQ")) === "");
+
+  await p.click("#fullBtn");
+  await wait(p, 500);
+  let full = await box("#mapTile");
+  ok("the map fills the screen", full.l === 0 && full.t === 0 && Math.abs(full.r - (await p.evaluate(() => innerWidth))) < 20 && full.b >= 899, JSON.stringify(full));
+  ok("everything behind it is out of reach", await p.evaluate(() => ["gnav", "destinations", "sources", "foot", "seg"].every((id) => document.getElementById(id).inert)));
+  await p.click('.chip[data-visa="US"]');
+  ok("a visa can be switched on in full screen", (await p.locator(".chip[aria-pressed=\"true\"]").count()) === 1 && (await p.locator('#worldMap path.c-free[data-iso2="MX"]').count()) > 0);
+  await p.locator('#worldMap path[data-iso2="MX"]').first().dispatchEvent("click");
+  await wait(p, 300);
+  ok("a country opens beside the map, not over it", (await box("#mapWell")).r <= (await box("#inspector")).l && /Mexico/.test(await p.textContent("#inspBody")));
+  await p.click("#inspClose");
+  await p.click("#fullBtn");
+  await wait(p, 500);
+  ok("closing full screen restores the page", await p.evaluate(() => !document.body.classList.contains("map-full") && !document.fullscreenElement && !["gnav", "destinations", "sources", "foot", "seg"].some((id) => document.getElementById(id).inert) && document.getElementById("visaRow").nextElementSibling.id === "explore"));
+  await p.close();
+
+  p = await open(browser, { ...devices["iPhone 14 Pro"] }, errs);
+  await p.evaluate(() => { document.documentElement.requestFullscreen = undefined; }); // as on iPhone
+  await p.locator("#fullBtn").tap();
+  await wait(p, 400);
+  full = await box("#mapTile");
+  ok("phone without a full-screen mode still gets a full-window map", full.t === 0 && full.b >= (await p.evaluate(() => innerHeight)) - 1 && (await box("#mapWell")).h > 250, JSON.stringify(full));
+  await p.locator('#worldMap path[data-iso2="AU"]').first().dispatchEvent("click");
+  await wait(p, 600);
+  ok("the sheet opens above the full-screen map", await p.evaluate(() => { const r = document.getElementById("inspector").getBoundingClientRect(); return !!document.elementFromPoint(r.left + r.width / 2, r.top + 40).closest("#inspector"); }));
+  await p.locator("#inspClose").tap();
+  await wait(p, 700);
+  await p.keyboard.press("Escape");
+  await wait(p, 200);
+  ok("Escape leaves the full-screen map", !(await p.evaluate(() => document.body.classList.contains("map-full"))));
   await p.close();
 
   console.log(`\nconsole and page errors: ${JSON.stringify(errs)}`);
