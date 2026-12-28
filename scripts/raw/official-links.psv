@@ -21,7 +21,7 @@ KH|Cambodia e-Visa (MFA)|https://www.evisa.gov.kh/
 LA|Lao PDR e-Visa|https://laoevisa.gov.la/
 MM|Myanmar e-Visa (Ministry of Immigration)|https://evisa.moip.gov.mm/
 BN|Brunei Immigration Department|http://www.immigration.gov.bn/
-TL|Timor-Leste Migration Service|https://migracao.gov.tl/
+TL|Timor-Leste Migration Service|https://migracao.gov.tl/wp/visa-exemptions/
 
 # ---- East & South Asia ----
 JP|Ministry of Foreign Affairs of Japan|https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html
@@ -37,7 +37,7 @@ BD|Bangladesh Visa Portal|https://www.visa.gov.bd/
 PK|Pakistan Online Visa System (NADRA)|https://visa.nadra.gov.pk/
 MV|Maldives Immigration|https://www.immigration.gov.mv/
 BT|Bhutan Department of Immigration|https://www.immi.gov.bt/
-MN|Mongolia Immigration Agency|https://immigration.gov.mn/
+MN|Mongolia e-Visa|https://evisa.mn/
 
 # ---- Oceania ----
 AU|Department of Home Affairs|https://immi.homeaffairs.gov.au/
@@ -46,8 +46,8 @@ FJ|Fiji Immigration Department|https://www.immigration.gov.fj/
 PG|PNG Immigration & Citizenship Authority|https://ica.gov.pg/
 WS|Samoa Immigration|https://www.samoaimmigration.gov.ws/
 TO|Tonga Immigration Division|https://www.immigration.gov.to/
-VU|Vanuatu Department of Immigration|https://immigration.gov.vu/
-SB|Solomon Islands Immigration|https://www.immigration.gov.sb/
+VU|Vanuatu Department of Immigration|https://immigration.gov.vu/visa-exempted-countries/
+SB|Solomon Islands Immigration|https://immigration.gov.sb/mutual-visa-indonesia/
 
 # ---- North America ----
 US|U.S. Department of State|https://travel.state.gov/content/travel/en/us-visas.html
@@ -91,10 +91,10 @@ CY|Cyprus Ministry of Foreign Affairs|https://www.mfa.gov.cy/
 LI|Liechtenstein National Administration|https://www.llv.li/
 TR|Republic of Turkiye Electronic Visa|https://www.evisa.gov.tr/
 RS|Serbian Ministry of Foreign Affairs|https://www.mfa.gov.rs/en
-AL|Albania e-Visa|https://e-visa.al/
-ME|Government of Montenegro|https://www.gov.me/en
-MK|North Macedonia Ministry of Foreign Affairs|https://www.mfa.gov.mk/en
-BA|Bosnia and Herzegovina Ministry of Foreign Affairs|http://www.mvp.gov.ba/
+AL|Albanian Ministry for Europe and Foreign Affairs|https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/
+ME|Government of Montenegro, visa regime for Indonesia|https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/indonesia
+MK|North Macedonia Ministry of Foreign Affairs|https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm
+BA|Bosnia and Herzegovina Ministry of Foreign Affairs|https://mvp.gov.ba/en/visa
 XK|Republic of Kosovo Ministry of Foreign Affairs|https://mfa-ks.net/en
 MD|Moldova e-Visa|https://evisa.gov.md/
 UA|Ukraine e-Visa (MFA)|https://evisa.mfa.gov.ua/
@@ -117,11 +117,11 @@ SA|Saudi Arabia Visa (Visit Saudi)|https://visa.visitsaudi.com/
 QA|Qatar Ministry of Interior Portal|https://portal.moi.gov.qa/
 KW|Kuwait e-Visa (Ministry of Interior)|https://evisa.moi.gov.kw/
 BH|Bahrain e-Visa|https://www.evisa.gov.bh/
-OM|Oman e-Visa (Royal Oman Police)|https://evisa.rop.gov.om/
+OM|Royal Oman Police, visa exemptions|https://www.rop.gov.om/english/VisaExempt.aspx
 JO|Jordan Ministry of Interior|https://www.moi.gov.jo/
 IL|Israel Population and Immigration Authority|https://www.gov.il/en/departments/population_and_immigration_authority
 LB|Lebanon General Security|https://www.general-security.gov.lb/en
-IQ|Iraq Ministry of Foreign Affairs|https://www.mofa.gov.iq/
+IQ|Iraq e-Visa (Ministry of Interior)|https://evisa.iq/en
 IR|Iran e-Visa (MFA)|https://evisatraveller.mfa.ir/
 
 # ---- Africa ----
@@ -129,18 +129,18 @@ EG|Egypt e-Visa|https://visa2egypt.gov.eg/
 MA|Kingdom of Morocco Consular Services|https://www.consulat.ma/
 TN|Tunisia Ministry of Foreign Affairs|https://www.diplomatie.gov.tn/
 DZ|Algeria Ministry of Foreign Affairs|https://www.mfa.gov.dz/
-LY|Libya Ministry of Foreign Affairs|https://foreign.gov.ly/
+LY|Libya e-Visa|https://evisa.gov.ly/
 ZA|South Africa Department of Home Affairs|https://www.dha.gov.za/
 KE|Kenya Electronic Travel Authorisation|https://www.etakenya.go.ke/
 TZ|Tanzania Immigration Services|https://visa.immigration.go.tz/
 UG|Uganda Immigration e-Visa|https://visas.immigration.go.ug/
-RW|Rwanda Irembo Services|https://irembo.gov.rw/
+RW|Rwanda Directorate General of Immigration|https://www.migration.gov.rw/
 ET|Ethiopia e-Visa|https://www.evisa.gov.et/
 NG|Nigeria Immigration Service|https://immigration.gov.ng/
 GH|Ghana Immigration Service|https://www.gis.gov.gh/
 ZM|Zambia Immigration e-Services|https://www.zambiaimmigration.gov.zm/
 ZW|Zimbabwe e-Visa|https://www.evisa.gov.zw/
-BW|Botswana Immigration|https://www.gov.bw/
+BW|Botswana e-Visa|https://evisa.gov.bw/
 NA|Namibia Ministry of Home Affairs|https://mhaiss.gov.na/
 MZ|Mozambique e-Visa|https://evisa.gov.mz/
 MU|Mauritius Passport and Immigration Office|https://passport.govmu.org/
@@ -154,7 +154,7 @@ GN|Guinea e-Visa|https://visa-guinee.gov.gn/
 AO|Angola Migration and Foreigners Service|https://www.smevisa.gov.ao/
 CD|DR Congo Directorate General of Migration|https://evisa.gouv.cd/
 SD|Sudan Ministry of Foreign Affairs|https://www.mofa.gov.sd/
-SS|South Sudan Directorate of Nationality|https://www.moi.gov.ss/
+SS|South Sudan e-Visa|https://evisa.gov.ss/eligibility.html
 SO|Somalia Immigration and Naturalization|https://immigration.gov.so/
 DJ|Djibouti e-Visa|https://www.evisa.gouv.dj/
 LS|Lesotho Ministry of Home Affairs|https://www.homeaffairs.gov.ls/e-visa/
@@ -170,7 +170,7 @@ CV|Cabo Verde EASE Portal|https://www.ease.gov.cv/
 ST|Sao Tome and Principe e-Visa|https://www.smf.st/
 GQ|Equatorial Guinea Ministry of Foreign Affairs|https://guineaecuatorialpress.com/
 ER|Eritrea Ministry of Information|https://shabait.com/
-MR|Mauritania Ministry of Foreign Affairs|https://diplomatie.gov.mr/
+MR|Mauritania e-Visa (ANRPTS)|https://anrpts.gov.mr/visa/requestvisa
 GM|Gambia Immigration Department|https://www.gid.gov.gm/
 GW|Guinea-Bissau Ministry of Foreign Affairs|https://www.gov.gw/
 BI|Burundi Ministry of Foreign Affairs|https://mae.gov.bi/
@@ -187,10 +187,10 @@ CO|Colombia Ministry of Foreign Affairs|https://www.cancilleria.gov.co/
 EC|Ecuador Ministry of Foreign Affairs|https://www.cancilleria.gob.ec/
 UY|Government of Uruguay|https://www.gub.uy/tramites/
 BO|Bolivia Ministry of Foreign Affairs|https://cancilleria.gob.bo/
-PY|Paraguay e-Visa|https://www.mre.gov.py/
+PY|Paraguay Ministry of Foreign Affairs, visa on arrival|https://www.mre.gov.py/visas-de-arribo-new/
 VE|Venezuela Ministry of Foreign Affairs|https://mppre.gob.ve/
 GY|Guyana Ministry of Home Affairs|https://moha.gov.gy/
-SR|Suriname e-Visa|https://evisa.sr/
+SR|Suriname entry fee and e-Visa portal|https://suriname.vfsevisa.com/
 CR|Costa Rica Directorate of Migration|https://www.migracion.go.cr/
 PA|Panama National Migration Service|https://www.migracion.gob.pa/
 GT|Guatemala Institute of Migration|https://igm.gob.gt/
@@ -200,8 +200,16 @@ NI|Nicaragua Directorate of Migration|https://www.migob.gob.ni/
 CU|Cuba Ministry of Foreign Affairs|https://www.minrex.gob.cu/
 DO|Dominican Republic Directorate of Migration|https://www.migracion.gob.do/
 JM|Jamaica Passport, Immigration and Citizenship Agency|https://www.pica.gov.jm/
-TT|Trinidad and Tobago Immigration Division|https://www.nationalsecurity.gov.tt/
+TT|Trinidad and Tobago Immigration Division|https://homelandsecurity.gov.tt/divisions/immigrationdivision/evisa-online/
 BB|Barbados Immigration Department|https://www.gov.bb/
 BS|Bahamas Department of Immigration|https://www.immigration.gov.bs/
-BZ|Belize Immigration Department|https://www.immigration.gov.bz/
+BZ|Belize Immigration Department|https://immigration.gov.bz/visa/visa-who-qualify/
 HT|Haiti Ministry of Foreign Affairs|https://www.mae.gouv.ht/
+
+# ---- Added in the December 2026 review ----
+AG|Antigua and Barbuda Immigration Department|https://immigration.gov.ag/visa-services/visa-on-arrival/
+KN|Saint Kitts and Nevis eTA|https://www.knatravelform.kn/
+KI|Kiribati Ministry of Foreign Affairs|https://www.mfa.gov.ki/
+DM|Government of Dominica|https://dominica.gov.dm/services/passports-and-travel-documents-non-nationals/do-i-need-a-visa-to-enter-into-dominica
+LC|Government of Saint Lucia|https://www.govt.lc/services/apply-for-saint-lucia-non-immigrant-visa
+PS|Israel Population and Immigration Authority|https://israel-entry.piba.gov.il/

@@ -40,10 +40,23 @@ Editing a source file and rebuilding diffs the result against the previous build
 tier or allowed-stay change is written to `data/changelog.json` with today's date and
 appears in the site's **Recent policy changes** section automatically.
 
+**A rule with an end date:** put the last valid day (YYYY-MM-DD) in the `Until` column of `bonus.psv`. The site stops applying it the day after. North Macedonia's US and UK rows end on 31 December 2026, so remove them or extend the date once the ministry announces its decision.
+
+### December 2026 review
+
+All 198 destinations were checked on 27 and 28 December 2026, against official pages wherever one could be read. For the ones below, no current official page stating the rule for Indonesians could be read, so the entry rests on secondary sources or on the previous data. Check these first next time:
+
+- Shown as visa-free: Brunei, Chile, Haiti, Iran, Laos, Morocco, Tunisia, Venezuela.
+- Shown as VoA / eVisa: Bahrain, Benin, Burundi, Jordan, Kyrgyzstan, Malawi, Marshall Islands, Palau, Zambia.
+- Shown as ETA: Saint Kitts and Nevis (the eTA is official, the 30-day stay is not).
+- Shown as visa required: Afghanistan, Central African Republic, El Salvador, Eritrea, Honduras, Nauru, Nicaragua, Niger, North Korea, Republic of the Congo, Sudan, Syria, Turkmenistan, Yemen.
+
+An online visa counts as blue only when a tourist can get it in a few days with ordinary travel documents. Online visas that need an invitation, a sponsor, certified papers or bank statements stay red.
+
 ### Sources
 
 - **Official government links**, [`scripts/raw/official-links.psv`](scripts/raw/official-links.psv)
-  maps 175 of 198 destinations to their immigration department, e-visa portal, or foreign
+  maps 181 of 198 destinations to their immigration department, e-visa portal, or foreign
   ministry. This is the authority, and every country's detail panel links to it.
 - **IATA Travel Centre**, the fallback for the remaining destinations. A wrong "official"
   link is worse than an honest fallback, so countries are left out of the link table

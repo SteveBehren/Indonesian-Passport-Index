@@ -183,7 +183,7 @@ async function open(browser, opts, errs) {
   ok("no claim of live updating", !/updated daily|every day|refreshed automatically|real.time/i.test(text));
   ok("no beta or accuracy-warning wording", !/\bbeta\b|may not be accurate|unconfirmed|inferred/i.test(text));
   ok("keeps the not-legal-advice disclaimer", /not legal advice/i.test(text));
-  ok("states an updated date", /Updated: [A-Z][a-z]+ \d{4}/.test(text));
+  ok("states an updated date", /Updated: \d{1,2} [A-Z][a-z]+ \d{4}/.test(text));
   ok("exactly one H1", (await p.locator("h1").count()) === 1);
   await p.close();
 
@@ -237,6 +237,7 @@ async function open(browser, opts, errs) {
   const [cover, mapB, list] = [await box(".cover"), await box("#mapTile"), await box("#destinations")];
   ok("passport left, map centre, list right, tops level", cover.r < mapB.l && mapB.r < list.l && Math.abs(cover.t - list.t) < 2 && Math.abs(mapB.t - list.t) < 2, JSON.stringify([cover, mapB, list]));
   ok("the bar shows the flag and Passport Index", await p.evaluate(() => { const b = document.querySelector(".gnav-brand"); return b.textContent.trim() === "Passport Index" && b.querySelector("img").naturalWidth > 0; }));
+  ok("the panel under the cover gives the full update date", /Updated\d{1,2} [A-Z][a-z]+ 20\d\d/.test(await p.textContent("#glance")), await p.textContent("#glance"));
   ok("passport cover image loads", await p.evaluate(() => document.querySelector(".cover").naturalWidth > 0));
   ok("no upgraded marker without a visa", (await p.locator(".up-tag").count()) === 0 && !(await p.locator("#upBtn").isVisible()));
   await p.click('.chip[data-visa="US"]');
@@ -250,6 +251,22 @@ async function open(browser, opts, errs) {
   ok("the Upgraded button lists only those", (await p.locator(".dest").count()) === upN && (await p.locator(".up-tag").count()) === upN);
   await p.click('.chip[data-visa="US"]');
   ok("removing the visa drops the filter with it", (await p.locator(".dest").count()) === 198 && (await p.locator(".up-tag").count()) === 0);
+  {
+    // North Macedonia accepts a US visa until 31 December 2026, then the upgrade has to stop by itself.
+    const at = async (iso) => {
+      const q = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await q.clock.setFixedTime(new Date(iso));
+      await q.goto(URL, { waitUntil: "load" });
+      await wait(q, 1300);
+      await q.click('.chip[data-visa="US"]');
+      await wait(q, 400);
+      const on = await q.evaluate(() => !!document.querySelector('.dest[data-iso2="MK"] .up-tag'));
+      await q.close();
+      return on;
+    };
+    const [last, after] = await Promise.all([at("2026-12-31T12:00:00"), at("2027-01-01T12:00:00")]);
+    ok("a rule with an end date counts on its last day and stops the day after", last && !after, JSON.stringify({ last, after }));
+  }
   await p.fill("#listQ", "japan");
   ok("the list search narrows the list", (await p.locator(".dest").count()) === 1);
   await p.locator(".dest").click();

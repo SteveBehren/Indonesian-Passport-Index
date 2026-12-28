@@ -72,7 +72,6 @@
   function lsGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function lsSet(key, val) { try { localStorage.setItem(key, val); } catch { /* private mode */ } }
 
-  const MONTH_YEAR = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const DAY_MONTH_YEAR = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   function when(iso, fmt) {
     const d = new Date(`${iso}T00:00:00Z`);
@@ -101,9 +100,10 @@
   /** Best status for a country given the second visas currently selected. */
   function effective(country) {
     let best = { category: country.baseline, upgraded: false, via: null, rule: null };
+    const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local
     for (const code of state.visas) {
       const rule = country.bonus && country.bonus[code];
-      if (rule && RANK[rule.status] < RANK[best.category]) {
+      if (rule && !(rule.until && today > rule.until) && RANK[rule.status] < RANK[best.category]) {
         best = { category: rule.status, upgraded: true, via: code, rule };
       }
     }
@@ -214,7 +214,7 @@
     const open = c.all - c.visa_required;
     const rows = [["No embassy visa", `${open} of ${c.all}`], ["Share of destinations", `${Math.round((open / c.all) * 100)}%`]];
     if (state.visas.size) rows.push(["Upgraded by your visas", String(up)]);
-    rows.push(["Updated", when(state.data.generated, MONTH_YEAR)]);
+    rows.push(["Updated", when(state.data.generated, DAY_MONTH_YEAR)]);
     $("glance").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="tnum">${esc(v)}</dd></div>`).join("");
     $("split").innerHTML = CATS.map((k) => `<i class="${CLS[k]}" style="flex-grow:${c[k]}"></i>`).join("");
     $("upBtn").hidden = !up;
@@ -239,7 +239,7 @@
       (k) => `<div class="row"><dt><span class="dot ${CLS[k]}"></span>${esc(catLabel(k))}</dt><dd>${esc(TIER_DEF[k])}</dd></div>`
     ).join("");
 
-    $("dataMeta").textContent = `Updated: ${when(d.generated, MONTH_YEAR)}. ${d.countries.length} destinations tracked.`;
+    $("dataMeta").textContent = `Updated: ${when(d.generated, DAY_MONTH_YEAR)}. ${d.countries.length} destinations tracked.`;
     renderChanges();
   }
 
@@ -723,7 +723,7 @@
         <a class="btn btn-primary" href="${esc(c.official.url)}" target="_blank" rel="noopener noreferrer">${gov ? "Check official source" : "Check IATA Travel Centre"}<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         <button type="button" class="btn btn-secondary btn-sm" id="inspCopy">Copy summary</button>
       </div>
-      <p class="insp-src">Source: ${esc(c.official.name)}. Updated: ${esc(when(state.data.generated, MONTH_YEAR))}.</p>
+      <p class="insp-src">Source: ${esc(c.official.name)}. Updated: ${esc(when(state.data.generated, DAY_MONTH_YEAR))}.</p>
       </div>`;
 
     $("inspClose").addEventListener("click", deselect);

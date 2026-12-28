@@ -1,6 +1,342 @@
 {
-  "updated": "2026-12-27T23:53:38.804Z",
+  "updated": "2026-12-28T00:14:09.272Z",
   "entries": [
+    {
+      "date": "2026-12-28",
+      "iso2": "AL",
+      "name": "Albania",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "AG",
+      "name": "Antigua and Barbuda",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "AM",
+      "name": "Armenia",
+      "type": "category",
+      "from": "visa_free",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "BT",
+      "name": "Bhutan",
+      "type": "category",
+      "from": "visa_required",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "BA",
+      "name": "Bosnia and Herzegovina",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "BW",
+      "name": "Botswana",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "CD",
+      "name": "Democratic Republic of the Congo",
+      "type": "stay",
+      "from": 30,
+      "to": 7
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "GA",
+      "name": "Gabon",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "GM",
+      "name": "Gambia",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "GD",
+      "name": "Grenada",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "IQ",
+      "name": "Iraq",
+      "type": "category",
+      "from": "visa_required",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "CI",
+      "name": "Ivory Coast",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "KI",
+      "name": "Kiribati",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "MG",
+      "name": "Madagascar",
+      "type": "stay",
+      "from": 90,
+      "to": 60
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "MN",
+      "name": "Mongolia",
+      "type": "category",
+      "from": "visa_required",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "ME",
+      "name": "Montenegro",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "MM",
+      "name": "Myanmar",
+      "type": "stay",
+      "from": 30,
+      "to": 14
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "OM",
+      "name": "Oman",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_free"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "PK",
+      "name": "Pakistan",
+      "type": "stay",
+      "from": 30,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "PS",
+      "name": "Palestine",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "RU",
+      "name": "Russia",
+      "type": "stay",
+      "from": 16,
+      "to": 30
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "RW",
+      "name": "Rwanda",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_free"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "KN",
+      "name": "Saint Kitts and Nevis",
+      "type": "category",
+      "from": "visa_free",
+      "to": "eta"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "LC",
+      "name": "Saint Lucia",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "WS",
+      "name": "Samoa",
+      "type": "stay",
+      "from": 60,
+      "to": 90
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SN",
+      "name": "Senegal",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SC",
+      "name": "Seychelles",
+      "type": "category",
+      "from": "visa_free",
+      "to": "eta"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SS",
+      "name": "South Sudan",
+      "type": "category",
+      "from": "visa_required",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "SR",
+      "name": "Suriname",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_free"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_free"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "TH",
+      "name": "Thailand",
+      "type": "stay",
+      "from": 60,
+      "to": 30
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "TL",
+      "name": "Timor-Leste",
+      "type": "category",
+      "from": "voa_or_easy_evisa",
+      "to": "visa_free"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "TO",
+      "name": "Tonga",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "TN",
+      "name": "Tunisia",
+      "type": "stay",
+      "from": 90,
+      "to": 30
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "UA",
+      "name": "Ukraine",
+      "type": "category",
+      "from": "visa_free",
+      "to": "voa_or_easy_evisa"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "type": "category",
+      "from": "visa_free",
+      "to": "visa_required"
+    },
+    {
+      "date": "2026-12-28",
+      "iso2": "VN",
+      "name": "Vietnam",
+      "type": "stay",
+      "from": 30,
+      "to": 14
+    },
     {
       "date": "2026-12-27",
       "iso2": "JP",

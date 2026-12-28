@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "passport": "Indonesia",
   "homeIso2": "ID",
   "fallbackSource": {
@@ -76,14 +76,14 @@
     {
       "iso2": "AL",
       "name": "Albania",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Seasonal (Apr-Oct) unilateral waiver since 2024.",
+      "note": "Visa or e-visa needed before you travel. Holders of a used, multiple-entry Schengen, US or UK visa enter visa-free.",
       "overrideReason": "",
       "official": {
-        "name": "Albania e-Visa",
-        "url": "https://e-visa.al/"
+        "name": "Albanian Ministry for Europe and Foreign Affairs",
+        "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
       },
       "isOfficialGov": true,
       "bonus": {
@@ -157,17 +157,33 @@
     {
       "iso2": "AG",
       "name": "Antigua and Barbuda",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Bilateral exemption.",
+      "note": "Indonesia is not on the visa-exempt list. A visa on arrival is only for holders of a valid US, UK, Canadian or Schengen visa or residence card.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Antigua and Barbuda Immigration Department",
+        "url": "https://immigration.gov.ag/visa-services/visa-on-arrival/"
       },
-      "isOfficialGov": false,
-      "bonus": {}
+      "isOfficialGov": true,
+      "bonus": {
+        "US": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa on arrival for tourists with a valid US visa or green card, a return ticket and enough funds.",
+          "source": "Antigua and Barbuda Immigration, visa on arrival"
+        },
+        "UK": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa on arrival for tourists with a valid UK visa or residence card, a return ticket and enough funds.",
+          "source": "Antigua and Barbuda Immigration, visa on arrival"
+        },
+        "SCHENGEN": {
+          "status": "voa_or_easy_evisa",
+          "conditions": "Visa on arrival for tourists with a valid Schengen visa or residence card, a return ticket and enough funds.",
+          "source": "Antigua and Barbuda Immigration, visa on arrival"
+        }
+      }
     },
     {
       "iso2": "AR",
@@ -193,10 +209,10 @@
     {
       "iso2": "AM",
       "name": "Armenia",
-      "baseline": "visa_free",
+      "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 180,
-      "note": "Unilateral exemption since 2013; VOA also available as an alternative.",
+      "maxStay": 120,
+      "note": "e-visa online, for stays of up to 120 days. No invitation letter needed.",
       "overrideReason": "",
       "official": {
         "name": "Armenia e-Visa (MFA)",
@@ -268,7 +284,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "eVisa required, online application.",
+      "note": "e-visa online.",
       "overrideReason": "",
       "official": {
         "name": "Bahamas Department of Immigration",
@@ -364,14 +380,25 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "note": "Embassy visa required. Holders of a valid multiple-entry US, Schengen or Canadian visa enter visa-free for up to 30 days.",
       "overrideReason": "",
       "official": {
         "name": "Belize Immigration Department",
-        "url": "https://www.immigration.gov.bz/"
+        "url": "https://immigration.gov.bz/visa/visa-who-qualify/"
       },
       "isOfficialGov": true,
-      "bonus": {}
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Needs a valid multiple-entry US visa or a green card. Up to 30 days.",
+          "source": "Belize Immigration, visa exemptions"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Needs a valid multiple-entry Schengen visa. Up to 30 days.",
+          "source": "Belize Immigration, visa exemptions"
+        }
+      }
     },
     {
       "iso2": "BJ",
@@ -391,10 +418,10 @@
     {
       "iso2": "BT",
       "name": "Bhutan",
-      "baseline": "visa_required",
+      "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Must be arranged through a licensed tour agency plus a Sustainable Development Fee.",
+      "note": "Apply online yourself or through a tour operator. Reviewed within 5 working days. You pay the US$40 visa fee and the Sustainable Development Fee of US$100 per day when you apply.",
       "overrideReason": "",
       "official": {
         "name": "Bhutan Department of Immigration",
@@ -421,14 +448,14 @@
     {
       "iso2": "BA",
       "name": "Bosnia and Herzegovina",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa-free.",
+      "note": "Embassy visa required. Only diplomatic and official passports are exempt.",
       "overrideReason": "",
       "official": {
         "name": "Bosnia and Herzegovina Ministry of Foreign Affairs",
-        "url": "http://www.mvp.gov.ba/"
+        "url": "https://mvp.gov.ba/en/visa"
       },
       "isOfficialGov": true,
       "bonus": {
@@ -447,14 +474,14 @@
     {
       "iso2": "BW",
       "name": "Botswana",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa-free.",
+      "note": "Visa needed before you travel. You apply on the e-visa portal with certified passport copies, a cover letter and a travel plan.",
       "overrideReason": "",
       "official": {
-        "name": "Botswana Immigration",
-        "url": "https://www.gov.bw/"
+        "name": "Botswana e-Visa",
+        "url": "https://evisa.gov.bw/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -495,7 +522,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Own national visa required (not yet full Schengen for land borders).",
+      "note": "Schengen visa required.",
       "overrideReason": "",
       "official": {
         "name": "Bulgarian Ministry of Foreign Affairs",
@@ -515,8 +542,8 @@
       "name": "Burkina Faso",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "e-Visa system.",
+      "maxStay": 90,
+      "note": "e-visa online, for stays of up to 90 days.",
       "overrideReason": "",
       "official": {
         "name": "Burkina Faso Ministry of Foreign Affairs",
@@ -576,7 +603,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "note": "Start the application online, then give your fingerprints at a consulate.",
       "overrideReason": "",
       "official": {
         "name": "Cameroon e-Visa",
@@ -627,7 +654,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "e-Visa system.",
+      "note": "e-visa online, mandatory before you travel.",
       "overrideReason": "",
       "official": {
         "name": "Chad Ministry of Foreign Affairs",
@@ -816,8 +843,8 @@
       "name": "Democratic Republic of the Congo",
       "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "maxStay": 7,
+      "note": "Online visa, but the 7-day type is aimed at business visitors: US$50 file fee, then US$250 once approved.",
       "overrideReason": "",
       "official": {
         "name": "DR Congo Directorate General of Migration",
@@ -853,7 +880,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 31,
-      "note": "Visa on arrival / e-visa.",
+      "note": "e-visa online before you travel. It replaced the visa at the port of entry.",
       "overrideReason": "",
       "official": {
         "name": "Djibouti e-Visa",
@@ -871,10 +898,10 @@
       "note": "Visa-free.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Government of Dominica",
+        "url": "https://dominica.gov.dm/services/passports-and-travel-documents-non-nationals/do-i-need-a-visa-to-enter-into-dominica"
       },
-      "isOfficialGov": false,
+      "isOfficialGov": true,
       "bonus": {}
     },
     {
@@ -1006,7 +1033,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "note": "Online visa, but you need bank-stamped statements, a hotel booking, insurance and a yellow fever certificate.",
       "overrideReason": "",
       "official": {
         "name": "Equatorial Guinea Ministry of Foreign Affairs",
@@ -1054,10 +1081,10 @@
     {
       "iso2": "SZ",
       "name": "Eswatini",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa-free.",
+      "note": "Visa needed before you travel. Eswatini does not issue visas at the border.",
       "overrideReason": "",
       "official": {
         "name": "Eswatini Ministry of Home Affairs",
@@ -1071,8 +1098,8 @@
       "name": "Ethiopia",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "e-Visa / visa on arrival, online.",
+      "maxStay": 90,
+      "note": "e-visa online, for 30 or 90 days.",
       "overrideReason": "",
       "official": {
         "name": "Ethiopia e-Visa",
@@ -1087,7 +1114,7 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 120,
-      "note": "Visa-free.",
+      "note": "Visitor permit on arrival, for up to 4 months. No visa needed.",
       "overrideReason": "",
       "official": {
         "name": "Fiji Immigration Department",
@@ -1143,8 +1170,8 @@
       "name": "Gabon",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "e-Visa online.",
+      "maxStay": 90,
+      "note": "e-visa online, for stays of 1 to 3 months.",
       "overrideReason": "",
       "official": {
         "name": "Gabon e-Visa",
@@ -1156,10 +1183,10 @@
     {
       "iso2": "GM",
       "name": "Gambia",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa-free.",
+      "note": "Arrange a visa or entry clearance before you travel. The Gambia lists Indonesia among the countries that need entry clearance, and the Indonesian embassy in Dakar tells citizens to get a visa first.",
       "overrideReason": "",
       "official": {
         "name": "Gambia Immigration Department",
@@ -1241,7 +1268,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "note": "e-Visa online; express processing (~3 business days) available for a higher fee.",
+      "note": "e-visa online. Express processing costs more.",
       "overrideReason": "",
       "official": {
         "name": "Ghana Immigration Service",
@@ -1274,10 +1301,10 @@
     {
       "iso2": "GD",
       "name": "Grenada",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Visa-free.",
+      "maxStay": null,
+      "note": "Visa needed before you arrive. Indonesia is not on Grenada's visa-exempt list.",
       "overrideReason": "",
       "official": {
         "name": "IATA Travel Centre",
@@ -1330,10 +1357,10 @@
     {
       "iso2": "GW",
       "name": "Guinea-Bissau",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival.",
+      "note": "Arrange the visa before you travel. The Indonesian embassy in Dakar says it is mandatory for ordinary passports.",
       "overrideReason": "",
       "official": {
         "name": "Guinea-Bissau Ministry of Foreign Affairs",
@@ -1461,7 +1488,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "e-Visa online, roughly 2-5 business day processing.",
+      "note": "e-visa online, about 2 to 5 business days. The 30-day tourist e-visa is free for Indonesians.",
       "overrideReason": "",
       "official": {
         "name": "Indian Visa Online (Bureau of Immigration)",
@@ -1476,7 +1503,7 @@
       "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 15,
-      "note": "Visa-free entry up to twice per year (once per 6 months), 15 days per visit, non-extendable.",
+      "note": "Visa-free for up to 15 days, once every 6 months, by air. Check current security advisories.",
       "overrideReason": "",
       "official": {
         "name": "Iran e-Visa (MFA)",
@@ -1488,14 +1515,14 @@
     {
       "iso2": "IQ",
       "name": "Iraq",
-      "baseline": "visa_required",
-      "basis": "override",
-      "maxStay": 60,
-      "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, not a simplified/fast approval) rather than a quick e-visa.",
-      "overrideReason": "Iraq's federal visa requires sponsorship and security clearance. On-arrival entry is limited to the Kurdistan Region and specific nationalities.",
+      "baseline": "voa_or_easy_evisa",
+      "basis": "curated",
+      "maxStay": 30,
+      "note": "e-visa online with a passport and photo, valid for 30 days. No embassy visit. Check current security advisories.",
+      "overrideReason": "",
       "official": {
-        "name": "Iraq Ministry of Foreign Affairs",
-        "url": "https://www.mofa.gov.iq/"
+        "name": "Iraq e-Visa (Ministry of Interior)",
+        "url": "https://evisa.iq/en"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -1567,8 +1594,8 @@
       "name": "Ivory Coast",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa on arrival.",
+      "maxStay": 90,
+      "note": "Apply online before you travel, then collect the visa at Abidjan airport.",
       "overrideReason": "",
       "official": {
         "name": "Cote d'Ivoire e-Visa",
@@ -1667,14 +1694,14 @@
       "name": "Kiribati",
       "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa-free.",
+      "maxStay": 90,
+      "note": "Visa-free for up to 90 days in any 12 months.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Kiribati Ministry of Foreign Affairs",
+        "url": "https://www.mfa.gov.ki/"
       },
-      "isOfficialGov": false,
+      "isOfficialGov": true,
       "bonus": {}
     },
     {
@@ -1800,7 +1827,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "note": "Embassy visa required. The visa on arrival portal is only for countries without a Liberian embassy.",
       "overrideReason": "",
       "official": {
         "name": "Liberia Immigration Service",
@@ -1815,11 +1842,11 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa, very restrictive given ongoing instability.",
+      "note": "Online visa portal. Check there that your trip is eligible. Severe security risk. Check current security advisories.",
       "overrideReason": "",
       "official": {
-        "name": "Libya Ministry of Foreign Affairs",
-        "url": "https://foreign.gov.ly/"
+        "name": "Libya e-Visa",
+        "url": "https://evisa.gov.ly/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -1907,8 +1934,8 @@
       "name": "Madagascar",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Visa on arrival.",
+      "maxStay": 60,
+      "note": "Visa on arrival or e-visa.",
       "overrideReason": "",
       "official": {
         "name": "Madagascar e-Visa",
@@ -1923,7 +1950,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival.",
+      "note": "e-visa online. Visa on arrival has been open to most nationalities since 24 February 2026. Check your category on the e-visa portal first.",
       "overrideReason": "",
       "official": {
         "name": "Malawi e-Visa",
@@ -2019,11 +2046,11 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival.",
+      "note": "e-visa online before you travel. There is no visa on arrival without it.",
       "overrideReason": "",
       "official": {
-        "name": "Mauritania Ministry of Foreign Affairs",
-        "url": "https://diplomatie.gov.mr/"
+        "name": "Mauritania e-Visa (ANRPTS)",
+        "url": "https://anrpts.gov.mr/visa/requestvisa"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2143,14 +2170,14 @@
     {
       "iso2": "MN",
       "name": "Mongolia",
-      "baseline": "visa_required",
-      "basis": "override",
+      "baseline": "voa_or_easy_evisa",
+      "basis": "curated",
       "maxStay": 30,
-      "note": "Visa required; an e-visa option exists but is a full digital embassy visa (documentation, processing time) rather than a simplified/fast approval.",
-      "overrideReason": "Mongolia's eVisa requires invitation and supporting documents with consular-level assessment.",
+      "note": "e-visa online, processed within 3 working days.",
+      "overrideReason": "",
       "official": {
-        "name": "Mongolia Immigration Agency",
-        "url": "https://immigration.gov.mn/"
+        "name": "Mongolia e-Visa",
+        "url": "https://evisa.mn/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2158,14 +2185,14 @@
     {
       "iso2": "ME",
       "name": "Montenegro",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa-free.",
+      "note": "Visa required. Holders of a valid Schengen, US, UK or Irish visa can enter for up to 30 days.",
       "overrideReason": "",
       "official": {
-        "name": "Government of Montenegro",
-        "url": "https://www.gov.me/en"
+        "name": "Government of Montenegro, visa regime for Indonesia",
+        "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/indonesia"
       },
       "isOfficialGov": true,
       "bonus": {
@@ -2185,21 +2212,6 @@
           "source": "Montenegro Law on Foreigners"
         },
         "IE": {
-          "status": "visa_free",
-          "conditions": "Explicitly named; up to 30 days.",
-          "source": "Montenegro Law on Foreigners"
-        },
-        "AU": {
-          "status": "visa_free",
-          "conditions": "Explicitly named; up to 30 days.",
-          "source": "Montenegro Law on Foreigners"
-        },
-        "NZ": {
-          "status": "visa_free",
-          "conditions": "Explicitly named; up to 30 days.",
-          "source": "Montenegro Law on Foreigners"
-        },
-        "JP": {
           "status": "visa_free",
           "conditions": "Explicitly named; up to 30 days.",
           "source": "Montenegro Law on Foreigners"
@@ -2241,8 +2253,8 @@
       "name": "Myanmar",
       "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "ASEAN exemption, confirmed active in 2026.",
+      "maxStay": 14,
+      "note": "Visa-free for up to 14 days when you enter through Yangon, Mandalay or Naypyidaw airport.",
       "overrideReason": "",
       "official": {
         "name": "Myanmar e-Visa (Ministry of Immigration)",
@@ -2385,7 +2397,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "e-Visa exists but requires extensive documentation.",
+      "note": "e-visa portal, but you need a host invitation, a hotel booking and proof of funds.",
       "overrideReason": "",
       "official": {
         "name": "Nigeria Immigration Service",
@@ -2414,29 +2426,31 @@
       "name": "North Macedonia",
       "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Embassy visa required by default; waived (15-day e-visa, through 2026) for holders of a valid US/UK/Schengen visa.",
+      "maxStay": null,
+      "note": "Embassy visa required by default. Waived for up to 15 days for holders of a multiple-entry Schengen visa.",
       "overrideReason": "",
       "official": {
         "name": "North Macedonia Ministry of Foreign Affairs",
-        "url": "https://www.mfa.gov.mk/en"
+        "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm"
       },
       "isOfficialGov": true,
       "bonus": {
         "US": {
-          "status": "voa_or_easy_evisa",
-          "conditions": "Temporary measure (in force through 31 Dec 2026); must be a multiple-entry US visa.",
-          "source": "North Macedonia visa-policy coverage"
+          "status": "visa_free",
+          "conditions": "Needs a multiple-entry US visa valid for 5 days beyond your stay. Up to 15 days. The measure ends on 31 December 2026.",
+          "source": "MFA of North Macedonia, entry requirements",
+          "until": "2026-12-31"
         },
         "UK": {
-          "status": "voa_or_easy_evisa",
-          "conditions": "Same temporary measure as the US entry (through 2026).",
-          "source": "North Macedonia visa-policy coverage"
+          "status": "visa_free",
+          "conditions": "Needs a multiple-entry UK visa valid for 5 days beyond your stay. Up to 15 days. The measure ends on 31 December 2026.",
+          "source": "MFA of North Macedonia, entry requirements",
+          "until": "2026-12-31"
         },
         "SCHENGEN": {
-          "status": "voa_or_easy_evisa",
-          "conditions": "Temporary measure (through 2026); underlying rule also covers EU/Schengen residence permits.",
-          "source": "North Macedonia visa-policy coverage"
+          "status": "visa_free",
+          "conditions": "Needs a multiple-entry Schengen visa valid for 5 days beyond your stay. Up to 15 days per entry, 90 in any 180.",
+          "source": "MFA of North Macedonia, entry requirements"
         }
       }
     },
@@ -2464,14 +2478,14 @@
     {
       "iso2": "OM",
       "name": "Oman",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa on arrival / e-visa.",
+      "maxStay": 14,
+      "note": "Visa-free for up to 14 days.",
       "overrideReason": "",
       "official": {
-        "name": "Oman e-Visa (Royal Oman Police)",
-        "url": "https://evisa.rop.gov.om/"
+        "name": "Royal Oman Police, visa exemptions",
+        "url": "https://www.rop.gov.om/english/VisaExempt.aspx"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2481,9 +2495,9 @@
       "name": "Pakistan",
       "baseline": "visa_required",
       "basis": "override",
-      "maxStay": 30,
-      "note": "E-visa available, but it is a full digital embassy visa (extensive documentation, invitation/sponsorship requirements) rather than a quick e-visa.",
-      "overrideReason": "Pakistan's online visa requires sponsorship or hotel confirmation plus documentary review, not instant approval.",
+      "maxStay": 90,
+      "note": "Online visa with a hotel booking, processed in 7 to 10 working days.",
+      "overrideReason": "Pakistan's online visa needs a hotel booking and takes 7 to 10 working days, so it is not a quick approval.",
       "official": {
         "name": "Pakistan Online Visa System (NADRA)",
         "url": "https://visa.nadra.gov.pk/"
@@ -2509,16 +2523,16 @@
     {
       "iso2": "PS",
       "name": "Palestine",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "No visa required; practical entry access is constrained by Israeli border control.",
+      "note": "Palestine asks for no visa of its own, but Israel controls the crossings and requires Indonesians to hold an Israeli visa before travel.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Israel Population and Immigration Authority",
+        "url": "https://israel-entry.piba.gov.il/"
       },
-      "isOfficialGov": false,
+      "isOfficialGov": true,
       "bonus": {}
     },
     {
@@ -2578,11 +2592,11 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa on arrival.",
+      "note": "Visa on arrival at Silvio Pettirossi airport in Asuncion, with a passport valid for 6 months and payment of the fee. Any other entry point needs a visa in advance.",
       "overrideReason": "",
       "official": {
-        "name": "Paraguay e-Visa",
-        "url": "https://www.mre.gov.py/"
+        "name": "Paraguay Ministry of Foreign Affairs, visa on arrival",
+        "url": "https://www.mre.gov.py/visas-de-arribo-new/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2695,7 +2709,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Own/Schengen-aligned visa required (joined air/sea Schengen March 2024).",
+      "note": "Schengen visa required.",
       "overrideReason": "",
       "official": {
         "name": "Romania e-Visa (MAE)",
@@ -2715,8 +2729,8 @@
       "name": "Russia",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 16,
-      "note": "Unified e-visa, about 4-day processing.",
+      "maxStay": 30,
+      "note": "Unified e-visa, about 4 days processing. Stay up to 30 days.",
       "overrideReason": "",
       "official": {
         "name": "Russia Unified e-Visa (MFA)",
@@ -2728,14 +2742,14 @@
     {
       "iso2": "RW",
       "name": "Rwanda",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa on arrival for all nationalities.",
+      "maxStay": 90,
+      "note": "Free entry on arrival for up to 90 days.",
       "overrideReason": "",
       "official": {
-        "name": "Rwanda Irembo Services",
-        "url": "https://irembo.gov.rw/"
+        "name": "Rwanda Directorate General of Immigration",
+        "url": "https://www.migration.gov.rw/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -2743,31 +2757,31 @@
     {
       "iso2": "KN",
       "name": "Saint Kitts and Nevis",
-      "baseline": "visa_free",
+      "baseline": "eta",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Visa-free.",
+      "maxStay": 30,
+      "note": "No visa needed, but visa-exempt visitors must get an eTA online before departure.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Saint Kitts and Nevis eTA",
+        "url": "https://www.knatravelform.kn/"
       },
-      "isOfficialGov": false,
+      "isOfficialGov": true,
       "bonus": {}
     },
     {
       "iso2": "LC",
       "name": "Saint Lucia",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Visa-free.",
+      "maxStay": null,
+      "note": "Visa needed before you travel. Saint Lucia requires authorisation in advance for Indonesian passports.",
       "overrideReason": "",
       "official": {
-        "name": "IATA Travel Centre",
-        "url": "https://www.iatatravelcentre.com/"
+        "name": "Government of Saint Lucia",
+        "url": "https://www.govt.lc/services/apply-for-saint-lucia-non-immigrant-visa"
       },
-      "isOfficialGov": false,
+      "isOfficialGov": true,
       "bonus": {}
     },
     {
@@ -2790,8 +2804,8 @@
       "name": "Samoa",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 60,
-      "note": "Visa on arrival.",
+      "maxStay": 90,
+      "note": "Visitor permit on arrival, for up to 90 days.",
       "overrideReason": "",
       "official": {
         "name": "Samoa Immigration",
@@ -2820,15 +2834,26 @@
       "name": "Sao Tome and Principe",
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa on arrival for all nationalities.",
+      "maxStay": null,
+      "note": "e-visa online, answered within 7 working days. Holders of a valid US or Schengen visa enter visa-free for 15 days.",
       "overrideReason": "",
       "official": {
         "name": "Sao Tome and Principe e-Visa",
         "url": "https://www.smf.st/"
       },
       "isOfficialGov": true,
-      "bonus": {}
+      "bonus": {
+        "US": {
+          "status": "visa_free",
+          "conditions": "Valid US visa and a passport valid for more than 3 months. Up to 15 days.",
+          "source": "Servico de Migracao e Fronteiras"
+        },
+        "SCHENGEN": {
+          "status": "visa_free",
+          "conditions": "Valid Schengen visa and a passport valid for more than 3 months. Up to 15 days.",
+          "source": "Servico de Migracao e Fronteiras"
+        }
+      }
     },
     {
       "iso2": "SA",
@@ -2864,10 +2889,10 @@
     {
       "iso2": "SN",
       "name": "Senegal",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa-free.",
+      "note": "Embassy visa required. Indonesia is not on Senegal's visa-exempt list.",
       "overrideReason": "",
       "official": {
         "name": "Senegal Ministry of Foreign Affairs",
@@ -2915,10 +2940,10 @@
     {
       "iso2": "SC",
       "name": "Seychelles",
-      "baseline": "visa_free",
+      "baseline": "eta",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Free visitor's permit for all nationalities; no visa concept.",
+      "note": "No visa needed, but every visitor must get a travel authorisation online before departure.",
       "overrideReason": "",
       "official": {
         "name": "Seychelles Travel Authorisation",
@@ -3002,14 +3027,14 @@
     {
       "iso2": "SB",
       "name": "Solomon Islands",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 90,
-      "note": "Visa on arrival.",
+      "note": "Free entry visa for Indonesians, but you must apply online before you travel, with a support letter from a sponsor.",
       "overrideReason": "",
       "official": {
         "name": "Solomon Islands Immigration",
-        "url": "https://www.immigration.gov.sb/"
+        "url": "https://immigration.gov.sb/mutual-visa-indonesia/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3020,7 +3045,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival at Mogadishu airport; severe security travel-advisory country.",
+      "note": "Online eTAS authorisation needed before you travel. Severe security risk. Check current security advisories.",
       "overrideReason": "",
       "official": {
         "name": "Somalia Immigration and Naturalization",
@@ -3062,14 +3087,14 @@
     {
       "iso2": "SS",
       "name": "South Sudan",
-      "baseline": "visa_required",
+      "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Active conflict zone. Check current security advisories.",
+      "note": "e-visa online, US$50 for a single entry. Active conflict zone. Check current security advisories.",
       "overrideReason": "",
       "official": {
-        "name": "South Sudan Directorate of Nationality",
-        "url": "https://www.moi.gov.ss/"
+        "name": "South Sudan e-Visa",
+        "url": "https://evisa.gov.ss/eligibility.html"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3128,14 +3153,14 @@
     {
       "iso2": "SR",
       "name": "Suriname",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 90,
-      "note": "e-Tourist card / e-visa system.",
+      "note": "No visa needed. Pay the entry fee of US$50, plus a US$8 service fee, online before you travel.",
       "overrideReason": "",
       "official": {
-        "name": "Suriname e-Visa",
-        "url": "https://evisa.sr/"
+        "name": "Suriname entry fee and e-Visa portal",
+        "url": "https://suriname.vfsevisa.com/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3246,10 +3271,10 @@
     {
       "iso2": "TJ",
       "name": "Tajikistan",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 45,
-      "note": "e-Visa online, simple process.",
+      "maxStay": 30,
+      "note": "Visa-free since 1 January 2022. Register with the authorities within 10 days of arrival.",
       "overrideReason": "",
       "official": {
         "name": "Tajikistan e-Visa",
@@ -3278,8 +3303,8 @@
       "name": "Thailand",
       "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 60,
-      "note": "ASEAN exemption, confirmed 60-day stay as of 2026.",
+      "maxStay": 30,
+      "note": "Visa-free for up to 30 days since 15 September 2026, down from 60.",
       "overrideReason": "",
       "official": {
         "name": "Thailand e-Visa (MFA)",
@@ -3291,14 +3316,14 @@
     {
       "iso2": "TL",
       "name": "Timor-Leste",
-      "baseline": "voa_or_easy_evisa",
+      "baseline": "visa_free",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Visa on arrival, about US$30.",
+      "note": "Visa-free for tourism for up to 30 days.",
       "overrideReason": "",
       "official": {
         "name": "Timor-Leste Migration Service",
-        "url": "https://migracao.gov.tl/"
+        "url": "https://migracao.gov.tl/wp/visa-exemptions/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3321,10 +3346,10 @@
     {
       "iso2": "TO",
       "name": "Tonga",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 31,
-      "note": "Visa-free.",
+      "note": "Visa needed before you travel. Indonesia is not on Tonga's visa on arrival list.",
       "overrideReason": "",
       "official": {
         "name": "Tonga Immigration Division",
@@ -3339,11 +3364,11 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Embassy visa required. Apply in advance.",
+      "note": "Visa needed before you travel. You apply online with supporting documents.",
       "overrideReason": "",
       "official": {
         "name": "Trinidad and Tobago Immigration Division",
-        "url": "https://www.nationalsecurity.gov.tt/"
+        "url": "https://homelandsecurity.gov.tt/divisions/immigrationdivision/evisa-online/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3353,8 +3378,8 @@
       "name": "Tunisia",
       "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 90,
-      "note": "Visa-free.",
+      "maxStay": 30,
+      "note": "Visa-free since 1 July 2023, for up to 30 days.",
       "overrideReason": "",
       "official": {
         "name": "Tunisia Ministry of Foreign Affairs",
@@ -3384,7 +3409,7 @@
       "baseline": "visa_required",
       "basis": "curated",
       "maxStay": 30,
-      "note": "Letter of invitation required, very restrictive process.",
+      "note": "An electronic visa replaced the letter of invitation on 1 October 2026, but a tour operator has to submit the application.",
       "overrideReason": "",
       "official": {
         "name": "Turkmenistan Ministry of Foreign Affairs",
@@ -3426,10 +3451,10 @@
     {
       "iso2": "UA",
       "name": "Ukraine",
-      "baseline": "visa_free",
+      "baseline": "voa_or_easy_evisa",
       "basis": "curated",
-      "maxStay": 14,
-      "note": "Bilateral exemption since 2018.",
+      "maxStay": 30,
+      "note": "e-visa online. The 30-day exemption covers diplomatic and service passports only. Active conflict zone. Check current security advisories.",
       "overrideReason": "",
       "official": {
         "name": "Ukraine e-Visa (MFA)",
@@ -3444,7 +3469,7 @@
       "baseline": "voa_or_easy_evisa",
       "basis": "curated",
       "maxStay": 60,
-      "note": "Airline/hotel-sponsored e-visa, or conditional visa-on-arrival with qualifying third-country residency since 25 July 2026.",
+      "note": "Tourist e-visa arranged online through an airline, hotel or agency. Visa on arrival only with a residence permit from the US, UK, EU, Japan, Singapore, South Korea, Australia, New Zealand or Canada.",
       "overrideReason": "",
       "official": {
         "name": "Federal Authority for Identity and Citizenship",
@@ -3595,14 +3620,14 @@
     {
       "iso2": "VU",
       "name": "Vanuatu",
-      "baseline": "visa_free",
+      "baseline": "visa_required",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "Visa-free.",
+      "maxStay": 120,
+      "note": "Visitor visa needed before you travel. You apply online with proof of funds, a return ticket and a certified passport copy.",
       "overrideReason": "",
       "official": {
         "name": "Vanuatu Department of Immigration",
-        "url": "https://immigration.gov.vu/"
+        "url": "https://immigration.gov.vu/visa-exempted-countries/"
       },
       "isOfficialGov": true,
       "bonus": {}
@@ -3642,8 +3667,8 @@
       "name": "Vietnam",
       "baseline": "visa_free",
       "basis": "curated",
-      "maxStay": 30,
-      "note": "ASEAN exemption.",
+      "maxStay": 14,
+      "note": "Visa-free for up to 14 days.",
       "overrideReason": "",
       "official": {
         "name": "Vietnam National e-Visa Portal",

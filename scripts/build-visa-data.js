@@ -125,7 +125,7 @@ function main() {
   let skippedBonus = 0;
   let appliedBonus = 0;
   for (const row of bonusRows) {
-    const [refRaw, , iso2raw, status, conditions, sourceNote] = row;
+    const [refRaw, , iso2raw, status, conditions, sourceNote, until] = row;
     const ref = (refRaw || "").toUpperCase().replace("NEWZEALAND", "NZ").replace("IRELAND", "IE");
     const iso2 = (iso2raw || "").toUpperCase();
     if (!VALID_REF.has(ref) || !VALID_CATS.has(status) || iso2.length !== 2) {
@@ -137,7 +137,7 @@ function main() {
       skippedBonus++;
       continue;
     }
-    country.bonus[ref] = { status, conditions: conditions || "", source: sourceNote || "" };
+    country.bonus[ref] = { status, conditions: conditions || "", source: sourceNote || "", ...(until ? { until } : {}) };
     appliedBonus++;
   }
 
